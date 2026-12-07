@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bergblick Schweiz</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klar, alpin, wie eine Bergbahn-Infotafel
+   IDEA: digitale Panoramatafel an der Talstation
+   PICTURE: swisstopo-Karte mit Temperatur-/Neuschnee-Markern
+   COLOUR/TYPE: Gletscherweiss, Nachtblau, Signalrot (CH); Archivo + Inter
+   LAYOUT: Liste links, Karte rechts, Detail als Panel; mobil gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0c1420);--card:light-dark(#fff,#142033);--ink:light-dark(#0d1b2a,#e8eef5);--mut:light-dark(#5a6b7d,#93a4b7);--line:light-dark(#dde5ee,#22324a);--red:#d52b1e;--blue:#1d6fd8;--snow:#38bdf8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--red);color:#fff}
+header h1{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.cross{width:24px;height:24px;background:#fff;border-radius:4px;position:relative}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--red);left:50%;top:50%;transform:translate(-50%,-50%)}
+.cross::before{width:14px;height:4px}.cross::after{width:4px;height:14px}
+.hd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.hd-r button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 12px;cursor:pointer;color:#fff;min-height:40px}
+.hd-r button:hover{background:rgba(255,255,255,.28)}
+
+main{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:0}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--card)}
+.tools{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.tools input,.tools select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+#list{overflow-y:auto;flex:1}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:hover,.it.on{background:light-dark(#eef4fb,#1a2a42)}
+.it b{font-family:Archivo;font-size:15px}
+.it .t{font:700 18px Archivo;text-align:right;white-space:nowrap}
+.it small{color:var(--mut);font-size:12.5px}
+.it .s{color:var(--snow);font-weight:600;font-size:12.5px;text-align:right;white-space:nowrap}
+.mapw{position:relative;min-height:0}
+#map{position:absolute;inset:0}
+.legend{position:absolute;bottom:14px;left:14px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:flex;gap:10px;align-items:center}
+.bar{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#5b21b6,#2563eb,#38bdf8,#e5e7eb,#f59e0b,#dc2626)}
+.pin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 12px Archivo;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative}
+.pin i{position:absolute;top:-6px;right:-8px;background:var(--snow);color:#04263a;font-style:normal;font-size:10px;padding:1px 4px;border-radius:6px;border:1px solid #fff}
+.status{font-size:12px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="cross"></span>Bergblick Schweiz</h1>
+  <div class="hd-r">
+    <span id="upd">Wetter wird geladen …</span>
+    <button id="reload">Aktualisieren</button>
+    <button id="keyBtn">Webcam-API-Key</button>
+  </div>
+</header>
+
+<main>
+<aside>
+  <div class="tools">
+    <input id="q" placeholder="Skigebiet suchen …" aria-label="Suche">
+    <select id="sort" aria-label="Sortierung">
+      <option value="snow">Sortieren: Neuschnee 24 h</option>
+      <option value="cold">Sortieren: Kälteste zuerst</option>
+      <option value="warm">Sortieren: Wärmste zuerst</option>
+      <option value="name">Sortieren: Name</option>
+    </select>
+  </div>
+  <div id="list"></div>
+  <div class="status">Wetter: Open-Meteo · Karte: swisstopo · Webcams: Windy</div>
+</aside>
+<div class="mapw">
+  <div id="map"></div>
+  <div class="legend">−15 °C <span class="bar"></span> +10 °C</div>
+</div>
+</main>
+
+<style>
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:1000;box-shadow:-8px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+#panel.open{transform:none}
+.ph{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ph h2{font-size:26px}.ph small{color:var(--mut)}
+.x{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:44px;height:44px;cursor:pointer;font-size:20px;flex:none}
+.pb{overflow-y:auto;padding:16px 18px;display:grid;gap:18px}
+.now{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.now .big{font:800 52px Archivo;line-height:1;grid-row:span 2}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{background:var(--bg);border-radius:10px;padding:10px}
+.kv span{display:block;font-size:12px;color:var(--mut)}
+.kv b{font:700 17px Archivo;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.days div{background:var(--bg);border-radius:10px;padding:8px 4px}
+.days b{display:block;font-family:Archivo}
+.days .sn{color:var(--snow);font-weight:600}
+h3{font-size:17px;margin-bottom:8px}
+.cams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cam{border:0;padding:0;background:var(--bg);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left}
+.cam img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#203048}
+.cam span{display:block;padding:6px 8px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:10px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.links a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px}
+#keyDlg{border:0;border-radius:14px;padding:20px;max-width:440px;width:92vw;background:var(--card);color:var(--ink)}
+#keyDlg::backdrop{background:rgba(5,10,20,.55)}
+#keyDlg input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;margin:10px 0}
+#keyDlg .row{display:flex;gap:8px;justify-content:flex-end}
+#keyDlg button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+#keyDlg button.p{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:760px){
+  body{height:auto;overflow:auto}
+  main{grid-template-columns:1fr}
+  .mapw{height:55vh;order:-1}
+  aside{border-right:0}
+  #list{max-height:none}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<div id="panel" role="dialog" aria-label="Skigebiet-Details">
+  <div class="ph"><div><h2 id="pTitle"></h2><small id="pSub"></small></div><button class="x" id="pClose" aria-label="Schliessen">×</button></div>
+  <div class="pb" id="pBody"></div>
+</div>
+
+<dialog id="keyDlg">
+  <h3>Windy Webcams API-Key</h3>
+  <p class="note">Mit einem kostenlosen Key von <b>api.windy.com/keys</b> (Produkt «Webcams») lädt die Karte alle Live-Webcams im Umkreis jedes Skigebiets. Der Key bleibt nur in diesem Browser gespeichert.</p>
+  <input id="keyIn" placeholder="API-Key einfügen" autocomplete="off">
+  <div class="row"><button id="keyDel">Entfernen</button><button id="keyCancel">Abbrechen</button><button class="p" id="keySave">Speichern</button></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+// Skigebiete: Koordinaten (ungefähr) + Höhe der Referenz-Bergstation für Open-Meteo-Downscaling
+const R=[
+ {n:"Zermatt – Matterhorn",r:"Wallis",lat:46.0207,lon:7.7491,el:2900,w:"https://www.zermatt.ch"},
+ {n:"Saas-Fee",r:"Wallis",lat:46.1083,lon:7.9286,el:3000,w:"https://www.saas-fee.ch"},
+ {n:"Verbier – 4 Vallées",r:"Wallis",lat:46.0961,lon:7.2286,el:2700,w:"https://www.verbier.ch"},
+ {n:"Crans-Montana",r:"Wallis",lat:46.311,lon:7.48,el:2300,w:"https://www.crans-montana.ch"},
+ {n:"Aletsch Arena",r:"Wallis",lat:46.394,lon:8.076,el:2600,w:"https://www.aletscharena.ch"},
+ {n:"Leukerbad",r:"Wallis",lat:46.38,lon:7.628,el:2200,w:"https://www.leukerbad.ch"},
+ {n:"Champéry – Portes du Soleil",r:"Wallis",lat:46.177,lon:6.87,el:1900,w:"https://www.champery.ch"},
+ {n:"Villars-Gryon",r:"Waadt",lat:46.2987,lon:7.0549,el:2100,w:"https://www.villars.ch"},
+ {n:"Gstaad",r:"Bern",lat:46.475,lon:7.2861,el:1900,w:"https://www.gstaad.ch"},
+ {n:"Adelboden-Lenk",r:"Bern",lat:46.4925,lon:7.56,el:2000,w:"https://www.adelboden.ch"},
+ {n:"Grindelwald – Jungfrau",r:"Bern",lat:46.6242,lon:8.0414,el:2300,w:"https://www.jungfrau.ch"},
+ {n:"Mürren – Schilthorn",r:"Bern",lat:46.559,lon:7.892,el:2970,w:"https://www.schilthorn.ch"},
+ {n:"Meiringen-Hasliberg",r:"Bern",lat:46.744,lon:8.2,el:2000,w:"https://www.meiringen-hasliberg.ch"},
+ {n:"Sörenberg",r:"Luzern",lat:46.823,lon:8.035,el:1900,w:"https://www.soerenberg.ch"},
+ {n:"Engelberg – Titlis",r:"Obwalden",lat:46.8197,lon:8.4064,el:2500,w:"https://www.titlis.ch"},
+ {n:"Andermatt-Sedrun",r:"Uri",lat:46.6356,lon:8.5939,el:2500,w:"https://www.andermatt.ch"},
+ {n:"Stoos",r:"Schwyz",lat:46.977,lon:8.663,el:1900,w:"https://www.stoos.ch"},
+ {n:"Flumserberg",r:"St. Gallen",lat:47.091,lon:9.283,el:1800,w:"https://www.flumserberg.ch"},
+ {n:"Laax – Flims",r:"Graubünden",lat:46.839,lon:9.258,el:2500,w:"https://www.laax.com"},
+ {n:"Arosa Lenzerheide",r:"Graubünden",lat:46.78,lon:9.64,el:2300,w:"https://www.arosalenzerheide.swiss"},
+ {n:"Davos Klosters",r:"Graubünden",lat:46.8027,lon:9.836,el:2600,w:"https://www.davos.ch"},
+ {n:"St. Moritz – Corviglia",r:"Graubünden",lat:46.4908,lon:9.8355,el:2700,w:"https://www.stmoritz.com"},
+ {n:"Scuol – Motta Naluns",r:"Graubünden",lat:46.797,lon:10.301,el:2300,w:"https://www.bergbahnen-scuol.ch"},
+ {n:"Samnaun – Silvretta Arena",r:"Graubünden",lat:46.944,lon:10.36,el:2400,w:"https://www.samnaun.ch"}
+];
+R.forEach((x,i)=>x.id=i);
+
+const WC={0:"Klar",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bedeckt",45:"Nebel",48:"Raureif-Nebel",51:"Leichter Niesel",53:"Niesel",55:"Starker Niesel",56:"Gefrierender Niesel",57:"Gefrierender Niesel",61:"Leichter Regen",63:"Regen",65:"Starker Regen",66:"Gefrierender Regen",67:"Gefrierender Regen",71:"Leichter Schneefall",73:"Schneefall",75:"Starker Schneefall",77:"Schneegriesel",80:"Regenschauer",81:"Regenschauer",82:"Heftige Schauer",85:"Schneeschauer",86:"Starke Schneeschauer",95:"Gewitter",96:"Gewitter mit Hagel",99:"Gewitter mit Hagel"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r1=v=>v==null?"–":Math.round(v*10)/10;
+const tCol=t=>{if(t==null)return"#64748b";const s=[[-15,"#5b21b6"],[-8,"#2563eb"],[-3,"#38bdf8"],[0,"#94a3b8"],[5,"#f59e0b"],[10,"#dc2626"]];
+  if(t<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(t<=s[i][0])return s[i][1];return s[s.length-1][1]};
+let key="";try{key=localStorage.getItem("windyKey")||""}catch(e){}
+
+// Karte: swisstopo (frei nutzbar) + Luftbild
+const map=L.map("map",{zoomControl:true}).setView([46.75,8.25],8);
+const topo=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:18,attribution:'© <a href="https://www.swisstopo.admin.ch">swisstopo</a>'}).addTo(map);
+const sat=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:19,attribution:"© swisstopo SWISSIMAGE"});
+L.control.layers({"Landeskarte":topo,"Luftbild":sat}).addTo(map);
+const markers={};
+
+function pinHtml(x){const c=x.cur||{};const s=x.d?.snowfall_sum?.[0];
+  return `<div class="pin" style="background:${tCol(c.temperature_2m)}">${c.temperature_2m==null?"…":Math.round(c.temperature_2m)+"°"}${s>=1?`<i>+${Math.round(s)}</i>`:""}</div>`}
+function drawMarkers(){R.forEach(x=>{const icon=L.divIcon({html:pinHtml(x),className:"",iconSize:[34,34],iconAnchor:[17,17]});
+  if(markers[x.id])markers[x.id].setIcon(icon);
+  else markers[x.id]=L.marker([x.lat,x.lon],{icon,title:x.n}).addTo(map).on("click",()=>openPanel(x))})}
+
+function drawList(){
+  const q=document.getElementById("q").value.toLowerCase(),so=document.getElementById("sort").value;
+  const t=x=>x.cur?.temperature_2m??99,sn=x=>x.d?.snowfall_sum?.[0]??-1;
+  const arr=R.filter(x=>(x.n+" "+x.r).toLowerCase().includes(q)).sort((a,b)=>
+    so==="snow"?sn(b)-sn(a):so==="cold"?t(a)-t(b):so==="warm"?t(b)-t(a):a.n.localeCompare(b.n));
+  document.getElementById("list").innerHTML=arr.map(x=>{const c=x.cur||{};const s=x.d?.snowfall_sum?.[0];
+    return `<div class="it" data-id="${x.id}"><b>${esc(x.n)}</b><span class="t" style="color:${tCol(c.temperature_2m)}">${c.temperature_2m==null?"…":r1(c.temperature_2m)+" °C"}</span>
+    <small>${esc(x.r)} · ${x.el} m · ${esc(WC[c.weather_code]??"")}</small><span class="s">${s==null?"":s>0?"+"+r1(s)+" cm heute":"kein Neuschnee"}</span></div>`}).join("")||`<p class="note" style="margin:12px">Kein Skigebiet gefunden.</p>`;
+}
+document.getElementById("list").addEventListener("click",e=>{const it=e.target.closest(".it");if(!it)return;const x=R[+it.dataset.id];map.flyTo([x.lat,x.lon],11);openPanel(x)});
+document.getElementById("q").addEventListener("input",drawList);
+document.getElementById("sort").addEventListener("change",drawList);
+
+// Wetter: ein einziger Open-Meteo-Request für alle Orte (kein Key nötig)
+async function loadWeather(){
+  const u=document.getElementById("upd");u.textContent="Wetter wird geladen …";
+  const p=new URLSearchParams({latitude:R.map(x=>x.lat).join(","),longitude:R.map(x=>x.lon).join(","),elevation:R.map(x=>x.el).join(","),
+    current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snow_depth,freezing_level_height,is_day",
+    daily:"weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,sunshine_duration,wind_gusts_10m_max",
+    timezone:"Europe/Zurich",forecast_days:"5"});
+  try{let res=await fetch("https://api.open-meteo.com/v1/forecast?"+p);
+    if(res.status===400){ // Fallback, falls eine Variable im Modell fehlt
+      p.set("current","temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,is_day");
+      p.set("daily","weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,sunshine_duration");
+      res=await fetch("https://api.open-meteo.com/v1/forecast?"+p)}
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    let data=await res.json();if(!Array.isArray(data))data=[data];
+    data.forEach((d,i)=>{R[i].cur=d.current;R[i].d=d.daily});
+    u.textContent="Stand "+new Date().toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){u.textContent="Wetter nicht erreichbar ("+e.message+")"}
+  drawMarkers();drawList();if(cur)openPanel(cur,true);
+}
+document.getElementById("reload").onclick=loadWeather;
+
+// Detailpanel
+let cur=null;
+const panel=document.getElementById("panel");
+document.getElementById("pClose").onclick=()=>{panel.classList.remove("open");cur=null;document.getElementById("pBody").innerHTML=""};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("pClose").click()});
+function openPanel(x,keepCams){
+  cur=x;panel.classList.add("open");
+  document.querySelectorAll(".it").forEach(e=>e.classList.toggle("on",+e.dataset.id===x.id));
+  document.getElementById("pTitle").textContent=x.n;
+  document.getElementById("pSub").textContent=`${x.r} · Wetter auf ${x.el} m ü. M.`;
+  const c=x.cur||{},d=x.d;
+  const days=d?d.time.map((t,i)=>`<div><b>${new Date(t+"T12:00").toLocaleDateString("de-CH",{weekday:"short"})}</b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°<br><small>${esc(WC[d.weather_code[i]]??"")}</small><div class="sn">${d.snowfall_sum[i]>0?"+"+r1(d.snowfall_sum[i])+" cm":"–"}</div></div>`).join(""):"";
+  const camBox=keepCams?document.getElementById("camBox")?.outerHTML:null;
+  document.getElementById("pBody").innerHTML=`
+   <div class="now"><span class="big" style="color:${tCol(c.temperature_2m)}">${c.temperature_2m==null?"–":Math.round(c.temperature_2m)+"°"}</span>
+     <b>${esc(WC[c.weather_code]??"Keine Daten")}</b><small>gefühlt ${r1(c.apparent_temperature)} °C</small></div>
+   <div class="kv">
+     <div><span>Wind</span><b>${r1(c.wind_speed_10m)} km/h</b></div>
+     <div><span>Böen</span><b>${r1(c.wind_gusts_10m)} km/h</b></div>
+     <div><span>Bewölkung</span><b>${c.cloud_cover??"–"} %</b></div>
+     <div><span>Schneehöhe*</span><b>${c.snow_depth==null?"–":Math.round(c.snow_depth*100)+" cm"}</b></div>
+     <div><span>Nullgradgrenze</span><b>${c.freezing_level_height==null?"–":Math.round(c.freezing_level_height)+" m"}</b></div>
+     <div><span>Sonne heute</span><b>${d?r1(d.sunshine_duration[0]/3600)+" h":"–"}</b></div>
+   </div>
+   <div><h3>5-Tage-Prognose</h3><div class="days">${days}</div></div>
+   ${camBox||`<div id="camBox"><h3>Live-Webcams</h3><div id="cams"></div></div>`}
+   <div class="links"><a href="${esc(x.w)}" target="_blank" rel="noopener">Offizielle Website</a>
+     <a class="alt" href="https://www.windy.com/-Webcams/webcams?${x.lat},${x.lon},12" target="_blank" rel="noopener">Webcams auf Windy</a></div>
+   <p class="note">* Schneehöhe ist ein Modellwert von Open-Meteo, keine gemessene Pistenmeldung.</p>`;
+  if(!keepCams)loadCams(x);
+}
+
+// Webcams via Windy Webcams API v3 (Key nötig)
+async function loadCams(x){
+  const box=document.getElementById("cams");
+  if(!key){box.innerHTML=`<p class="note">Für eingebettete Live-Webcams oben rechts einen kostenlosen Windy-Webcams-API-Key hinterlegen. Ohne Key: Link «Webcams auf Windy» unten.</p>`;return}
+  box.innerHTML=`<p class="note">Webcams werden geladen …</p>`;
+  try{
+    // Bild-URLs laufen im Gratis-Tarif nach 10 Min. ab -> bei jedem Öffnen neu abfragen
+    const url=`https://api.windy.com/webcams/api/v3/webcams?nearby=${x.lat},${x.lon},15&limit=12&lang=de&include=images,player,location,urls`;
+    const res=await fetch(url,{headers:{"x-windy-api-key":key}});
+    if(!res.ok)throw new Error(res.status===401||res.status===403?"Key ungültig":"HTTP "+res.status);
+    const j=await res.json();const cams=j.webcams||[];
+    if(cur!==x)return;
+    if(!cams.length){box.innerHTML=`<p class="note">Keine Webcams im Umkreis von 15 km gefunden.</p>`;return}
+    box.innerHTML=`<div id="pl"></div><div class="cams">${cams.map((w,i)=>{
+      const img=w.images?.current?.preview||w.images?.current?.thumbnail||"";
+      return `<button class="cam" data-i="${i}"><img loading="lazy" src="${esc(img)}" alt=""><span>${esc(w.title)}</span></button>`}).join("")}</div>`;
+    box.querySelectorAll(".cam").forEach(b=>b.onclick=()=>{const w=cams[+b.dataset.i];
+      const pick=v=>typeof v==="string"?v:(v?.embed||"");
+      const p=pick(w.player?.live)||pick(w.player?.day)||`https://webcams.windy.com/webcams/public/embed/player/${w.webcamId}/day`;
+      const det=w.urls?.detail||`https://www.windy.com/webcams/${w.webcamId}`;
+      document.getElementById("pl").innerHTML=`<iframe class="player" src="${esc(p)}" allowfullscreen></iframe><p class="note" style="margin-top:6px">${esc(w.title)}${w.location?.city?" · "+esc(w.location.city):""} · <a href="${esc(det)}" target="_blank" rel="noopener">auf Windy ansehen</a></p>`;
+      document.getElementById("pl").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  }catch(e){box.innerHTML=`<p class="note">Webcams konnten nicht geladen werden: ${esc(e.message)}</p>`}
+}
+
+// API-Key-Dialog
+const dlg=document.getElementById("keyDlg");
+document.getElementById("keyBtn").onclick=()=>{document.getElementById("keyIn").value=key;dlg.showModal()};
+document.getElementById("keyCancel").onclick=()=>dlg.close();
+const setKey=k=>{key=k;try{k?localStorage.setItem("windyKey",k):localStorage.removeItem("windyKey")}catch(e){}dlg.close();if(cur)loadCams(cur)};
+document.getElementById("keySave").onclick=()=>setKey(document.getElementById("keyIn").value.trim());
+document.getElementById("keyDel").onclick=()=>setKey("");
+
+drawMarkers();drawList();loadWeather();
+setInterval(loadWeather,15*60*1000);
+}
+</script>
+</body>
+</html>
