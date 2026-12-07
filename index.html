@@ -54,7 +54,7 @@ aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-
   <div class="hd-r">
     <span id="upd">Wetter wird geladen …</span>
     <button id="reload">Aktualisieren</button>
-    <button id="keyBtn">Webcam-API-Key</button>
+    <button id="keyBtn">Eigener Webcam-Key</button>
   </div>
 </header>
 
@@ -127,7 +127,7 @@ h3{font-size:17px;margin-bottom:8px}
 
 <dialog id="keyDlg">
   <h3>Windy Webcams API-Key</h3>
-  <p class="note">Mit einem kostenlosen Key von <b>api.windy.com/keys</b> (Produkt «Webcams») lädt die Karte alle Live-Webcams im Umkreis jedes Skigebiets. Der Key bleibt nur in diesem Browser gespeichert.</p>
+  <p class="note">Optional: Die Webcams laufen standardmässig über den Bergblick-Server. Mit einem eigenen kostenlosen Key von <b>api.windy.com/keys</b> (Produkt «Webcams») fragt dein Browser Windy direkt ab. Der Key bleibt nur in diesem Browser gespeichert.</p>
   <input id="keyIn" placeholder="API-Key einfügen" autocomplete="off">
   <div class="row"><button id="keyDel">Entfernen</button><button id="keyCancel">Abbrechen</button><button class="p" id="keySave">Speichern</button></div>
 </dialog>
@@ -169,6 +169,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const r1=v=>v==null?"–":Math.round(v*10)/10;
 const tCol=t=>{if(t==null)return"#64748b";const s=[[-15,"#5b21b6"],[-8,"#2563eb"],[-3,"#38bdf8"],[0,"#94a3b8"],[5,"#f59e0b"],[10,"#dc2626"]];
   if(t<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(t<=s[i][0])return s[i][1];return s[s.length-1][1]};
+const PROXY="https://rrydcfjetigzesebghrg.supabase.co/functions/v1/bergblick-webcams";
 let key="";try{key=localStorage.getItem("windyKey")||""}catch(e){}
 
 // Karte: swisstopo (frei nutzbar) + Luftbild
@@ -253,13 +254,14 @@ function openPanel(x,keepCams){
 // Webcams via Windy Webcams API v3 (Key nötig)
 async function loadCams(x){
   const box=document.getElementById("cams");
-  if(!key){box.innerHTML=`<p class="note">Für eingebettete Live-Webcams oben rechts einen kostenlosen Windy-Webcams-API-Key hinterlegen. Ohne Key: Link «Webcams auf Windy» unten.</p>`;return}
   box.innerHTML=`<p class="note">Webcams werden geladen …</p>`;
   try{
+    // Standard: Proxy (Key liegt geheim auf dem Server). Eigener Key im Dialog überschreibt ihn.
     // Bild-URLs laufen im Gratis-Tarif nach 10 Min. ab -> bei jedem Öffnen neu abfragen
-    const url=`https://api.windy.com/webcams/api/v3/webcams?nearby=${x.lat},${x.lon},15&limit=12&lang=de&include=images,player,location,urls`;
-    const res=await fetch(url,{headers:{"x-windy-api-key":key}});
-    if(!res.ok)throw new Error(res.status===401||res.status===403?"Key ungültig":"HTTP "+res.status);
+    const res=key
+      ?await fetch(`https://api.windy.com/webcams/api/v3/webcams?nearby=${x.lat},${x.lon},15&limit=12&lang=de&include=images,player,location,urls`,{headers:{"x-windy-api-key":key}})
+      :await fetch(`${PROXY}?lat=${x.lat}&lon=${x.lon}&radius=15`);
+    if(!res.ok)throw new Error(res.status===401||res.status===403?"Key ungültig":res.status===503?"Webcam-Dienst noch nicht eingerichtet":"HTTP "+res.status);
     const j=await res.json();const cams=j.webcams||[];
     if(cur!==x)return;
     if(!cams.length){box.innerHTML=`<p class="note">Keine Webcams im Umkreis von 15 km gefunden.</p>`;return}
