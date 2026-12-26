@@ -24,8 +24,7 @@ export function initMap({ resortClick, liftClick }) {
     compact: true,
     customAttribution: [
       '<a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar</a> (CC BY 4.0)',
-      'Lifte/Pisten: <a href="https://openskimap.org" target="_blank" rel="noopener">OpenSkiData</a>',
-      '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> (ODbL)',
+            'Lifte/Pisten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> (ODbL)',
       'Karte: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>',
       'Relief: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> (USGS, NOAA u. a.)',
     ],

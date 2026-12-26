@@ -3,8 +3,7 @@
 // LiftRadar bittet, jede Datei hoechstens 1x pro Stunde zu lesen – darum wird hier zwischengespeichert.
 //   GET ?list=1     -> alle Schweizer Skigebiete (Kurzfassung) + Verbuende
 //   GET ?id=zermatt -> alles zu einem Skigebiet
-//   GET ?geo=zermatt -> Lifte, Pisten und Umriss aus den LiftRadar-Kartenkacheln
-//                        (OpenSkiData / OpenSkiMap.org, © OpenStreetMap-Mitwirkende, ODbL)
+// Lifte und Pisten fuer die Karte kommen nicht mehr von hier, sondern aus OpenStreetMap (data/geo/).
 const ALLOWED = ["https://pipo0911.github.io", "https://schneeblick.ch", "https://www.schneeblick.ch", "null", "http://localhost", "http://127.0.0.1"];
 const UA = "Schneeblick/2.0 (+https://schneeblick.ch; https://github.com/Pipo0911/bergblick-schweiz)";
 const LR = "https://liftradar.eu";
@@ -45,19 +44,6 @@ function cors(origin: string | null) {
 // deno-lint-ignore no-explicit-any
 type Any = any;
 
-// Kacheln auf Zoom 10, die einen Ausschnitt abdecken
-function tilesFor(s: number, w: number, n: number, e: number) {
-  const z = 1024, tx = (lon: number) => Math.floor((lon + 180) / 360 * z);
-  const ty = (lat: number) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * z); };
-  const out: [number, number][] = [];
-  for (let x = tx(w); x <= tx(e); x++) for (let y = ty(n); y <= ty(s); y++) out.push([x, y]);
-  return out.slice(0, 12);
-}
-const TILES = "https://tiles.liftradar.eu/ski/v1/";
-async function tile(x: number, y: number) {
-  return cached(`tile:${x}/${y}`, 24 * H, () => getJson(`${TILES}10/${x}/${y}.json`));
-}
-
 // parallele Arrays {time:[],lift:[],status:[]} -> [{time,lift,status}]
 function toRows(c: Any): Any[] {
   if (Array.isArray(c)) return c;
@@ -95,43 +81,6 @@ Deno.serve(async (req) => {
     const u = new URL(req.url);
     const list = await swissList();
     if (u.searchParams.has("list")) return json(list);
-
-    const gid = u.searchParams.get("geo");
-    if (gid !== null) {
-      const r = list.resorts.find((x: Any) => x.id === gid);
-      if (!r || !r.location) return json({ error: "Unbekanntes Skigebiet" }, 404);
-      const out = await cached(`geo:${gid}`, 24 * H, async () => {
-        const det: Any = await opt(getJson(`${LR}/json/ch/${gid}.details.json`));
-        const pts = [r.location, det?.bottom, det?.top].filter((p: Any) => p && typeof p.lat === "number");
-        const la = pts.map((p: Any) => p.lat), lo = pts.map((p: Any) => p.lon), pad = 0.05;
-        const s = Math.min(...la) - pad, n = Math.max(...la) + pad, w = Math.min(...lo) - pad * 1.4, e = Math.max(...lo) + pad * 1.4;
-        const inBox = (c: number[][]) => c.some((p) => p[1] >= s && p[1] <= n && p[0] >= w && p[0] <= e);
-        const key = "ch/" + gid, seen = new Set<string>();
-        const lifts: Any[] = [], runs: Any[] = [], areas: Any[] = [];
-        const ts = await Promise.all(tilesFor(s, w, n, e).map(([x, y]) => opt(tile(x, y))));
-        for (const t of ts as Any[]) {
-          if (!t) continue;
-          for (const a of t.areas || []) {
-            if (a.lr?.id === key && a.outline && !seen.has(a.osm)) { seen.add(a.osm); areas.push({ name: a.name, outline: a.outline }); }
-          }
-          for (const l of t.lifts || []) {
-            if (!l.c || (l.lr !== key && !(l.lr == null && inBox(l.c)))) continue;
-            const k = l.osm || JSON.stringify(l.c[0]); if (seen.has(k)) continue; seen.add(k);
-            lifts.push({ type: l.type, name: l.name || null, ref: l.ref || null, status: l.status || null, lr: l.lr || null,
-              item: l.item ? String(l.item).split("/").pop() : null, tunnel: !!l.tunnel, c: l.c.map((p: number[]) => [p[0], p[1]]) });
-          }
-          for (const x of t.runs || []) {
-            if (!x.c || !(x.uses || []).includes("downhill")) continue;
-            if (x.lr !== key && !(x.lr == null && inBox(x.c))) continue;
-            const k = x.osm || JSON.stringify(x.c[0]); if (seen.has(k)) continue; seen.add(k);
-            runs.push({ d: x.difficulty || null, name: x.name || null, ref: x.ref || null, lr: x.lr || null,
-              item: x.item ? String(x.item).split("/").pop() : null, shared: x.shared || null, tunnel: !!x.tunnel, c: x.c });
-          }
-        }
-        return { bbox: [w, s, e, n], lifts, runs, areas };
-      });
-      return json(out, 200, 3600);
-    }
 
     const id = u.searchParams.get("id") || "";
     if (!/^[a-z0-9-]{2,80}$/.test(id) || !list.resorts.some((r: Any) => r.id === id)) {

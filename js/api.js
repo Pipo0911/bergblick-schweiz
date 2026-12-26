@@ -29,7 +29,8 @@ async function getJson(url, { timeout = 20000, cache = true } = {}) {
 export const api = {
   list: (fresh = false) => getJson(`${DATA}?list=1`, { cache: !fresh }),
   resort: (id) => getJson(`${DATA}?id=${encodeURIComponent(id)}`),
-  geo: (id) => getJson(`${DATA}?geo=${encodeURIComponent(id)}`, { timeout: 30000 }),
+  // Lifte und Pisten aus OpenStreetMap, als eigene Dateien auf schneeblick.ch (scripts/build-ski-geo.mjs)
+  geo: (id) => getJson(`data/geo/${encodeURIComponent(id)}.json`, { timeout: 15000 }),
   // Bild-Links von Windy laufen nach 10 Min. ab, darum hier nicht zwischenspeichern.
   webcams: (lat, lon) => getJson(`${CAMS}?lat=${lat}&lon=${lon}&radius=15`, { cache: false }),
 };

@@ -20,7 +20,7 @@ Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee,
 | Frontend | statische Seite ohne Build (`index.html`, `css/`, ES-Module in `js/`), MapLibre GL 4.7, maplibre-contour, GitHub Pages |
 | Grundkarte | OpenFreeMap (Stil «Fiord»), Relief und Höhenlinien aus Terrain Tiles (Mapzen) |
 | Skigebietsdaten | [LiftRadar](https://liftradar.eu) (CC BY 4.0; Schweizer Daten von infosnow und SLF, Wetter von Open-Meteo) über den Proxy `bergblick-data` |
-| Lifte und Pisten auf der Karte | LiftRadar-Kartenkacheln (OpenSkiData / OpenSkiMap.org, © OpenStreetMap-Mitwirkende, ODbL) über `bergblick-data` |
+| Lifte und Pisten auf der Karte | OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), monatlich selbst aufbereitet nach `data/geo/` (`scripts/build-ski-geo.mjs`, GitHub Action «Kartendaten aktualisieren») |
 | Webcams | Windy Webcams API v3 über den Proxy `bergblick-webcams` |
 | Statistik | GoatCounter (ohne Cookies), bergblick.goatcounter.com |
 
@@ -39,6 +39,9 @@ icons/                                     Logo (SVG) und App-Icons (PNG)
 fonts/                                     Schriften Archivo und Inter, lokal (SIL OFL)
 vendor/                                    MapLibre GL JS und maplibre-contour, lokal (BSD-3)
 rechtliches.html                           Impressum, Haftung, Datenschutz, Quellen und Lizenzen
+data/geo/                                  Lifte, Pisten, Umrisse je Skigebiet aus OpenStreetMap (ODbL)
+scripts/build-ski-geo.mjs                  baut data/geo/ aus OpenStreetMap und ordnet die LiftRadar-IDs zu
+.github/workflows/ski-geo.yml              führt das Skript monatlich oder per Knopfdruck aus
 supabase/functions/bergblick-data/         Proxy für LiftRadar (Liste, Skigebiet, Kartendaten)
 supabase/functions/bergblick-webcams/      Proxy für die Windy-API
 ```
@@ -64,4 +67,4 @@ Läuft die Seite unter einer anderen Adresse, muss sie in `ALLOWED` in beiden Fu
 - Die Wetterwerte sind Modellprognosen.
 
 ## Datenquellen
-Skigebiete: LiftRadar (liftradar.eu, CC BY 4.0) mit Daten von infosnow, SLF und Open-Meteo · Lifte/Pisten: OpenSkiData, © OpenStreetMap-Mitwirkende (ODbL) · Grundkarte: OpenFreeMap, © OpenMapTiles, OpenStreetMap · Relief: Terrain Tiles (Mapzen) · Webcams: Windy.com
+Skigebiete: LiftRadar (liftradar.eu, CC BY 4.0) mit Daten von infosnow, SLF und Open-Meteo · Lifte/Pisten: © OpenStreetMap-Mitwirkende (ODbL) · Grundkarte: OpenFreeMap, © OpenMapTiles, OpenStreetMap · Relief: Terrain Tiles (Mapzen) · Webcams: Windy.com
