@@ -109,8 +109,14 @@ const geomOf = (el) => (el.geometry || []).map((g) => [g.lon, g.lat]);
 /* ---------- Namen vergleichen ---------- */
 const STOP = new Set(["sesselbahn", "sessellift", "skilift", "gondelbahn", "gondel", "luftseilbahn", "seilbahn", "bahn", "lift", "telesiege", "telecabine",
   "teleski", "telepherique", "funivia", "seggiovia", "sciovia", "cabinovia", "chairlift", "gondola", "piste", "abfahrt", "de", "du", "des", "la", "le", "les",
-  "der", "die", "das", "und", "et", "the", "of", "kids", "er", "4er", "6er", "8er", "2er", "3er"]);
+  "der", "die", "das", "und", "et", "the", "of", "kids", "express", "funicular", "standseilbahn", "er", "4er", "6er", "8er", "2er", "3er"]);
+// "A2 • Sunnegga - Blauherd" -> { code: "a2", rest: "Sunnegga - Blauherd" }; "100 Gendusas" -> { code: "100", ... }
+function splitCode(s) {
+  const m = String(s || "").match(/^\s*([A-Za-z]{0,2}\d{1,3}[a-z]?)\s*(?:[•·:.\-–]\s*|\s+)(.+)$/);
+  return m ? { code: m[1].toLowerCase(), rest: m[2] } : { code: null, rest: String(s || "") };
+}
 function tokens(s) {
+  s = splitCode(s).rest;
   return new Set(String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ")
     .filter((t) => t.length > 1 && !STOP.has(t) && !/^\d+er$/.test(t)));
 }
@@ -133,12 +139,16 @@ const OSM_DIFF_TO_LR = { novice: "easy", easy: "easy", intermediate: "intermedia
 function matchLifts(osmLifts, lrLifts) {
   const pairs = [];
   for (const o of osmLifts) for (const l of lrLifts) {
-    const len = l.map_length_m || l.length_m;
-    const lenScore = len && o.len ? Math.max(0, 1 - Math.abs(o.len - len) / Math.max(len, 50) / 0.12) : 0; // 12 % Toleranz
     const typeOk = LIFT_GROUP(o.type) === LIFT_GROUP(l.type);
-    const ns = nameScore(o.name, l.name);
-    const score = lenScore * 0.55 + ns * 0.35 + (typeOk ? 0.1 : -0.3);
-    if (score >= 0.5 || (ns >= 0.99 && typeOk && lenScore > 0.2)) pairs.push([score, o, l]);
+    const len = l.map_length_m || l.length_m;
+    // LiftRadar misst schräg, OSM waagrecht: Verhältnis 0.9 … 1.3 ist plausibel
+    const ratio = len && o.len ? len / o.len : null;
+    const lenScore = ratio ? Math.max(0, 1 - Math.abs(Math.log(ratio / 1.08)) / 0.2) : 0;
+    const lenBad = ratio && (ratio < 0.75 || ratio > 1.6);
+    const ns = Math.max(nameScore(o.name, l.name), o.ref && splitCode(l.name).code === String(o.ref).toLowerCase() ? 0.8 : 0);
+    let score = ns * 0.6 + lenScore * 0.3 + (typeOk ? 0.15 : -0.4);
+    if (lenBad) score -= 0.4;
+    if (score >= 0.6) pairs.push([score, o, l]);
   }
   pairs.sort((a, b) => b[0] - a[0]);
   const usedO = new Set(), usedL = new Set();
@@ -149,19 +159,51 @@ function matchLifts(osmLifts, lrLifts) {
   return usedL.size;
 }
 function matchRuns(osmRuns, lrSlopes) {
+  const lr = lrSlopes.map((x) => ({ x, code: (x.ref ? String(x.ref) : splitCode(x.name).code || "").toLowerCase() || null }));
   let n = 0;
   for (const o of osmRuns) {
+    const oref = o.ref ? String(o.ref).toLowerCase() : null;
     let best = null, bestS = 0;
-    for (const s of lrSlopes) {
-      let sc = 0;
-      if (o.ref && s.ref && String(o.ref).toLowerCase() === String(s.ref).toLowerCase()) sc += 0.6;
-      sc += nameScore(o.name, s.name) * 0.5;
-      if (o.d && OSM_DIFF_TO_LR[o.d] === s.difficulty) sc += 0.15;
-      if (sc > bestS) { bestS = sc; best = s; }
+    for (const { x, code } of lr) {
+      const refOk = oref && code && oref === code;
+      const ns = nameScore(o.name, x.name);
+      const diffOk = o.d && OSM_DIFF_TO_LR[o.d] === x.difficulty;
+      const sc = (refOk ? 0.55 : 0) + ns * 0.5 + (diffOk ? 0.15 : 0) - (oref && code && !refOk ? 0.3 : 0);
+      if (sc > bestS) { bestS = sc; best = x; }
     }
-    if (best && bestS >= 0.6) { o.item = best.id; n++; }
+    if (best && bestS >= 0.65) { o.item = best.id; n++; }
   }
   return n;
+}
+
+// Zerstückelte Lift-Ways mit gleichem Namen und Typ zu einer Linie zusammenfügen
+function mergeLifts(list) {
+  const near = (a, b) => dist(a, b) < 8;
+  const out = [], groups = new Map();
+  for (const l of list) {
+    if (!l.name) { out.push(l); continue; }
+    const k = `${l.type}|${l.name}`; (groups.get(k) || groups.set(k, []).get(k)).push(l);
+  }
+  for (const g of groups.values()) {
+    const rest = [...g];
+    while (rest.length) {
+      let cur = rest.shift(), c = [...cur.c], grown = true;
+      while (grown) {
+        grown = false;
+        for (let i = 0; i < rest.length; i++) {
+          const o = rest[i].c;
+          if (near(c.at(-1), o[0])) c = c.concat(o.slice(1));
+          else if (near(c.at(-1), o.at(-1))) c = c.concat([...o].reverse().slice(1));
+          else if (near(c[0], o.at(-1))) c = o.concat(c.slice(1));
+          else if (near(c[0], o[0])) c = [...o].reverse().concat(c.slice(1));
+          else continue;
+          rest.splice(i, 1); grown = true; break;
+        }
+      }
+      out.push({ ...cur, c, len: lineLength(c) });
+    }
+  }
+  return out;
 }
 
 /* ---------- Ablauf ---------- */
@@ -201,9 +243,10 @@ for (const el of els) {
   }
 }
 // Pisten-Ways, die auch als Relation vorkommen, nur einmal behalten (Relation hat die besseren Namen)
+const liftsM = mergeLifts(lifts);
 const relWays = new Set(runs.filter((r) => r.osm.startsWith("r")).map((r) => "w" + r.osm.split("w")[1]));
 const runsU = runs.filter((r) => !(r.osm.startsWith("w") && relWays.has(r.osm) && !r.name));
-console.log(`OSM: ${lifts.length} Lifte, ${runsU.length} Pistenstücke, ${areas.length} Skigebiets-Flächen`);
+console.log(`OSM: ${liftsM.length} Lifte, ${runsU.length} Pistenstücke, ${areas.length} Skigebiets-Flächen`);
 
 const { resorts, det } = await loadLiftRadar();
 console.log(`LiftRadar: ${resorts.length} Schweizer Skigebiete`);
@@ -219,7 +262,7 @@ for (const r of resorts) {
   const pad = 0.05;
   const bbox = [Math.min(...pts.map((p) => p.lon)) - pad * 1.4, Math.min(...pts.map((p) => p.lat)) - pad,
     Math.max(...pts.map((p) => p.lon)) + pad * 1.4, Math.max(...pts.map((p) => p.lat)) + pad];
-  const L = lifts.filter((l) => l.c.some((p) => inBox(p, bbox))).map((l) => ({ ...l, item: null }));
+  const L = liftsM.filter((l) => l.c.some((p) => inBox(p, bbox))).map((l) => ({ ...l, item: null }));
   const P = runsU.filter((x) => x.c.some((p) => inBox(p, bbox))).map((x) => ({ ...x, item: null }));
   const nl = matchLifts(L, d.lifts || []);
   const np = matchRuns(P, d.slopes || []);
