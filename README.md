@@ -1,8 +1,8 @@
-# Pistenblick
+# Schneeblick
 
 Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee, Lawinengefahr, Wetter am Berg und Webcams.
 
-**Live:** https://pipo0911.github.io/bergblick-schweiz/ (geplant: https://pistenblick.ch) · direkter Link zu einem Gebiet: `…/#zermatt`
+**Live:** https://pipo0911.github.io/bergblick-schweiz/ (geplant: https://schneeblick.ch) · direkter Link zu einem Gebiet: `…/#zermatt`
 
 ## Funktionen
 - **Favoriten:** Skigebiete mit dem Stern merken; Filter «Favoriten», Favoriten stehen oben in der Liste und haben auf der Karte einen gelben Rand (gespeichert im Browser)

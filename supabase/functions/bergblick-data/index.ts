@@ -1,12 +1,12 @@
-// Pistenblick – Daten aller Schweizer Skigebiete.
+// Schneeblick – Daten aller Schweizer Skigebiete.
 // Quelle: LiftRadar (liftradar.eu, CC BY 4.0); CH-Bedingungen von infosnow und SLF, Wetter von Open-Meteo.
 // LiftRadar bittet, jede Datei hoechstens 1x pro Stunde zu lesen – darum wird hier zwischengespeichert.
 //   GET ?list=1     -> alle Schweizer Skigebiete (Kurzfassung) + Verbuende
 //   GET ?id=zermatt -> alles zu einem Skigebiet
 //   GET ?geo=zermatt -> Lifte, Pisten und Umriss aus den LiftRadar-Kartenkacheln
 //                        (OpenSkiData / OpenSkiMap.org, © OpenStreetMap-Mitwirkende, ODbL)
-const ALLOWED = ["https://pipo0911.github.io", "https://pistenblick.ch", "https://www.pistenblick.ch", "null", "http://localhost", "http://127.0.0.1"];
-const UA = "Pistenblick/2.0 (+https://pistenblick.ch; https://github.com/Pipo0911/bergblick-schweiz)";
+const ALLOWED = ["https://pipo0911.github.io", "https://schneeblick.ch", "https://www.schneeblick.ch", "null", "http://localhost", "http://127.0.0.1"];
+const UA = "Schneeblick/2.0 (+https://schneeblick.ch; https://github.com/Pipo0911/bergblick-schweiz)";
 const LR = "https://liftradar.eu";
 const H = 3600_000;
 
