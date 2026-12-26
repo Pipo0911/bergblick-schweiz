@@ -161,12 +161,14 @@ function matchLifts(cands, lrLifts) {
   const pairs = [];
   for (const o of cands) for (const l of lrLifts) { const sc = liftPairScore(o, l); if (sc >= 0.6) pairs.push([sc, o, l]); }
   pairs.sort((a, b) => b[0] - a[0]);
-  const usedO = new Set(), usedL = new Set(), mode = new Map();
+  const usedO = new Set(), usedL = new Set(), mode = new Map(), ranges = new Map();
   for (const [, o, l] of pairs) {
     if (usedO.has(o) || usedL.has(l.id)) continue;
     const root = o.parent || o, m = mode.get(root);
     if ((o.parent && m === "full") || (!o.parent && m === "parts")) continue;
+    if (o.parent && (ranges.get(root) || []).some(([a, b]) => o.range[0] < b && a < o.range[1])) continue; // Abschnitte dürfen sich nicht überlappen
     usedO.add(o); usedL.add(l.id); o.item = l.id; mode.set(root, o.parent ? "parts" : "full");
+    if (o.parent) (ranges.get(root) || ranges.set(root, []).get(root)).push(o.range);
   }
   return mode;
 }
@@ -291,12 +293,14 @@ for (const l of liftsM) {
     if (st && st !== a && st !== b && !cuts.some((c) => c.st === st)) cuts.push({ i, st });
   }
   if (!cuts.length) continue;
-  const pts = [{ i: 0, st: a }, ...cuts, { i: l.c.length - 1, st: b }];
-  l.parts = [];
-  for (let k = 0; k < pts.length - 1; k++) {
-    const c = l.c.slice(pts[k].i, pts[k + 1].i + 1);
-    l.parts.push({ ...l, parts: undefined, osm: `${l.osm}s${k + 1}`, parent: l, c, len: lineLength(c),
-      stName: pts[k].st && pts[k + 1].st ? `${cleanSt(pts[k].st.name)} - ${cleanSt(pts[k + 1].st.name)}` : null });
+  const pts = [{ i: 0, st: a }, ...cuts.slice(0, 10), { i: l.c.length - 1, st: b }];
+  l.parts = []; l.cutIdx = pts.map((x) => x.i);
+  // alle zusammenhängenden Abschnitte von Station k bis Station m (ohne die ganze Linie)
+  for (let k = 0; k < pts.length - 1; k++) for (let m = k + 1; m < pts.length; m++) {
+    if (k === 0 && m === pts.length - 1) continue;
+    const c = l.c.slice(pts[k].i, pts[m].i + 1);
+    l.parts.push({ ...l, parts: undefined, osm: `${l.osm}s${k + 1}-${m}`, parent: l, range: [k, m], c, len: lineLength(c),
+      stName: pts[k].st && pts[m].st ? `${cleanSt(pts[k].st.name)} - ${cleanSt(pts[m].st.name)}` : null });
   }
 }
 console.log(`OSM: ${stations.length} Stationen, ${liftsM.filter((l) => l.parts).length} Bahnen mit Zwischenstationen`);
@@ -360,7 +364,17 @@ for (const r of resorts) {
   const fixedRoots = new Set(cands.filter((l) => l.fixed).map((l) => l.parent || l));
   matchLifts(cands.filter((l) => !l.fixed && !l.blocked && !fixedRoots.has(l.parent || l)), (d.lifts || []).filter((l) => !takenL.has(l.id)));
   // Ganze Bahn oder Sektionen ausgeben, je nachdem was zugeordnet wurde
-  let L = full.flatMap((f) => (f.parts && f.parts.some((x) => x.item) && !f.item ? f.parts : [f]));
+  // Bei Sektionen: zugeordnete Abschnitte plus die nicht zugeordneten Lücken dazwischen
+  const piecesOf = (f) => {
+    const got = f.parts.filter((x) => x.item).sort((a, b) => a.range[0] - b.range[0]), out = [...got];
+    let pos = 0; const n = f.cutIdx.length - 1;
+    for (const g of [...got, { range: [n, n] }]) {
+      if (g.range[0] > pos) out.push({ ...f, parts: undefined, osm: `${f.osm}s${pos + 1}-${g.range[0]}`, item: null, c: f.c.slice(f.cutIdx[pos], f.cutIdx[g.range[0]] + 1) });
+      pos = Math.max(pos, g.range[1]);
+    }
+    return out;
+  };
+  let L = full.flatMap((f) => (f.parts && f.parts.some((x) => x.item) && !f.item ? piecesOf(f) : [f]));
   // Übrig gebliebene Einzelstücke: genau ein freier Lift desselben Typs auf beiden Seiten -> zusammen
   const usedNow = new Set(L.map((l) => l.item).filter(Boolean));
   const freeLr = (d.lifts || []).filter((l) => !usedNow.has(l.id));
@@ -429,7 +443,7 @@ await writeFile(join(OUT, "index.json"), JSON.stringify({
 }, null, 1));
 
 // Bericht: was fehlt, mit Links zum Nachtragen in OpenStreetMap
-const osmLink = (id) => id?.startsWith("w") ? `https://www.openstreetmap.org/way/${id.slice(1).split("s")[0]}` : id?.startsWith("r") ? `https://www.openstreetmap.org/relation/${id.slice(1).split("w")[0]}` : "";
+const osmLink = (id) => id?.startsWith("w") ? `https://www.openstreetmap.org/way/${id.slice(1).split(/[s-]/)[0]}` : id?.startsWith("r") ? `https://www.openstreetmap.org/relation/${id.slice(1).split("w")[0]}` : "";
 const lines = [
   "# Fehlende Zuordnungen", "",
   `Stand: ${new Date().toISOString().slice(0, 10)} · Lifte ${total.lifts_matched}/${total.lifts_lr} · Pisten ${total.runs_lr_matched}/${total.runs_lr}`, "",
