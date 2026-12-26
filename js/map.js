@@ -1,6 +1,6 @@
 // Karte: OpenFreeMap «Fiord», Relief und Höhenlinien (Terrain Tiles), Skigebiete, Lifte und Pisten.
 /* global maplibregl, mlcontour */
-import { $, esc, bboxOf, STATUS_TEXT } from "./util.js";
+import { $, esc, bboxOf, STATUS_TEXT } from "./util.js?v=20261226-2";
 
 const EMPTY = { type: "FeatureCollection", features: [] };
 const SKI_SOURCES = ["ski-area", "ski-runs", "ski-lifts", "ski-stations"];

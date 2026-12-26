@@ -1,11 +1,11 @@
 // Start und Ablaufsteuerung: Daten laden, Routing über #id, Karte, Liste und Detailansicht verbinden.
-import { $, isPhone } from "./util.js";
-import { api } from "./api.js";
-import { favorites } from "./favorites.js";
-import { Sheet } from "./sheet.js";
-import * as map from "./map.js";
-import * as list from "./list.js";
-import * as resort from "./resort.js";
+import { $, isPhone } from "./util.js?v=20261226-2";
+import { api } from "./api.js?v=20261226-2";
+import { favorites } from "./favorites.js?v=20261226-2";
+import { Sheet } from "./sheet.js?v=20261226-2";
+import * as map from "./map.js?v=20261226-2";
+import * as list from "./list.js?v=20261226-2";
+import * as resort from "./resort.js?v=20261226-2";
 
 const store = { resorts: [], groups: {}, current: null, detail: null, geo: null, prevView: null, token: 0, camsFor: null };
 
