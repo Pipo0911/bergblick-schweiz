@@ -36,6 +36,9 @@ js/sheet.js                                ziehbare Bottom-Sheets fürs Handy
 js/favorites.js                            Favoriten (localStorage)
 js/util.js                                 Hilfsfunktionen, Formatierung, Beschriftungen
 icons/                                     Logo (SVG) und App-Icons (PNG)
+fonts/                                     Schriften Archivo und Inter, lokal (SIL OFL)
+vendor/                                    MapLibre GL JS und maplibre-contour, lokal (BSD-3)
+rechtliches.html                           Impressum, Haftung, Datenschutz, Quellen und Lizenzen
 supabase/functions/bergblick-data/         Proxy für LiftRadar (Liste, Skigebiet, Kartendaten)
 supabase/functions/bergblick-webcams/      Proxy für die Windy-API
 ```

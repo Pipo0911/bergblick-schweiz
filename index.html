@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preconnect" href="https://rrydcfjetigzesebghrg.supabase.co" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
       </div>
     </div>
     <div class="results" id="results"></div>
-    <div class="finder-foot">Daten: <a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar (liftradar.eu)</a>, CC BY 4.0, mit <a href="https://www.infosnow.ch" target="_blank" rel="noopener">infosnow</a>, <a href="https://www.slf.ch" target="_blank" rel="noopener">SLF</a> und <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Webcams: <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · Kein offizielles Angebot der Skigebiete, Angaben ohne Gewähr.</div>
+    <div class="finder-foot">Daten: <a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar (liftradar.eu)</a>, CC BY 4.0, mit <a href="https://www.infosnow.ch" target="_blank" rel="noopener">infosnow</a>, <a href="https://www.slf.ch" target="_blank" rel="noopener">SLF</a> und <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Webcams: <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> · Kein offizielles Angebot der Skigebiete, Angaben ohne Gewähr. · <a href="rechtliches.html">Impressum &amp; Datenschutz</a></div>
   </aside>
 
   <main class="mapwrap">
@@ -66,8 +66,8 @@
   <div class="pb" id="pb"></div>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/maplibre-contour.min.js"></script>
 <script type="module" src="js/main.js"></script>
 <script data-goatcounter="https://bergblick.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

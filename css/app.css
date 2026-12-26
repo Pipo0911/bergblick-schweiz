@@ -4,6 +4,14 @@
    Farbe: Nachtblau als Grund, Schweizer Rot als einziger Akzent, Statusfarben nur für Status
    Schrift: Archivo für Titel und Zahlen, Inter für Text, Ziffern immer tabellarisch
    Aufbau: Desktop Liste | Karte | Panel; Handy Karte im Vollbild mit Blatt von unten */
+/* Schriften lokal (SIL Open Font License, siehe fonts/) – keine Anfrage an Google */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/archivo-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/archivo-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/archivo-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
 
 :root {
   --bg: #0b1626; --surface: #101d31; --raised: #16263e; --raised-2: #1c2f4d; --line: #233654; --line-soft: #1b2b45;

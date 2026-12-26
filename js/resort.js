@@ -177,7 +177,7 @@ function overview() {
     ${A ? `<div class="card"><div class="card-h"><span>Lawinengefahr</span><span>${esc(A.region || "")}</span></div>
       <span class="v-l" style="font-size:22px;margin-top:8px">${av ? `<i class="lvl" style="background:${av[0]};${A.danger_level === 5 ? "color:#fff" : ""}">${esc(A.danger_level)}</i>${esc(av[1])}` : "–"}</span>
       ${A.problems?.length ? `<span class="sub">Lawinenprobleme: ${esc(A.problems.map((p) => AVALANCHE_PROBLEM[p] || p).join(", "))}</span>` : ""}
-      <span class="sub">Gültig ${esc(dateTime(A.valid_from))} bis ${esc(dateTime(A.valid_until))} · <a href="https://www.slf.ch/de/lawinenbulletin-und-schneesituation/" target="_blank" rel="noopener">Lawinenbulletin SLF</a></span></div>` : ""}
+      <span class="sub">Gültig ${esc(dateTime(A.valid_from))} bis ${esc(dateTime(A.valid_until))} · <a href="https://www.slf.ch/de/lawinenbulletin-und-schneesituation/" target="_blank" rel="noopener">Lawinenbulletin SLF</a></span><span class="sub" style="margin-top:4px">Nur zur Orientierung – verbindlich ist das aktuelle Lawinenbulletin des SLF.</span></div>` : ""}
     ${types ? `<div class="card"><div class="card-h"><span>Lifte nach Typ</span></div><div class="bars">${types}</div></div>` : ""}
     ${diffs ? `<div class="card"><div class="card-h"><span>Pisten nach Schwierigkeit</span></div><div class="bars">${diffs}</div></div>` : ""}
     <div class="grid">
