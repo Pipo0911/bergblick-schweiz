@@ -42,6 +42,9 @@ rechtliches.html                           Impressum, Haftung, Datenschutz, Quel
 data/geo/                                  Lifte, Pisten, Umrisse je Skigebiet aus OpenStreetMap (ODbL)
 scripts/build-ski-geo.mjs                  baut data/geo/ aus OpenStreetMap und ordnet die LiftRadar-IDs zu
 .github/workflows/ski-geo.yml              führt das Skript monatlich oder per Knopfdruck aus
+scripts/zuordnungen.json                   Korrekturen von Hand (OSM-Id → LiftRadar-Id, "-" = nie zuordnen)
+data/geo/fehlende-zuordnungen.md           Bericht: welche Lifte noch fehlen, mit Links zum Nachtragen in OpenStreetMap
+scripts/health-check.mjs, .github/workflows/health.yml   tägliche Prüfung von Website, Proxy, Webcams und Kartendaten; bei Fehler Issue + Mail
 supabase/functions/bergblick-data/         Proxy für LiftRadar (Liste, Skigebiet, Kartendaten)
 supabase/functions/bergblick-webcams/      Proxy für die Windy-API
 ```
@@ -68,3 +71,9 @@ Läuft die Seite unter einer anderen Adresse, muss sie in `ALLOWED` in beiden Fu
 
 ## Datenquellen
 Skigebiete: LiftRadar (liftradar.eu, CC BY 4.0) mit Daten von infosnow, SLF und Open-Meteo · Lifte/Pisten: © OpenStreetMap-Mitwirkende (ODbL) · Grundkarte: OpenFreeMap, © OpenMapTiles, OpenStreetMap · Relief: Terrain Tiles (Mapzen) · Webcams: Windy.com
+
+## Wartung
+
+- **Neue Version ausliefern:** bei Änderungen an `js/` oder `css/` die Versionsnummer `?v=…` in `index.html`, `rechtliches.html` und den `import`-Zeilen in `js/` erhöhen, damit Browser nicht die alte Fassung aus dem Zwischenspeicher nehmen.
+- **Fehlende Lifte:** siehe `data/geo/fehlende-zuordnungen.md`. Entweder in OpenStreetMap den Namen nachtragen oder in `scripts/zuordnungen.json` von Hand zuordnen.
+- **Störungen:** Die Action «Schneeblick prüfen» läuft täglich. Schlägt sie fehl, eröffnet sie ein Issue und GitHub schickt eine Mail.

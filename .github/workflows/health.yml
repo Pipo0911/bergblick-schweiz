@@ -1,0 +1,38 @@
+# Prüft täglich, ob Website, Proxy, Webcams und Kartendaten funktionieren.
+# Schlägt die Prüfung fehl, schickt GitHub eine Benachrichtigung und es wird ein Issue eröffnet.
+name: Schneeblick prüfen
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * *"   # täglich 06:41 UTC (07:41 Schweizer Zeit im Winter)
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prüfen
+        id: check
+        run: node scripts/health-check.mjs
+        env:
+          REPORT_FILE: report.md
+      - name: Issue eröffnen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Schneeblick: Problem erkannt"
+          open=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          body="$(cat report.md 2>/dev/null || echo 'Siehe Action-Lauf.')
+
+          Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

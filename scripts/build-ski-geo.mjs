@@ -17,7 +17,7 @@ const LR = "https://liftradar.eu";
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const CH = [45.75, 5.85, 47.85, 10.6]; // s, w, n, e
 
-const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith("--") ? [...a, [v.slice(2), all[i + 1]]] : a), []));
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith("--") ? [...a, [v.slice(2), all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true]] : a), []));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function http(url, opts = {}, tries = 3) {
@@ -253,10 +253,40 @@ console.log(`OSM: ${liftsM.length} Lifte, ${runsU.length} Pistenstücke, ${areas
 const { resorts, det } = await loadLiftRadar();
 console.log(`LiftRadar: ${resorts.length} Schweizer Skigebiete`);
 
-await mkdir(OUT, { recursive: true });
-for (const f of await readdir(OUT)) if (f.endsWith(".json")) await rm(join(OUT, f));
+// Korrekturen von Hand: scripts/zuordnungen.json  { "lifts": { "w123": "L_45" | "-" }, "runs": { ... } }
+let fix = { lifts: {}, runs: {} };
+try { fix = { lifts: {}, runs: {}, ...JSON.parse(await readFile("scripts/zuordnungen.json", "utf8")) }; } catch { /* keine Korrekturen */ }
+const applyFix = (list, table) => {
+  for (const x of list) {
+    const v = table[x.osm];
+    if (v === "-") x.blocked = true; else if (v) { x.item = v; x.fixed = true; }
+  }
+};
 
-const stats = [];
+// Unbenannte Pistenstücke übernehmen die Zuordnung eines angrenzenden Stücks gleicher Schwierigkeit
+function propagateRuns(list) {
+  const key = (p) => `${p[0].toFixed(4)},${p[1].toFixed(4)}`; // ~10 m Raster
+  const byEnd = new Map();
+  for (const x of list) for (const p of [x.c[0], x.c.at(-1)]) (byEnd.get(key(p)) || byEnd.set(key(p), []).get(key(p))).push(x);
+  let added = 0;
+  for (let round = 0; round < 8; round++) {
+    let changed = 0;
+    for (const x of list) {
+      if (x.item || x.blocked || x.name || x.ref) continue;
+      const cand = new Set();
+      for (const p of [x.c[0], x.c.at(-1)]) for (const y of byEnd.get(key(p)) || []) if (y !== x && y.item && y.d === x.d) cand.add(y.item);
+      if (cand.size === 1) { x.item = [...cand][0]; changed++; }
+    }
+    added += changed; if (!changed) break;
+  }
+  return added;
+}
+
+// Vorherigen Stand merken, um kaputte Läufe zu erkennen
+let previous = null;
+try { previous = JSON.parse(await readFile(join(OUT, "index.json"), "utf8")); } catch { /* erster Lauf */ }
+
+const results = [], stats = [];
 for (const r of resorts) {
   const d = det[r.id] || {};
   const pts = [r.location, d.bottom, d.top].filter((p) => p && typeof p.lat === "number");
@@ -264,10 +294,18 @@ for (const r of resorts) {
   const boxAround = (pad) => [Math.min(...pts.map((p) => p.lon)) - pad * 1.4, Math.min(...pts.map((p) => p.lat)) - pad,
     Math.max(...pts.map((p) => p.lon)) + pad * 1.4, Math.max(...pts.map((p) => p.lat)) + pad];
   const bbox = boxAround(0.05), search = boxAround(0.13); // gesucht wird weiträumig (grosse Verbunde), gezeigt nur das Gebiet
+  const lrLiftIds = new Set((d.lifts || []).map((l) => l.id)), lrRunIds = new Set((d.slopes || []).map((x) => x.id));
   const L = liftsM.filter((l) => l.c.some((p) => inBox(p, search))).map((l) => ({ ...l, item: null }));
   const P = runsU.filter((x) => x.c.some((p) => inBox(p, search))).map((x) => ({ ...x, item: null }));
-  const nl = matchLifts(L, d.lifts || []);
-  const np = matchRuns(P, d.slopes || []);
+  applyFix(L, fix.lifts); applyFix(P, fix.runs);
+  for (const l of L) if (l.fixed && !lrLiftIds.has(l.item)) { l.item = null; l.fixed = false; } // Korrektur gehört zu anderem Gebiet
+  for (const x of P) if (x.fixed && !lrRunIds.has(x.item)) { x.item = null; x.fixed = false; }
+  const takenL = new Set(L.filter((l) => l.fixed).map((l) => l.item));
+  matchLifts(L.filter((l) => !l.fixed && !l.blocked), (d.lifts || []).filter((l) => !takenL.has(l.id)));
+  matchRuns(P.filter((x) => !x.fixed && !x.blocked), d.slopes || []);
+  propagateRuns(P);
+  const nl = new Set(L.map((l) => l.item).filter(Boolean)).size;
+  const np = P.filter((x) => x.item).length;
   // Zum Skigebiet gehört, was zugeordnet ist oder in der Nähe der zugeordneten Lifte liegt
   const own = L.filter((l) => l.item).flatMap((l) => l.c);
   const ob = own.length ? [Math.min(...own.map((p) => p[0])) - 0.006, Math.min(...own.map((p) => p[1])) - 0.004,
@@ -279,24 +317,65 @@ for (const r of resorts) {
     generated_at: new Date().toISOString(),
     source: "© OpenStreetMap-Mitwirkende, ODbL – zugeordnet zu LiftRadar (CC BY 4.0)",
     bbox: show,
-    lifts: L.filter(shown).map((l) => ({ type: l.type, name: l.name, ref: l.ref, lr: l.item || inBox(mid(l.c), ob) ? key : null, item: l.item, tunnel: l.tunnel, c: round(simplify(l.c)) })),
-    runs: P.filter(shown).map((x) => ({ d: x.d, name: x.name, ref: x.ref, lr: x.item || inBox(mid(x.c), ob) ? key : null, item: x.item, tunnel: x.tunnel, c: round(simplify(x.c)) })),
+    lifts: L.filter(shown).map((l) => ({ osm: l.osm, type: l.type, name: l.name, ref: l.ref, lr: l.item || inBox(mid(l.c), ob) ? key : null, item: l.item, tunnel: l.tunnel, c: round(simplify(l.c)) })),
+    runs: P.filter(shown).map((x) => ({ osm: x.osm, d: x.d, name: x.name, ref: x.ref, lr: x.item || inBox(mid(x.c), ob) ? key : null, item: x.item, tunnel: x.tunnel, c: round(simplify(x.c)) })),
     areas: areas.filter((a) => { const ps = a.outline.flat(2); const ab = [Math.min(...ps.map((p) => p[0])), Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[1]))];
       return ab[0] <= ob[2] && ab[2] >= ob[0] && ab[1] <= ob[3] && ab[3] >= ob[1] && own.some((p) => inBox(p, ab)); }),
   };
-  await writeFile(join(OUT, `${r.id}.json`), JSON.stringify(out));
+  results.push([r.id, out]);
   const usedIds = new Set(L.map((l) => l.item).filter(Boolean));
-  const unmatched = (d.lifts || []).filter((l) => !usedIds.has(l.id)).map((l) => ({ id: l.id, name: l.name, type: l.type, len: l.map_length_m || l.length_m || null }));
-  const freeOsm = L.filter((l) => !l.item).map((l) => ({ name: l.name, type: l.type, len: Math.round(l.len) }));
-  stats.push({ id: r.id, lifts_osm: L.length, lifts_lr: (d.lifts || []).length, lifts_matched: nl, runs_osm: P.length, runs_lr: (d.slopes || []).length, runs_matched: np,
-    unmatched_lifts: unmatched, unmatched_osm_lifts: freeOsm.slice(0, 40),
-    slope_sample: (d.slopes || []).slice(0, 6).map((x) => ({ name: x.name, ref: x.ref, difficulty: x.difficulty })),
-    osm_run_sample: P.filter((x) => x.name || x.ref).slice(0, 6).map((x) => ({ name: x.name, ref: x.ref, d: x.d })) });
+  const usedRuns = new Set(P.map((x) => x.item).filter(Boolean));
+  stats.push({
+    id: r.id, name: r.name,
+    lifts_lr: (d.lifts || []).length, lifts_matched: nl, lifts_osm: L.length,
+    runs_lr: (d.slopes || []).length, runs_lr_matched: usedRuns.size, runs_osm: out.runs.length, runs_matched: np,
+    unmatched_lifts: (d.lifts || []).filter((l) => !usedIds.has(l.id)).map((l) => ({ id: l.id, name: l.name, type: l.type, len: l.map_length_m || l.length_m || null })),
+    unmatched_runs: (d.slopes || []).filter((x) => !usedRuns.has(x.id)).map((x) => ({ id: x.id, name: x.name, ref: x.ref || null, difficulty: x.difficulty })),
+    osm_lifts_free: out.lifts.filter((l) => !l.item && l.lr).map((l) => ({ osm: l.osm, name: l.name, type: l.type })),
+  });
 }
 const sum = (k) => stats.reduce((s, x) => s + x[k], 0);
+const total = { lifts_lr: sum("lifts_lr"), lifts_matched: sum("lifts_matched"), runs_lr: sum("runs_lr"), runs_lr_matched: sum("runs_lr_matched") };
+console.log(`Zuordnung: Lifte ${total.lifts_matched}/${total.lifts_lr}, Pisten ${total.runs_lr_matched}/${total.runs_lr}`);
+
+// Sicherung: deutlich schlechtere Ergebnisse als beim letzten Mal nicht veröffentlichen
+const problems = [];
+if (stats.length < 70) problems.push(`nur ${stats.length} Skigebiete`);
+if (liftsM.length < 2000) problems.push(`nur ${liftsM.length} Lifte aus OpenStreetMap`);
+if (previous?.total && total.lifts_matched < previous.total.lifts_matched * 0.85) problems.push(`Lift-Zuordnung eingebrochen (${total.lifts_matched} statt ${previous.total.lifts_matched})`);
+if (problems.length && !args.force) {
+  console.error(`Abbruch, alte Daten bleiben bestehen: ${problems.join("; ")}`);
+  process.exit(1);
+}
+
+await mkdir(OUT, { recursive: true });
+for (const f of await readdir(OUT)) if (f.endsWith(".json")) await rm(join(OUT, f));
+for (const [id, out] of results) await writeFile(join(OUT, `${id}.json`), JSON.stringify(out));
 await writeFile(join(OUT, "index.json"), JSON.stringify({
   generated_at: new Date().toISOString(),
   source: "© OpenStreetMap-Mitwirkende, ODbL; Lift-/Pisten-Zuordnung zu LiftRadar (CC BY 4.0)",
-  resorts: stats,
+  total, resorts: stats,
 }, null, 1));
-console.log(`Fertig: ${stats.length} Skigebiete, Lifte zugeordnet ${sum("lifts_matched")}/${sum("lifts_lr")}, Pistenstücke zugeordnet ${sum("runs_matched")}/${sum("runs_osm")}`);
+
+// Bericht: was fehlt, mit Links zum Nachtragen in OpenStreetMap
+const osmLink = (id) => id?.startsWith("w") ? `https://www.openstreetmap.org/way/${id.slice(1)}` : id?.startsWith("r") ? `https://www.openstreetmap.org/relation/${id.slice(1).split("w")[0]}` : "";
+const lines = [
+  "# Fehlende Zuordnungen", "",
+  `Stand: ${new Date().toISOString().slice(0, 10)} · Lifte ${total.lifts_matched}/${total.lifts_lr} · Pisten ${total.runs_lr_matched}/${total.runs_lr}`, "",
+  "So hilfst du nach:",
+  "1. **In OpenStreetMap nachtragen** (hilft allen): beim Lift den Namen (`name=`) ergänzen, wie er bei der Bergbahn heisst. Link anklicken, «Bearbeiten», speichern.",
+  "2. **Oder von Hand zuordnen:** in `scripts/zuordnungen.json` eintragen, z. B. `\"lifts\": { \"w123456\": \"L_789\" }` (OSM-Id → LiftRadar-Id). Mit `\"-\"` wird eine falsche Zuordnung verhindert.",
+  "", "Die Daten werden monatlich neu gebaut (oder auf GitHub unter Actions → «Kartendaten aktualisieren» → «Run workflow»).", "",
+];
+for (const r of [...stats].sort((a, b) => (b.lifts_lr - b.lifts_matched) - (a.lifts_lr - a.lifts_matched))) {
+  if (!r.unmatched_lifts.length) continue;
+  lines.push(`## ${r.name} – ${r.lifts_matched}/${r.lifts_lr} Lifte`, "", "Ohne Linie auf der Karte:");
+  for (const u of r.unmatched_lifts) lines.push(`- ${u.name || "(ohne Name)"} · ${u.type || "?"}${u.len ? ` · ${u.len} m` : ""} · \`${u.id}\``);
+  if (r.osm_lifts_free.length) {
+    lines.push("", "Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):");
+    for (const o of r.osm_lifts_free.slice(0, 15)) lines.push(`- [${o.name || "ohne Name"} (${o.type})](${osmLink(o.osm)}) · \`${o.osm}\``);
+  }
+  lines.push("");
+}
+await writeFile(join(OUT, "fehlende-zuordnungen.md"), lines.join("\n"));
+console.log(`Fertig: ${stats.length} Skigebiete geschrieben`);

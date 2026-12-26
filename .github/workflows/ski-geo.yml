@@ -9,10 +9,12 @@ on:
     branches: [main]
     paths:
       - scripts/build-ski-geo.mjs
+      - scripts/zuordnungen.json
       - .github/workflows/ski-geo.yml
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: ski-geo
@@ -29,6 +31,14 @@ jobs:
           node-version: 20
       - name: Kartendaten bauen
         run: node scripts/build-ski-geo.mjs
+      - name: Bei Fehler Issue eröffnen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Kartendaten: Aktualisierung fehlgeschlagen" --body "Die monatliche Aktualisierung der Kartendaten ist fehlgeschlagen. Die bisherigen Daten bleiben online.
+
+          Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Änderungen speichern
         run: |
           git config user.name "github-actions[bot]"

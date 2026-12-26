@@ -1,6 +1,6 @@
 // Karte: OpenFreeMap «Fiord», Relief und Höhenlinien (Terrain Tiles), Skigebiete, Lifte und Pisten.
 /* global maplibregl, mlcontour */
-import { $, esc, bboxOf, STATUS_TEXT } from "./util.js?v=20261226-2";
+import { $, esc, bboxOf, STATUS_TEXT } from "./util.js?v=20261226-3";
 
 const EMPTY = { type: "FeatureCollection", features: [] };
 const SKI_SOURCES = ["ski-area", "ski-runs", "ski-lifts", "ski-stations"];
@@ -9,8 +9,24 @@ const RUN_COLOR = { novice: "#2e9e3f", easy: "#1f6fd1", intermediate: "#d62828",
 let map, ready = false, onResortClick = () => {}, onLiftClick = () => {}, pending = [];
 const whenReady = (fn) => (ready ? fn() : pending.push(fn));
 
-export function initMap({ resortClick, liftClick }) {
+// Die Kartenbibliothek (~800 KB) wird erst nachgeladen, wenn die Liste steht – so erscheint die Seite schneller.
+const loadScript = (src) => new Promise((ok, fail) => {
+  const s = document.createElement("script");
+  s.src = src; s.async = false; s.onload = ok; s.onerror = () => fail(new Error(`${src} konnte nicht geladen werden`));
+  document.head.append(s);
+});
+let loading = null;
+function loadLibs() {
+  loading ||= Promise.all([loadScript("vendor/maplibre-gl.js"), loadScript("vendor/maplibre-contour.min.js")]);
+  return loading;
+}
+
+export async function initMap({ resortClick, liftClick }) {
   onResortClick = resortClick; onLiftClick = liftClick;
+  try { await loadLibs(); } catch (e) {
+    document.getElementById("map").innerHTML = `<p class="empty" style="padding:24px">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>`;
+    return null;
+  }
   map = new maplibregl.Map({
     container: "map",
     style: "https://tiles.openfreemap.org/styles/fiord",
@@ -24,7 +40,7 @@ export function initMap({ resortClick, liftClick }) {
     compact: true,
     customAttribution: [
       '<a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar</a> (CC BY 4.0)',
-            'Lifte/Pisten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> (ODbL)',
+      'Lifte/Pisten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> (ODbL)',
       'Karte: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>',
       'Relief: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> (USGS, NOAA u. a.)',
     ],
@@ -173,7 +189,7 @@ export function fitPoints(points, padding, maxZoom = 14) {
 
 const motion = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800);
 export function flyTo(center, zoom, padding) { whenReady(() => map.flyTo({ center, zoom, padding, duration: motion() })); }
-export const view = () => ({ center: map.getCenter(), zoom: map.getZoom() });
+export const view = () => (map ? { center: map.getCenter(), zoom: map.getZoom() } : null);
 export const resize = () => map && map.resize();
 
 export function setLegend(detail) {
