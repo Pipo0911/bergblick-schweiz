@@ -17,7 +17,7 @@ Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee,
 ## Aufbau
 | Teil | Technik |
 |---|---|
-| Frontend | eine Datei `index.html`, MapLibre GL 4.7, maplibre-contour, GitHub Pages |
+| Frontend | statische Seite ohne Build (`index.html`, `css/`, ES-Module in `js/`), MapLibre GL 4.7, maplibre-contour, GitHub Pages |
 | Grundkarte | OpenFreeMap (Stil «Fiord»), Relief und Höhenlinien aus Terrain Tiles (Mapzen) |
 | Skigebietsdaten | [LiftRadar](https://liftradar.eu) (CC BY 4.0; Schweizer Daten von infosnow und SLF, Wetter von Open-Meteo) über den Proxy `bergblick-data` |
 | Lifte und Pisten auf der Karte | LiftRadar-Kartenkacheln (OpenSkiData / OpenSkiMap.org, © OpenStreetMap-Mitwirkende, ODbL) über `bergblick-data` |
@@ -25,7 +25,16 @@ Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee,
 | Statistik | GoatCounter (ohne Cookies), bergblick.goatcounter.com |
 
 ```
-index.html                                 Webseite
+index.html                                 Seitengerüst
+css/app.css                                Gestaltung (Desktop: Liste + Karte + Seitenpanel; Handy/iPad hoch: Bottom-Sheets)
+js/main.js                                 Start, Routing (#id), Ablauf
+js/api.js                                  Zugriff auf die Proxys (Timeout, Zwischenspeicher)
+js/map.js                                  Karte, Relief, Lifte, Pisten, Skigebiet-Punkte
+js/list.js                                 Suche, Filter, Sortierung, Kennzahlen
+js/resort.js                               Detailansicht mit Tabs (Übersicht, Wetter, Lifte, Verlauf, Webcams)
+js/sheet.js                                ziehbare Bottom-Sheets fürs Handy
+js/favorites.js                            Favoriten (localStorage)
+js/util.js                                 Hilfsfunktionen, Formatierung, Beschriftungen
 supabase/functions/bergblick-data/         Proxy für LiftRadar (Liste, Skigebiet, Kartendaten)
 supabase/functions/bergblick-webcams/      Proxy für die Windy-API
 ```
