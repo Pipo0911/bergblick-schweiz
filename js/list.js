@@ -1,6 +1,6 @@
 // Liste aller Skigebiete: Suche, Filter, Sortierung, Favoriten.
-import { $, esc, num, debounce, ICON, STATUS_COLOR, STATUS_TEXT } from "./util.js?v=20261226-4";
-import { favorites } from "./favorites.js?v=20261226-4";
+import { $, esc, num, debounce, ICON, STATUS_COLOR, STATUS_TEXT } from "./util.js?v=20261226-5";
+import { favorites } from "./favorites.js?v=20261226-5";
 
 const FILTERS = [["all", "Alle"], ["open", "Offen"], ["closed", "Geschlossen"], ["fav", "Favoriten"]];
 const SORT = {

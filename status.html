@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1626">
+<meta name="robots" content="noindex, nofollow">
+<title>Status – Schneeblick</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/app.css?v=20261226-5">
+<style>
+  body { overflow: auto; height: auto; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: calc(var(--head) + 20px) 16px 48px; }
+  .hero { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 18px; }
+  .hero .big { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; flex: none; }
+  .hero h1 { font: 800 24px/1.2 var(--fh); color: var(--ink); }
+  .hero p { color: var(--mut); font-size: 14px; margin-top: 2px; }
+  .hero .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .chk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 28px 1fr; gap: 4px 12px; align-items: start; }
+  .chk .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #0b1626; margin-top: 1px; }
+  .chk h3 { font: 600 15px/1.3 var(--fh); color: var(--ink); }
+  .chk .val { grid-column: 2; font-size: 14px; color: var(--ink-2); }
+  .chk .meta { grid-column: 2; font-size: 12px; color: var(--mut); }
+  .chk a { color: #7cc4ff; }
+  .ok { background: #86efac; } .warn { background: #fcd34d; } .bad { background: #fca5a5; } .wait { background: #475569; }
+  h2.sec { font: 700 13px/1 var(--fh); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); margin: 24px 0 10px; }
+  .btn-sm { font: 600 13px var(--fb); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); cursor: pointer; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 600px) { .hero { flex-wrap: wrap; } .hero .actions { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Schneeblick, zur Karte">
+    <span class="brand-mark" aria-hidden="true"><img src="icons/icon.svg" alt="" width="32" height="32"></span>
+    <span><span style="font:800 19px var(--fh);color:var(--ink)">Schnee<span style="font-weight:600;color:#7cc4ff">blick</span></span><small>Status</small></span>
+  </a>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-live="polite">
+    <div class="big wait" id="heroDot">…</div>
+    <div><h1 id="heroTitle">Wird geprüft …</h1><p id="heroSub">Alle Teile von Schneeblick werden live abgefragt.</p></div>
+    <div class="actions"><button class="btn-sm" id="again" type="button">Neu prüfen</button></div>
+  </section>
+
+  <h2 class="sec">Live-Prüfung</h2>
+  <div class="grid2" id="live"></div>
+
+  <h2 class="sec">Automatik auf GitHub</h2>
+  <div class="grid2" id="auto"></div>
+
+  <h2 class="sec">Schnellzugriff</h2>
+  <div class="links">
+    <a class="btn-sm" href="./" >Schneeblick öffnen</a>
+    <a class="btn-sm" href="https://schneeblick.goatcounter.com" target="_blank" rel="noopener">Besucherstatistik</a>
+    <a class="btn-sm" href="https://github.com/Pipo0911/bergblick-schweiz/actions" target="_blank" rel="noopener">GitHub Actions</a>
+    <a class="btn-sm" href="https://github.com/Pipo0911/bergblick-schweiz/issues" target="_blank" rel="noopener">Issues</a>
+    <a class="btn-sm" href="https://github.com/Pipo0911/bergblick-schweiz/blob/main/data/geo/fehlende-zuordnungen.md" target="_blank" rel="noopener">Fehlende Lifte</a>
+    <a class="btn-sm" href="https://supabase.com/dashboard/project/rrydcfjetigzesebghrg/functions" target="_blank" rel="noopener">Supabase</a>
+    <a class="btn-sm" href="https://admin.hostpoint.ch" target="_blank" rel="noopener">Hostpoint</a>
+  </div>
+</main>
+
+<script type="module">
+const API = "https://rrydcfjetigzesebghrg.supabase.co/functions/v1";
+const GH = "https://api.github.com/repos/Pipo0911/bergblick-schweiz";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (n) => new Intl.NumberFormat("de-CH").format(n);
+const ago = (iso) => {
+  const m = (Date.now() - Date.parse(iso)) / 60000;
+  if (!isFinite(m)) return "unbekannt";
+  if (m < 2) return "gerade eben";
+  if (m < 90) return `vor ${Math.round(m)} Min.`;
+  if (m < 48 * 60) return `vor ${Math.round(m / 60)} Std.`;
+  return `vor ${Math.round(m / 1440)} Tagen`;
+};
+const hours = (iso) => (Date.now() - Date.parse(iso)) / 3600000;
+const when = (iso) => new Date(iso).toLocaleString("de-CH", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+async function timed(url, opts = {}) {
+  const t0 = performance.now();
+  const r = await fetch(url, { cache: "no-store", ...opts, signal: AbortSignal.timeout(25000) });
+  const ms = Math.round(performance.now() - t0);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const body = opts.text ? await r.text() : await r.json();
+  return { body, ms };
+}
+
+const ICON = { ok: "✓", warn: "!", bad: "✕", wait: "…" };
+function card(box, key, title) {
+  const el = document.createElement("article");
+  el.className = "chk"; el.id = `c-${key}`;
+  el.innerHTML = `<span class="dot wait" aria-hidden="true">…</span><h3>${esc(title)}</h3><div class="val">wird geprüft …</div><div class="meta"></div>`;
+  box.append(el);
+  return (state, val, meta = "") => {
+    el.querySelector(".dot").className = `dot ${state}`;
+    el.querySelector(".dot").textContent = ICON[state];
+    el.querySelector(".val").innerHTML = val;
+    el.querySelector(".meta").innerHTML = meta;
+    el.setAttribute("aria-label", `${title}: ${state === "ok" ? "in Ordnung" : state === "warn" ? "Warnung" : "Fehler"}`);
+    results.push(state);
+  };
+}
+
+let results = [];
+async function run(name, set, fn) {
+  try { await fn(set); } catch (e) { set("bad", `Fehler: ${esc(e.message)}`); }
+}
+
+async function checkAll() {
+  results = [];
+  $("live").innerHTML = ""; $("auto").innerHTML = "";
+  $("heroDot").className = "big wait"; $("heroDot").textContent = "…";
+  $("heroTitle").textContent = "Wird geprüft …";
+
+  const tasks = [
+    run("site", card($("live"), "site", "Website & Domain"), async (set) => {
+      const { body, ms } = await timed("./", { text: true });
+      const v = (body.match(/main\.js\?v=([\w-]+)/) || [])[1] || "?";
+      const https = location.protocol === "https:";
+      set(https && body.includes("Schneeblick") ? "ok" : "warn",
+        `${esc(location.host)} erreichbar${https ? ", HTTPS aktiv" : ", <b>ohne HTTPS</b>"}`, `Version ${esc(v)} · ${ms} ms`);
+    }),
+    run("list", card($("live"), "list", "Skigebiete (LiftRadar)"), async (set) => {
+      const { body, ms } = await timed(`${API}/bergblick-data?list=1`);
+      const n = body.resorts?.length || 0, open = body.resorts?.filter((r) => r.status === "open").length || 0;
+      const h = hours(body.generated_at);
+      const state = n < 70 || h > 48 ? "bad" : h > 26 ? "warn" : "ok";
+      set(state, `${n} Skigebiete, ${open} offen`, `Daten ${ago(body.generated_at)} (${when(body.generated_at)}) · ${ms} ms`);
+    }),
+    run("detail", card($("live"), "detail", "Details & Wetter"), async (set) => {
+      const { body, ms } = await timed(`${API}/bergblick-data?id=zermatt`);
+      if (!body.report?.name) throw new Error("kein Bericht");
+      const w = !!body.weather?.points?.length;
+      set(w ? "ok" : "warn", `Zermatt: ${body.lifts?.length || 0} Lifte, Wetter ${w ? "da" : "fehlt"}`, `Bergbahn-Meldung ${ago(body.report.fetched_at)} · ${ms} ms`);
+    }),
+    run("cams", card($("live"), "cams", "Webcams (Windy)"), async (set) => {
+      const { body, ms } = await timed(`${API}/bergblick-webcams?lat=46.02&lon=7.75&radius=15`);
+      if (!Array.isArray(body.webcams)) throw new Error(body.error || "keine Liste");
+      set(body.webcams.length ? "ok" : "warn", `${body.webcams.length} Webcams bei Zermatt`, `${ms} ms`);
+    }),
+    run("geo", card($("live"), "geo", "Kartendaten (OpenStreetMap)"), async (set) => {
+      const { body, ms } = await timed("data/geo/index.json");
+      const d = hours(body.generated_at) / 24, t = body.total || {};
+      const pct = t.lifts_lr ? Math.round((t.lifts_matched / t.lifts_lr) * 100) : 0;
+      const state = d > 45 ? "bad" : d > 35 || pct < 75 ? "warn" : "ok";
+      set(state, `Lifte ${num(t.lifts_matched)}/${num(t.lifts_lr)} (${pct} %) · Pisten ${num(t.runs_lr_matched)}/${num(t.runs_lr)}`,
+        `gebaut ${ago(body.generated_at)} · ${body.resorts?.length || 0} Skigebiete · ${ms} ms`);
+    }),
+    run("map", card($("live"), "map", "Kartenhintergrund"), async (set) => {
+      const { ms } = await timed("https://tiles.openfreemap.org/styles/fiord");
+      set("ok", "OpenFreeMap erreichbar", `${ms} ms`);
+    }),
+  ];
+
+  // GitHub Actions
+  const wf = async (file, title, maxH) => run(file, card($("auto"), file, title), async (set) => {
+    const { body } = await timed(`${GH}/actions/workflows/${file}/runs?per_page=1&exclude_pull_requests=true`);
+    const r = body.workflow_runs?.[0];
+    if (!r) return set("warn", "noch kein Lauf");
+    const done = r.status === "completed", good = r.conclusion === "success";
+    const old = maxH && hours(r.updated_at) > maxH;
+    set(!done ? "warn" : good ? (old ? "warn" : "ok") : "bad",
+      `${!done ? "läuft gerade" : good ? "erfolgreich" : `fehlgeschlagen (${esc(r.conclusion)})`}${old ? " – aber lange her" : ""}`,
+      `letzter Lauf ${ago(r.updated_at)} · <a href="${esc(r.html_url)}" target="_blank" rel="noopener">ansehen</a>`);
+  });
+  tasks.push(
+    wf("health.yml", "Tägliche Prüfung", 30),
+    wf("ski-geo.yml", "Kartendaten-Aktualisierung", 24 * 40),
+    run("pages", card($("auto"), "pages", "Veröffentlichung (GitHub Pages)"), async (set) => {
+      const { body } = await timed(`${GH}/actions/runs?per_page=10`);
+      const r = body.workflow_runs?.find((x) => x.name === "pages build and deployment");
+      if (!r) return set("warn", "kein Lauf gefunden");
+      const good = r.conclusion === "success";
+      set(r.status !== "completed" ? "warn" : good ? "ok" : "bad", r.status !== "completed" ? "wird gerade veröffentlicht" : good ? "letzte Version online" : "Veröffentlichung fehlgeschlagen",
+        `${ago(r.updated_at)} · <a href="${esc(r.html_url)}" target="_blank" rel="noopener">ansehen</a>`);
+    }),
+    run("issues", card($("auto"), "issues", "Gemeldete Probleme"), async (set) => {
+      const { body } = await timed(`${GH}/issues?state=open&per_page=20`);
+      const list = body.filter((i) => !i.pull_request);
+      set(list.length ? "bad" : "ok", list.length ? list.map((i) => `<a href="${esc(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`).join("<br>") : "keine offenen Probleme",
+        list.length ? `${list.length} offen` : "");
+    }),
+  );
+
+  await Promise.all(tasks);
+  const bad = results.filter((s) => s === "bad").length, warn = results.filter((s) => s === "warn").length;
+  const st = bad ? "bad" : warn ? "warn" : "ok";
+  $("heroDot").className = `big ${st}`; $("heroDot").textContent = ICON[st];
+  $("heroTitle").textContent = bad ? `${bad} Problem${bad > 1 ? "e" : ""} gefunden` : warn ? `Läuft, ${warn} Hinweis${warn > 1 ? "e" : ""}` : "Alles in Ordnung";
+  $("heroSub").textContent = `Geprüft ${new Date().toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })} · ${results.length} Prüfungen · aktualisiert sich alle 5 Minuten`;
+}
+
+$("again").addEventListener("click", checkAll);
+checkAll();
+setInterval(() => { if (!document.hidden) checkAll(); }, 5 * 60000); // alle 5 Min. (GitHub erlaubt ohne Login 60 Abfragen pro Stunde)
+</script>
+</body>
+</html>

@@ -39,6 +39,7 @@ icons/                                     Logo (SVG) und App-Icons (PNG)
 fonts/                                     Schriften Archivo und Inter, lokal (SIL OFL)
 vendor/                                    MapLibre GL JS und maplibre-contour, lokal (BSD-3)
 rechtliches.html                           Impressum, Haftung, Datenschutz, Quellen und Lizenzen
+status.html                                Status-Dashboard: prüft live Website, Proxy, Webcams, Kartendaten und GitHub-Automatik
 data/geo/                                  Lifte, Pisten, Umrisse je Skigebiet aus OpenStreetMap (ODbL)
 scripts/build-ski-geo.mjs                  baut data/geo/ aus OpenStreetMap und ordnet die LiftRadar-IDs zu
 .github/workflows/ski-geo.yml              führt das Skript monatlich oder per Knopfdruck aus
@@ -76,4 +77,5 @@ Skigebiete: LiftRadar (liftradar.eu, CC BY 4.0) mit Daten von infosnow, SLF und 
 
 - **Neue Version ausliefern:** bei Änderungen an `js/` oder `css/` die Versionsnummer `?v=…` in `index.html`, `rechtliches.html` und den `import`-Zeilen in `js/` erhöhen, damit Browser nicht die alte Fassung aus dem Zwischenspeicher nehmen.
 - **Fehlende Lifte:** siehe `data/geo/fehlende-zuordnungen.md`. Entweder in OpenStreetMap den Namen nachtragen oder in `scripts/zuordnungen.json` von Hand zuordnen.
+- **Status auf einen Blick:** https://www.schneeblick.ch/status.html
 - **Störungen:** Die Action «Schneeblick prüfen» läuft täglich. Schlägt sie fehl, eröffnet sie ein Issue und GitHub schickt eine Mail.

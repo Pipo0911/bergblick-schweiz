@@ -2,8 +2,8 @@
 import {
   $, esc, num, pct, signed, safeUrl, dateTime, day, weekday, localKey, isPhone, ICON,
   STATUS_COLOR, STATUS_TEXT, LIFT_TYPE, LIFT_TYPE_PLURAL, DIFFICULTY, SLOPE_COLOR, AVALANCHE, AVALANCHE_PROBLEM, SNOW_CONDITION, WEATHER, WEEKDAY,
-} from "./util.js?v=20261226-4";
-import { favorites } from "./favorites.js?v=20261226-4";
+} from "./util.js?v=20261226-5";
+import { favorites } from "./favorites.js?v=20261226-5";
 
 const TABS = [["overview", "Übersicht"], ["weather", "Wetter"], ["lifts", "Lifte & Pisten", "Lifte"], ["history", "Verlauf"], ["webcams", "Webcams"]];
 const LIFT_ICON = {

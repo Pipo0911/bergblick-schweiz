@@ -1,5 +1,5 @@
 // Blatt von unten für das Handy: drei Stufen (klein, halb, gross), ziehen oder antippen.
-import { isPhone } from "./util.js?v=20261226-4";
+import { isPhone } from "./util.js?v=20261226-5";
 
 const HEAD = 56;
 const levels = () => {
