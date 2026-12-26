@@ -22,7 +22,7 @@ Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee,
 | Skigebietsdaten | [LiftRadar](https://liftradar.eu) (CC BY 4.0; Schweizer Daten von infosnow und SLF, Wetter von Open-Meteo) über den Proxy `bergblick-data` |
 | Lifte und Pisten auf der Karte | OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), monatlich selbst aufbereitet nach `data/geo/` (`scripts/build-ski-geo.mjs`, GitHub Action «Kartendaten aktualisieren») |
 | Webcams | Windy Webcams API v3 über den Proxy `bergblick-webcams` |
-| Statistik | GoatCounter (ohne Cookies), bergblick.goatcounter.com |
+| Statistik | GoatCounter (ohne Cookies), schneeblick.goatcounter.com |
 
 ```
 index.html                                 Seitengerüst

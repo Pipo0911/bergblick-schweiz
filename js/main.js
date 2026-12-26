@@ -1,11 +1,11 @@
 // Start und Ablaufsteuerung: Daten laden, Routing über #id, Karte, Liste und Detailansicht verbinden.
-import { $, isPhone } from "./util.js?v=20261226-3";
-import { api } from "./api.js?v=20261226-3";
-import { favorites } from "./favorites.js?v=20261226-3";
-import { Sheet } from "./sheet.js?v=20261226-3";
-import * as map from "./map.js?v=20261226-3";
-import * as list from "./list.js?v=20261226-3";
-import * as resort from "./resort.js?v=20261226-3";
+import { $, isPhone } from "./util.js?v=20261226-4";
+import { api } from "./api.js?v=20261226-4";
+import { favorites } from "./favorites.js?v=20261226-4";
+import { Sheet } from "./sheet.js?v=20261226-4";
+import * as map from "./map.js?v=20261226-4";
+import * as list from "./list.js?v=20261226-4";
+import * as resort from "./resort.js?v=20261226-4";
 
 const store = { resorts: [], groups: {}, current: null, detail: null, geo: null, prevView: null, token: 0, camsFor: null };
 
@@ -82,6 +82,8 @@ async function open(r) {
   if (r.location) map.flyTo([r.location.lon, r.location.lat], 11.4, padding());
   setTimeout(() => resort.focusTitle(), 300);
   document.title = `${r.name} – Schneeblick`;
+  // Besucherstatistik: Aufruf eines Skigebiets einzeln zählen (GoatCounter, ohne Cookies)
+  try { window.goatcounter?.count?.({ path: `/#${r.id}`, title: r.name }); } catch { /* Statistik ist optional */ }
 
   const toast = $("toast");
   toast.textContent = "Lifte und Pisten werden geladen …"; toast.classList.add("on");
