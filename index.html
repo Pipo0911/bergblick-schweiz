@@ -179,6 +179,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
   #panel{top:40vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
   #panel.open{transform:none}
   .ph h2{font-size:24px}
+  body.sheet header,body.sheet .legend{display:none}
+  body.sheet .mapw{position:fixed;top:0;left:0;right:0;height:42vh;z-index:5}
 }
 </style>
 <section id="panel" aria-label="Skigebiet" aria-hidden="true">
@@ -291,8 +293,8 @@ $("home").addEventListener("click",e=>{e.preventDefault();history.pushState("",d
 
 /* ---------- Panel ---------- */
 const panel=$("panel");
-function setFocus(on){if(innerWidth<=760)return;if(on&&!document.body.classList.contains("focus"))prevView={c:map.getCenter(),z:map.getZoom()};document.body.classList.toggle("focus",on);setTimeout(()=>map.resize(),60)}
-const padding=()=>innerWidth>760?{top:40,bottom:40,left:40,right:panel.offsetWidth+40}:{top:20,left:20,right:20,bottom:Math.round(innerHeight*.6)+20};
+function setFocus(on){if(innerWidth<=760){document.body.classList.toggle("sheet",on);setTimeout(()=>map.resize(),60);return}if(on&&!document.body.classList.contains("focus"))prevView={c:map.getCenter(),z:map.getZoom()};document.body.classList.toggle("focus",on);setTimeout(()=>map.resize(),60)}
+const padding=()=>innerWidth>760?{top:40,bottom:40,left:40,right:panel.offsetWidth+40}:{top:20,left:20,right:20,bottom:24};
 function closeResort(){
   panel.classList.remove("open");panel.setAttribute("aria-hidden","true");cur=null;data=null;geo=null;selItem=null;
   clearGeo();drawResorts();drawList();setLegend(false);
