@@ -14,7 +14,7 @@ import { join } from "node:path";
 const OUT = "data/geo";
 const UA = "Schneeblick/2.0 (+https://www.schneeblick.ch; https://github.com/Pipo0911/bergblick-schweiz)";
 const LR = "https://liftradar.eu";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const CH = [45.75, 5.85, 47.85, 10.6]; // s, w, n, e
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith("--") ? [...a, [v.slice(2), all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true]] : a), []));
@@ -51,11 +51,14 @@ async function loadOsm() {
 );
 out geom;`;
   let last;
-  for (const url of OVERPASS) {
-    try {
-      console.log(`OSM: frage ${new URL(url).host} …`);
-      return await http(url, { method: "POST", body: new URLSearchParams({ data: q }), timeout: 900000 }, 2);
-    } catch (e) { last = e; console.warn(`  fehlgeschlagen: ${e.message}`); }
+  for (let round = 1; round <= 3; round++) {
+    for (const url of OVERPASS) {
+      try {
+        console.log(`OSM: frage ${new URL(url).host} (Versuch ${round}) …`);
+        return await http(url, { method: "POST", body: new URLSearchParams({ data: q }), timeout: 280000 }, 1);
+      } catch (e) { last = e; console.warn(`  fehlgeschlagen: ${e.cause?.code || e.message}`); }
+    }
+    await sleep(60000 * round); // Overpass ist manchmal überlastet: warten und nochmals
   }
   throw last;
 }
