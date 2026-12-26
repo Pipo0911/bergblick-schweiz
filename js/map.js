@@ -22,7 +22,13 @@ export function initMap({ resortClick, liftClick }) {
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
-    customAttribution: 'Daten <a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar</a> · <a href="https://openskimap.org" target="_blank" rel="noopener">OpenSkiData</a> (ODbL) · Terrain Tiles (Mapzen)',
+    customAttribution: [
+      '<a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar</a> (CC BY 4.0)',
+      'Lifte/Pisten: <a href="https://openskimap.org" target="_blank" rel="noopener">OpenSkiData</a>',
+      '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> (ODbL)',
+      'Karte: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>',
+      'Relief: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> (USGS, NOAA u. a.)',
+    ],
   }), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.on("load", setup);

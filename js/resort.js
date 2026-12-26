@@ -335,7 +335,8 @@ function fillCams() {
   box.innerHTML = `<div id="player"></div><div class="cams">${cams.map((w, i) => {
     const img = safeUrl(w.images?.current?.preview || w.images?.current?.thumbnail);
     return `<button class="cam" data-cam="${i}"><img loading="lazy" ${img ? `src="${esc(img)}"` : ""} alt=""><span>${esc(w.title || "Webcam")}</span></button>`;
-  }).join("")}</div>`;
+  }).join("")}</div>
+    <p class="note" style="margin-top:10px">Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> — <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a></p>`;
   box.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => {
     const w = cams[+b.dataset.cam], pick = (v) => (typeof v === "string" ? v : v?.embed || "");
     const src = safeUrl(pick(w.player?.live) || pick(w.player?.day)) || `https://webcams.windy.com/webcams/public/embed/player/${encodeURIComponent(w.webcamId)}/day`;

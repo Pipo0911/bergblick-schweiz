@@ -215,7 +215,7 @@ button.item:hover { background: rgba(255, 255, 255, .03); }
 .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .log div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
 .log time { color: var(--mut); }
-.cams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 400px)); gap: 10px; } /* Windy: Bilder nicht vergrössern (Vorschau 400 px) */
 .cam { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--raised); text-align: left; cursor: pointer; }
 .cam img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1b2b45; }
 .cam span { display: block; padding: 7px 10px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -271,7 +271,6 @@ button.item:hover { background: rgba(255, 255, 255, .03); }
   .brow { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; }
   .dayrow { grid-template-columns: 70px minmax(0, 1fr) 64px 46px; gap: 8px; font-size: 13px; }
   .dayrow .hide-s { display: none; }
-  .cams { grid-template-columns: minmax(0, 1fr); }
   .search input, select { font-size: 16px; } /* iOS zoomt sonst beim Antippen */
 }
 .kpis-m { display: none; gap: 16px; font-size: 12px; color: var(--mut); overflow-x: auto; scrollbar-width: none; }
