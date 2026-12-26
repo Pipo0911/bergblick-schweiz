@@ -238,7 +238,13 @@ for (const r of resorts) {
       return ab[0] <= ob[2] && ab[2] >= ob[0] && ab[1] <= ob[3] && ab[3] >= ob[1] && own.some((p) => inBox(p, ab)); }),
   };
   await writeFile(join(OUT, `${r.id}.json`), JSON.stringify(out));
-  stats.push({ id: r.id, lifts_osm: L.length, lifts_lr: (d.lifts || []).length, lifts_matched: nl, runs_osm: P.length, runs_matched: np });
+  const usedIds = new Set(L.map((l) => l.item).filter(Boolean));
+  const unmatched = (d.lifts || []).filter((l) => !usedIds.has(l.id)).map((l) => ({ id: l.id, name: l.name, type: l.type, len: l.map_length_m || l.length_m || null }));
+  const freeOsm = L.filter((l) => !l.item).map((l) => ({ name: l.name, type: l.type, len: Math.round(l.len) }));
+  stats.push({ id: r.id, lifts_osm: L.length, lifts_lr: (d.lifts || []).length, lifts_matched: nl, runs_osm: P.length, runs_lr: (d.slopes || []).length, runs_matched: np,
+    unmatched_lifts: unmatched, unmatched_osm_lifts: freeOsm.slice(0, 40),
+    slope_sample: (d.slopes || []).slice(0, 6).map((x) => ({ name: x.name, ref: x.ref, difficulty: x.difficulty })),
+    osm_run_sample: P.filter((x) => x.name || x.ref).slice(0, 6).map((x) => ({ name: x.name, ref: x.ref, d: x.d })) });
 }
 const sum = (k) => stats.reduce((s, x) => s + x[k], 0);
 await writeFile(join(OUT, "index.json"), JSON.stringify({
