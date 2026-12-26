@@ -1,0 +1,718 @@
+{
+ "generated_at": "2026-12-26T21:30:28.199Z",
+ "source": "© OpenStreetMap-Mitwirkende, ODbL; Lift-/Pisten-Zuordnung zu LiftRadar (CC BY 4.0)",
+ "resorts": [
+  {
+   "id": "adelboden",
+   "lifts_osm": 48,
+   "lifts_lr": 12,
+   "lifts_matched": 11,
+   "runs_osm": 271,
+   "runs_matched": 52
+  },
+  {
+   "id": "airolo-pesciuem",
+   "lifts_osm": 21,
+   "lifts_lr": 9,
+   "lifts_matched": 7,
+   "runs_osm": 33,
+   "runs_matched": 23
+  },
+  {
+   "id": "anzere",
+   "lifts_osm": 17,
+   "lifts_lr": 12,
+   "lifts_matched": 10,
+   "runs_osm": 321,
+   "runs_matched": 149
+  },
+  {
+   "id": "arolla",
+   "lifts_osm": 7,
+   "lifts_lr": 6,
+   "lifts_matched": 5,
+   "runs_osm": 32,
+   "runs_matched": 11
+  },
+  {
+   "id": "arosa",
+   "lifts_osm": 31,
+   "lifts_lr": 14,
+   "lifts_matched": 14,
+   "runs_osm": 283,
+   "runs_matched": 78
+  },
+  {
+   "id": "belalp",
+   "lifts_osm": 29,
+   "lifts_lr": 10,
+   "lifts_matched": 9,
+   "runs_osm": 205,
+   "runs_matched": 42
+  },
+  {
+   "id": "bellwald",
+   "lifts_osm": 19,
+   "lifts_lr": 5,
+   "lifts_matched": 4,
+   "runs_osm": 153,
+   "runs_matched": 5
+  },
+  {
+   "id": "bosco-gurin",
+   "lifts_osm": 6,
+   "lifts_lr": 7,
+   "lifts_matched": 3,
+   "runs_osm": 23,
+   "runs_matched": 14
+  },
+  {
+   "id": "cari",
+   "lifts_osm": 12,
+   "lifts_lr": 4,
+   "lifts_matched": 2,
+   "runs_osm": 64,
+   "runs_matched": 0
+  },
+  {
+   "id": "chaeserrugg",
+   "lifts_osm": 36,
+   "lifts_lr": 14,
+   "lifts_matched": 8,
+   "runs_osm": 100,
+   "runs_matched": 23
+  },
+  {
+   "id": "champery",
+   "lifts_osm": 78,
+   "lifts_lr": 15,
+   "lifts_matched": 14,
+   "runs_osm": 628,
+   "runs_matched": 70
+  },
+  {
+   "id": "champex-lac",
+   "lifts_osm": 9,
+   "lifts_lr": 4,
+   "lifts_matched": 3,
+   "runs_osm": 44,
+   "runs_matched": 8
+  },
+  {
+   "id": "charmey",
+   "lifts_osm": 6,
+   "lifts_lr": 7,
+   "lifts_matched": 3,
+   "runs_osm": 14,
+   "runs_matched": 0
+  },
+  {
+   "id": "corvatsch",
+   "lifts_osm": 16,
+   "lifts_lr": 14,
+   "lifts_matched": 13,
+   "runs_osm": 109,
+   "runs_matched": 71
+  },
+  {
+   "id": "crans-montana",
+   "lifts_osm": 55,
+   "lifts_lr": 24,
+   "lifts_matched": 17,
+   "runs_osm": 213,
+   "runs_matched": 62
+  },
+  {
+   "id": "diavolezza-lagalb",
+   "lifts_osm": 10,
+   "lifts_lr": 5,
+   "lifts_matched": 3,
+   "runs_osm": 26,
+   "runs_matched": 13
+  },
+  {
+   "id": "diemtigtal-wiriehorn",
+   "lifts_osm": 11,
+   "lifts_lr": 5,
+   "lifts_matched": 1,
+   "runs_osm": 45,
+   "runs_matched": 14
+  },
+  {
+   "id": "eischoll",
+   "lifts_osm": 26,
+   "lifts_lr": 4,
+   "lifts_matched": 3,
+   "runs_osm": 151,
+   "runs_matched": 11
+  },
+  {
+   "id": "elm",
+   "lifts_osm": 18,
+   "lifts_lr": 6,
+   "lifts_matched": 4,
+   "runs_osm": 147,
+   "runs_matched": 55
+  },
+  {
+   "id": "elsigen-metsch",
+   "lifts_osm": 35,
+   "lifts_lr": 10,
+   "lifts_matched": 7,
+   "runs_osm": 106,
+   "runs_matched": 12
+  },
+  {
+   "id": "engstligenalp",
+   "lifts_osm": 39,
+   "lifts_lr": 8,
+   "lifts_matched": 6,
+   "runs_osm": 191,
+   "runs_matched": 13
+  },
+  {
+   "id": "evolene",
+   "lifts_osm": 15,
+   "lifts_lr": 5,
+   "lifts_matched": 3,
+   "runs_osm": 128,
+   "runs_matched": 24
+  },
+  {
+   "id": "flumserberg",
+   "lifts_osm": 33,
+   "lifts_lr": 17,
+   "lifts_matched": 17,
+   "runs_osm": 287,
+   "runs_matched": 87
+  },
+  {
+   "id": "glacier-3000",
+   "lifts_osm": 26,
+   "lifts_lr": 11,
+   "lifts_matched": 9,
+   "runs_osm": 96,
+   "runs_matched": 15
+  },
+  {
+   "id": "goldingen",
+   "lifts_osm": 18,
+   "lifts_lr": 6,
+   "lifts_matched": 3,
+   "runs_osm": 40,
+   "runs_matched": 9
+  },
+  {
+   "id": "graechen",
+   "lifts_osm": 28,
+   "lifts_lr": 12,
+   "lifts_matched": 9,
+   "runs_osm": 65,
+   "runs_matched": 0
+  },
+  {
+   "id": "grimentz-zinal",
+   "lifts_osm": 37,
+   "lifts_lr": 21,
+   "lifts_matched": 17,
+   "runs_osm": 234,
+   "runs_matched": 84
+  },
+  {
+   "id": "gryon",
+   "lifts_osm": 29,
+   "lifts_lr": 6,
+   "lifts_matched": 6,
+   "runs_osm": 209,
+   "runs_matched": 37
+  },
+  {
+   "id": "gstaad",
+   "lifts_osm": 51,
+   "lifts_lr": 31,
+   "lifts_matched": 27,
+   "runs_osm": 222,
+   "runs_matched": 34
+  },
+  {
+   "id": "hoch-ybrig",
+   "lifts_osm": 22,
+   "lifts_lr": 13,
+   "lifts_matched": 11,
+   "runs_osm": 100,
+   "runs_matched": 33
+  },
+  {
+   "id": "hochwang",
+   "lifts_osm": 12,
+   "lifts_lr": 3,
+   "lifts_matched": 3,
+   "runs_osm": 130,
+   "runs_matched": 15
+  },
+  {
+   "id": "jaun",
+   "lifts_osm": 10,
+   "lifts_lr": 5,
+   "lifts_matched": 4,
+   "runs_osm": 54,
+   "runs_matched": 13
+  },
+  {
+   "id": "klewenalp-stockhuette",
+   "lifts_osm": 41,
+   "lifts_lr": 15,
+   "lifts_matched": 12,
+   "runs_osm": 89,
+   "runs_matched": 37
+  },
+  {
+   "id": "la-berra",
+   "lifts_osm": 8,
+   "lifts_lr": 6,
+   "lifts_matched": 2,
+   "runs_osm": 15,
+   "runs_matched": 0
+  },
+  {
+   "id": "la-fouly",
+   "lifts_osm": 5,
+   "lifts_lr": 4,
+   "lifts_matched": 2,
+   "runs_osm": 32,
+   "runs_matched": 16
+  },
+  {
+   "id": "la-tzoumaz",
+   "lifts_osm": 50,
+   "lifts_lr": 8,
+   "lifts_matched": 6,
+   "runs_osm": 318,
+   "runs_matched": 12
+  },
+  {
+   "id": "laax",
+   "lifts_osm": 56,
+   "lifts_lr": 32,
+   "lifts_matched": 29,
+   "runs_osm": 283,
+   "runs_matched": 101
+  },
+  {
+   "id": "lauchernalp",
+   "lifts_osm": 8,
+   "lifts_lr": 7,
+   "lifts_matched": 5,
+   "runs_osm": 20,
+   "runs_matched": 19
+  },
+  {
+   "id": "lenk",
+   "lifts_osm": 38,
+   "lifts_lr": 18,
+   "lifts_matched": 14,
+   "runs_osm": 265,
+   "runs_matched": 39
+  },
+  {
+   "id": "lenzerheide",
+   "lifts_osm": 57,
+   "lifts_lr": 29,
+   "lifts_matched": 27,
+   "runs_osm": 655,
+   "runs_matched": 158
+  },
+  {
+   "id": "les-diablerets",
+   "lifts_osm": 56,
+   "lifts_lr": 8,
+   "lifts_matched": 7,
+   "runs_osm": 316,
+   "runs_matched": 0
+  },
+  {
+   "id": "les-marecottes",
+   "lifts_osm": 21,
+   "lifts_lr": 4,
+   "lifts_matched": 3,
+   "runs_osm": 24,
+   "runs_matched": 10
+  },
+  {
+   "id": "les-mosses",
+   "lifts_osm": 36,
+   "lifts_lr": 14,
+   "lifts_matched": 11,
+   "runs_osm": 167,
+   "runs_matched": 19
+  },
+  {
+   "id": "les-paccots",
+   "lifts_osm": 30,
+   "lifts_lr": 10,
+   "lifts_matched": 9,
+   "runs_osm": 58,
+   "runs_matched": 14
+  },
+  {
+   "id": "leukerbad-torrent",
+   "lifts_osm": 23,
+   "lifts_lr": 7,
+   "lifts_matched": 4,
+   "runs_osm": 74,
+   "runs_matched": 34
+  },
+  {
+   "id": "leysin",
+   "lifts_osm": 40,
+   "lifts_lr": 13,
+   "lifts_matched": 9,
+   "runs_osm": 238,
+   "runs_matched": 0
+  },
+  {
+   "id": "meiringen-hasliberg",
+   "lifts_osm": 51,
+   "lifts_lr": 16,
+   "lifts_matched": 12,
+   "runs_osm": 134,
+   "runs_matched": 6
+  },
+  {
+   "id": "melchsee-frutt",
+   "lifts_osm": 34,
+   "lifts_lr": 15,
+   "lifts_matched": 14,
+   "runs_osm": 135,
+   "runs_matched": 36
+  },
+  {
+   "id": "moosalp",
+   "lifts_osm": 38,
+   "lifts_lr": 8,
+   "lifts_matched": 7,
+   "runs_osm": 169,
+   "runs_matched": 36
+  },
+  {
+   "id": "morgins",
+   "lifts_osm": 90,
+   "lifts_lr": 17,
+   "lifts_matched": 16,
+   "runs_osm": 562,
+   "runs_matched": 9
+  },
+  {
+   "id": "nendaz",
+   "lifts_osm": 67,
+   "lifts_lr": 18,
+   "lifts_matched": 11,
+   "runs_osm": 383,
+   "runs_matched": 58
+  },
+  {
+   "id": "obersaxen-mundaun",
+   "lifts_osm": 31,
+   "lifts_lr": 17,
+   "lifts_matched": 15,
+   "runs_osm": 336,
+   "runs_matched": 138
+  },
+  {
+   "id": "ovronnaz",
+   "lifts_osm": 11,
+   "lifts_lr": 7,
+   "lifts_matched": 6,
+   "runs_osm": 49,
+   "runs_matched": 20
+  },
+  {
+   "id": "pizol",
+   "lifts_osm": 22,
+   "lifts_lr": 12,
+   "lifts_matched": 11,
+   "runs_osm": 113,
+   "runs_matched": 51
+  },
+  {
+   "id": "saas-fee",
+   "lifts_osm": 43,
+   "lifts_lr": 23,
+   "lifts_matched": 15,
+   "runs_osm": 186,
+   "runs_matched": 62
+  },
+  {
+   "id": "saas-grund",
+   "lifts_osm": 35,
+   "lifts_lr": 9,
+   "lifts_matched": 6,
+   "runs_osm": 150,
+   "runs_matched": 31
+  },
+  {
+   "id": "sarn",
+   "lifts_osm": 13,
+   "lifts_lr": 4,
+   "lifts_matched": 0,
+   "runs_osm": 31,
+   "runs_matched": 0
+  },
+  {
+   "id": "schwarzsee",
+   "lifts_osm": 10,
+   "lifts_lr": 6,
+   "lifts_matched": 4,
+   "runs_osm": 45,
+   "runs_matched": 13
+  },
+  {
+   "id": "scuol",
+   "lifts_osm": 15,
+   "lifts_lr": 12,
+   "lifts_matched": 11,
+   "runs_osm": 67,
+   "runs_matched": 34
+  },
+  {
+   "id": "soerenberg",
+   "lifts_osm": 24,
+   "lifts_lr": 12,
+   "lifts_matched": 11,
+   "runs_osm": 78,
+   "runs_matched": 6
+  },
+  {
+   "id": "spluegen",
+   "lifts_osm": 7,
+   "lifts_lr": 7,
+   "lifts_matched": 5,
+   "runs_osm": 68,
+   "runs_matched": 40
+  },
+  {
+   "id": "st-luc-chandolin",
+   "lifts_osm": 36,
+   "lifts_lr": 16,
+   "lifts_matched": 14,
+   "runs_osm": 188,
+   "runs_matched": 65
+  },
+  {
+   "id": "st-moritz-corviglia",
+   "lifts_osm": 60,
+   "lifts_lr": 23,
+   "lifts_matched": 17,
+   "runs_osm": 136,
+   "runs_matched": 81
+  },
+  {
+   "id": "thyon",
+   "lifts_osm": 35,
+   "lifts_lr": 10,
+   "lifts_matched": 10,
+   "runs_osm": 231,
+   "runs_matched": 22
+  },
+  {
+   "id": "veysonnaz",
+   "lifts_osm": 46,
+   "lifts_lr": 10,
+   "lifts_matched": 9,
+   "runs_osm": 235,
+   "runs_matched": 18
+  },
+  {
+   "id": "tschappina",
+   "lifts_osm": 7,
+   "lifts_lr": 4,
+   "lifts_matched": 4,
+   "runs_osm": 31,
+   "runs_matched": 0
+  },
+  {
+   "id": "tschiertschen",
+   "lifts_osm": 49,
+   "lifts_lr": 6,
+   "lifts_matched": 4,
+   "runs_osm": 491,
+   "runs_matched": 31
+  },
+  {
+   "id": "unterbaech",
+   "lifts_osm": 43,
+   "lifts_lr": 7,
+   "lifts_matched": 7,
+   "runs_osm": 182,
+   "runs_matched": 25
+  },
+  {
+   "id": "val-muestair",
+   "lifts_osm": 4,
+   "lifts_lr": 4,
+   "lifts_matched": 3,
+   "runs_osm": 30,
+   "runs_matched": 25
+  },
+  {
+   "id": "verbier",
+   "lifts_osm": 45,
+   "lifts_lr": 17,
+   "lifts_matched": 13,
+   "runs_osm": 370,
+   "runs_matched": 104
+  },
+  {
+   "id": "vercorin",
+   "lifts_osm": 63,
+   "lifts_lr": 9,
+   "lifts_matched": 8,
+   "runs_osm": 167,
+   "runs_matched": 19
+  },
+  {
+   "id": "vicheres-liddes",
+   "lifts_osm": 13,
+   "lifts_lr": 5,
+   "lifts_matched": 4,
+   "runs_osm": 66,
+   "runs_matched": 10
+  },
+  {
+   "id": "villars",
+   "lifts_osm": 41,
+   "lifts_lr": 16,
+   "lifts_matched": 11,
+   "runs_osm": 270,
+   "runs_matched": 58
+  },
+  {
+   "id": "visperterminen",
+   "lifts_osm": 23,
+   "lifts_lr": 5,
+   "lifts_matched": 2,
+   "runs_osm": 54,
+   "runs_matched": 0
+  },
+  {
+   "id": "wildhaus",
+   "lifts_osm": 34,
+   "lifts_lr": 6,
+   "lifts_matched": 4,
+   "runs_osm": 100,
+   "runs_matched": 34
+  },
+  {
+   "id": "zermatt",
+   "lifts_osm": 53,
+   "lifts_lr": 36,
+   "lifts_matched": 18,
+   "runs_osm": 334,
+   "runs_matched": 165
+  },
+  {
+   "id": "zuoz",
+   "lifts_osm": 8,
+   "lifts_lr": 6,
+   "lifts_matched": 5,
+   "runs_osm": 34,
+   "runs_matched": 16
+  },
+  {
+   "id": "oberholz-farner",
+   "lifts_osm": 16,
+   "lifts_lr": 3,
+   "lifts_matched": 2,
+   "runs_osm": 41,
+   "runs_matched": 0
+  },
+  {
+   "id": "andermatt-sedrun-disentis",
+   "lifts_osm": 23,
+   "lifts_lr": 34,
+   "lifts_matched": 10,
+   "runs_osm": 192,
+   "runs_matched": 136
+  },
+  {
+   "id": "engelberg-titlis",
+   "lifts_osm": 48,
+   "lifts_lr": 20,
+   "lifts_matched": 17,
+   "runs_osm": 120,
+   "runs_matched": 29
+  },
+  {
+   "id": "grindelwald-wengen",
+   "lifts_osm": 59,
+   "lifts_lr": 21,
+   "lifts_matched": 15,
+   "runs_osm": 292,
+   "runs_matched": 81
+  },
+  {
+   "id": "grindelwald-first",
+   "lifts_osm": 21,
+   "lifts_lr": 7,
+   "lifts_matched": 6,
+   "runs_osm": 107,
+   "runs_matched": 27
+  },
+  {
+   "id": "muerren-schilthorn",
+   "lifts_osm": 49,
+   "lifts_lr": 13,
+   "lifts_matched": 10,
+   "runs_osm": 236,
+   "runs_matched": 26
+  },
+  {
+   "id": "aletsch-arena",
+   "lifts_osm": 61,
+   "lifts_lr": 35,
+   "lifts_matched": 32,
+   "runs_osm": 326,
+   "runs_matched": 49
+  },
+  {
+   "id": "parsenn",
+   "lifts_osm": 85,
+   "lifts_lr": 18,
+   "lifts_matched": 14,
+   "runs_osm": 313,
+   "runs_matched": 41
+  },
+  {
+   "id": "jakobshorn",
+   "lifts_osm": 63,
+   "lifts_lr": 10,
+   "lifts_matched": 8,
+   "runs_osm": 233,
+   "runs_matched": 54
+  },
+  {
+   "id": "madrisa",
+   "lifts_osm": 40,
+   "lifts_lr": 9,
+   "lifts_matched": 7,
+   "runs_osm": 209,
+   "runs_matched": 0
+  },
+  {
+   "id": "rinerhorn",
+   "lifts_osm": 23,
+   "lifts_lr": 5,
+   "lifts_matched": 2,
+   "runs_osm": 160,
+   "runs_matched": 6
+  },
+  {
+   "id": "schatzalp",
+   "lifts_osm": 70,
+   "lifts_lr": 4,
+   "lifts_matched": 2,
+   "runs_osm": 263,
+   "runs_matched": 0
+  }
+ ]
+}
