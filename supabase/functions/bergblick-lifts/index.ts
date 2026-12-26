@@ -1,7 +1,7 @@
 // Anlagenstatus pro Skigebiet fuer Bergblick Schweiz.
 // Status: LiftRadar (liftradar.eu, CC BY 4.0, Quelle der CH-Daten: infosnow)
 // Liftverlaeufe: OpenStreetMap via Overpass (ODbL)
-// GET ?lat=46.02&lon=7.75  -> naechstes Schweizer Skigebiet bei LiftRadar
+// GET ?lat=46.02&lon=7.75&osm=zermatt-matterhorn  -> naechstes Schweizer Skigebiet bei LiftRadar
 const ALLOWED = ["https://pipo0911.github.io", "null", "http://localhost", "http://127.0.0.1"];
 const UA = "Bergblick-Schweiz/1.0 (+https://pipo0911.github.io/bergblick-schweiz/)";
 const LR = "https://liftradar.eu";
@@ -76,10 +76,38 @@ function score(a: Set<string>, b: Set<string>) {
 }
 const refOf = (name: string) => (name.match(/^\s*([A-Z0-9]{1,4})\s*[•·\-–]/) || [])[1] || null;
 
-async function osmLifts(s: number, w: number, n: number, e: number): Promise<Any[]> {
-  const key = `osm:${s.toFixed(2)},${w.toFixed(2)},${n.toFixed(2)},${e.toFixed(2)}`;
+// Punkte ausduennen (~25 m), damit die Antwort klein bleibt
+function thin(g: Any[]): number[][] {
+  const out: number[][] = [];
+  for (const p of g) {
+    const c = [Math.round(p.lat * 1e5) / 1e5, Math.round(p.lon * 1e5) / 1e5];
+    const l = out[out.length - 1];
+    if (!l || km(l[0], l[1], c[0], c[1]) > 0.025) out.push(c);
+  }
+  const last = g[g.length - 1];
+  const lc = [Math.round(last.lat * 1e5) / 1e5, Math.round(last.lon * 1e5) / 1e5];
+  const l = out[out.length - 1];
+  if (l[0] !== lc[0] || l[1] !== lc[1]) out.push(lc);
+  return out;
+}
+
+// Bevorzugt: woechentlich per GitHub Action erzeugte Dateien auf GitHub Pages
+const PAGES = "https://pipo0911.github.io/bergblick-schweiz/data/osm/";
+async function osmStatic(slug: string): Promise<{ lifts: Any[]; pistes: Any[] } | null> {
+  if (!/^[a-z0-9-]{2,60}$/.test(slug)) return null;
+  try {
+    return await cached(`static:${slug}`, 6 * H, async () => {
+      const d = await getJson(PAGES + slug + ".json");
+      return { lifts: d.lifts || [], pistes: d.pistes || [] };
+    });
+  } catch (_) { return null; }
+}
+
+async function osmData(s: number, w: number, n: number, e: number): Promise<{ lifts: Any[]; pistes: Any[] }> {
+  const key = `osm2:${s.toFixed(2)},${w.toFixed(2)},${n.toFixed(2)},${e.toFixed(2)}`;
   return cached(key, 24 * H, async () => {
-    const q = `[out:json][timeout:25];way["aerialway"~"^(cable_car|gondola|mixed_lift|chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet)$"](${s},${w},${n},${e});out tags geom;`;
+    const bb = `(${s},${w},${n},${e})`;
+    const q = `[out:json][timeout:40];(way["aerialway"~"^(cable_car|gondola|mixed_lift|chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet)$"]${bb};way["piste:type"="downhill"]${bb};);out tags geom;`;
     let d: Any = null, err = "";
     for (const host of OVERPASS) {
       try {
@@ -87,19 +115,30 @@ async function osmLifts(s: number, w: number, n: number, e: number): Promise<Any
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: "data=" + encodeURIComponent(q),
-          signal: AbortSignal.timeout(20000),
+          signal: AbortSignal.timeout(30000),
         });
         break;
       } catch (e) { err += (err ? "; " : "") + String((e as Error).message || e); }
     }
     if (!d) throw new Error(err);
-    return (d.elements || []).filter((x: Any) => x.geometry?.length > 1).map((x: Any) => ({
-      osm: x.id,
-      name: x.tags?.name || "",
-      ref: x.tags?.ref || null,
-      type: x.tags?.aerialway,
-      coords: x.geometry.map((p: Any) => [Math.round(p.lat * 1e5) / 1e5, Math.round(p.lon * 1e5) / 1e5]),
-    }));
+    const lifts: Any[] = [], pistes: Any[] = [];
+    for (const x of d.elements || []) {
+      if (!(x.geometry?.length > 1)) continue;
+      const t = x.tags || {};
+      if (t.aerialway) {
+        lifts.push({ name: t.name || "", ref: t.ref || null, type: t.aerialway, coords: thin(x.geometry) });
+      } else {
+        const diff = t["piste:difficulty"] || "";
+        const route = /freeride|extreme/.test(diff) || t["piste:grooming"] === "backcountry";
+        pistes.push({
+          name: t["piste:name"] || t.name || "",
+          ref: t["piste:ref"] || t.ref || null,
+          d: route ? "route" : diff,
+          coords: thin(x.geometry),
+        });
+      }
+    }
+    return { lifts, pistes };
   });
 }
 
@@ -145,7 +184,10 @@ Deno.serve(async (req) => {
         status: rep.status,
         open: rep.lifts?.open ?? lifts.filter((l) => l.status === "open").length,
         total: rep.lifts?.total ?? lifts.length,
-        slopes: rep.slopes ? { open: rep.slopes.open, total: rep.slopes.total } : null,
+        slopes: rep.slopes ? { open: rep.slopes.open, total: rep.slopes.total, open_km: rep.slopes.open_km ?? null, total_km: rep.slopes.total_km ?? null } : null,
+        snow: rep.snow ? { mountain: rep.snow.mountain_cm ?? null, valley: rep.snow.valley_cm ?? null, fresh: rep.snow.fresh_cm ?? null, last: rep.snow.last_snowfall ?? null } : null,
+        avalanche: rep.avalanche ? { level: rep.avalanche.danger_level ?? null } : null,
+        slopeList: (det?.slopes || []).map((x: Any) => ({ name: x.name || "", ref: x.ref || refOf(x.name || ""), status: x.status || "unknown" })),
         updated: rep.lifts_updated_at || rep.fetched_at || null,
         lifts,
         pts,
@@ -153,29 +195,39 @@ Deno.serve(async (req) => {
       };
     });
 
-    // Liftlinien (24 h gecacht) und Zuordnung zum Status
-    let geo: Any[] = [], geoError: string | null = null;
+    // Linien aus OpenStreetMap (24 h gecacht) und Zuordnung zum Status
+    let geo: Any[] = [], pistes: Any[] = [], geoError: string | null = null;
     if (st.pts.length) {
       const la = st.pts.map((p: Any) => p.lat), lo = st.pts.map((p: Any) => p.lon);
       const pad = 0.045;
       try {
-        const osm = await osmLifts(Math.min(...la) - pad, Math.min(...lo) - pad * 1.4, Math.max(...la) + pad, Math.max(...lo) + pad * 1.4);
-        const lt = st.lifts.map((l: Any) => tokens(l.name));
-        geo = osm.map((o) => {
-          const ot = tokens(o.name);
+        const osm = (await osmStatic(u.searchParams.get("osm") || "")) ||
+          await osmData(Math.min(...la) - pad, Math.min(...lo) - pad * 1.4, Math.max(...la) + pad, Math.max(...lo) + pad * 1.4);
+        const match = (list: Any[], lt: Set<string>[], name: string, ref: string | null) => {
+          const ot = tokens(name);
           let best = -1, bs = 0;
-          st.lifts.forEach((l: Any, i: number) => {
-            let s = score(ot, lt[i]);
-            if (o.ref && l.ref && String(o.ref).toUpperCase() === String(l.ref).toUpperCase()) s = Math.max(s, 0.9);
-            if (s > bs) { bs = s; best = i; }
+          list.forEach((l: Any, i: number) => {
+            let sc = score(ot, lt[i]);
+            if (ref && l.ref && String(ref).toUpperCase() === String(l.ref).toUpperCase()) sc = Math.max(sc, 0.9);
+            if (sc > bs) { bs = sc; best = i; }
           });
-          const m = bs >= 0.5 ? st.lifts[best] : null;
-          return { name: o.name || m?.name || "", type: o.type, status: m ? m.status : "unknown", matched: !!m, li: m ? best : null, coords: o.coords };
+          return bs >= 0.5 ? best : -1;
+        };
+        const lt = st.lifts.map((l: Any) => tokens(l.name));
+        geo = osm.lifts.map((o: Any) => {
+          const i = match(st.lifts, lt, o.name, o.ref);
+          const m = i >= 0 ? st.lifts[i] : null;
+          return { name: o.name || m?.name || "", type: o.type, status: m ? m.status : "unknown", matched: !!m, li: m ? i : null, coords: o.coords };
+        });
+        const pt = st.slopeList.map((x: Any) => tokens(x.name));
+        pistes = osm.pistes.map((o: Any) => {
+          const i = (o.name || o.ref) ? match(st.slopeList, pt, o.name, o.ref) : -1;
+          return { d: o.d, s: i >= 0 ? st.slopeList[i].status : null, c: o.coords };
         });
       } catch (e) { geoError = String((e as Error).message || e); }
     }
-    const { pts: _p, ...rest } = st;
-    const out = { ...rest, geo, geoError };
+    const { pts: _p, slopeList: _s, ...rest } = st;
+    const out = { ...rest, geo, pistes, geoError };
     return json(out);
   } catch (e) {
     return json({ error: String((e as Error).message || e) }, 502);

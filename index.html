@@ -131,6 +131,22 @@ body.focus .legend{display:none}
 .lleg.on{display:flex}
 .lleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .lleg i{width:18px;height:5px;border-radius:3px}
+.lleg b{width:11px;height:11px;border-radius:50%;border:2px solid #0f172a}
+.lleg .sep{width:1px;height:14px;background:var(--line)}
+.darktiles{filter:grayscale(1) invert(1) brightness(.62) contrast(1.15) sepia(.4) hue-rotate(180deg) saturate(2.2)}
+body.focus .leaflet-container{background:#1b2638}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.card.s3{grid-column:span 1}
+.card label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.card b{display:block;font:800 30px Archivo;line-height:1.15;margin-top:6px;white-space:nowrap}
+.card b small{font:500 15px Inter;color:var(--mut)}
+.card span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.card .track{height:8px;border-radius:4px;background:light-dark(#dde5ee,#22324a);margin-top:10px;overflow:hidden}
+.card .track i{display:block;height:100%;border-radius:4px;background:#93c5fd}
+.small3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.small3 .card b{font-size:24px}
+.lvl{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;font:800 16px Archivo;color:#111;vertical-align:3px;margin-right:6px}
 .links a{padding:10px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .links a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px}
@@ -141,6 +157,7 @@ body.focus .legend{display:none}
 #keyDlg button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 #keyDlg button.p{background:var(--red);color:#fff;border-color:var(--red)}
 @media(max-width:760px){
+  .small3{grid-template-columns:repeat(2,minmax(0,1fr))}
   body{height:auto;overflow:auto}
   main{grid-template-columns:1fr}
   .mapw{height:55vh;order:-1}
@@ -204,6 +221,10 @@ const tCol=t=>{if(t==null)return"#64748b";const s=[[-15,"#5b21b6"],[-8,"#2563eb"
 const PROXY="https://rrydcfjetigzesebghrg.supabase.co/functions/v1/bergblick-webcams";
 const LIFTS="https://rrydcfjetigzesebghrg.supabase.co/functions/v1/bergblick-lifts";
 const LSTAT={open:["#16a34a","offen"],closed:["#dc2626","geschlossen"],preparation:["#f59e0b","in Vorbereitung"],unknown:["#94a3b8","unbekannt"]};
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const DOT={open:"#86efac",closed:"#f87171",preparation:"#fbbf24",unknown:"#cbd5e1"};
+const PCOL={novice:"#3b82f6",easy:"#3b82f6",intermediate:"#ef4444",advanced:"#0b1220",expert:"#0b1220",route:"#f59e0b"};
+const AVA={1:["#ccff66","gering"],2:["#ffff00","mässig"],3:["#ff9900","erheblich"],4:["#ff0000","gross"],5:["#a50000","sehr gross"]};
 const LTYPE={gondola:"Gondelbahn",cable_car:"Luftseilbahn",chairlift:"Sesselbahn",chair_lift:"Sesselbahn",drag_lift:"Skilift","t-bar":"Skilift",platter:"Skilift","j-bar":"Skilift",rope_tow:"Seillift",carpet:"Förderband",magic_carpet:"Förderband",funicular:"Standseilbahn",railway:"Bahn",metro:"Metro",mixed_lift:"Kombibahn",other:"Anlage"};
 let key="";try{key=localStorage.getItem("windyKey")||""}catch(e){}
 
@@ -211,8 +232,8 @@ let key="";try{key=localStorage.getItem("windyKey")||""}catch(e){}
 const map=L.map("map",{zoomControl:true}).setView([46.75,8.25],8);
 const topo=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:18,attribution:'© <a href="https://www.swisstopo.admin.ch">swisstopo</a>'}).addTo(map);
 const sat=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:19,attribution:"© swisstopo SWISSIMAGE"});
-const grey=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:18,attribution:'© <a href="https://www.swisstopo.admin.ch">swisstopo</a>'});
-L.control.layers({"Landeskarte":topo,"Landeskarte grau":grey,"Luftbild":sat}).addTo(map);
+const grey=L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg",{maxZoom:18,className:"darktiles",attribution:'© <a href="https://www.swisstopo.admin.ch">swisstopo</a>'});
+L.control.layers({"Landeskarte":topo,"Relief dunkel":grey,"Luftbild":sat}).addTo(map);
 const markers={};
 
 function pinHtml(x){const c=x.cur||{};const s=x.d?.snowfall_sum?.[0];
@@ -325,8 +346,7 @@ function clearLifts(){
   if(swapped&&map.hasLayer(grey)){map.removeLayer(grey);topo.addTo(map)}swapped=false;
 }
 const pad=()=>({paddingTopLeft:[30,30],paddingBottomRight:[innerWidth>760?panel.offsetWidth+30:30,30]});
-function styleLine(p,sel){const g=p._g,s=LSTAT[g.matched?g.status:"unknown"];
-  p.setStyle(g.matched?{color:s[0],weight:sel?9:5,opacity:1}:{color:s[0],weight:3,opacity:.6})}
+function styleLine(p,sel){p.setStyle(sel?{color:"#fde047",weight:6,opacity:1}:{color:"#ffffff",weight:3,opacity:1})}
 function selectLift(li,fly){
   if(selLi!=null)(polys[selLi]||[]).forEach(p=>styleLine(p,false));
   selLi=li;const ps=polys[li]||[];
@@ -334,22 +354,36 @@ function selectLift(li,fly){
   document.querySelectorAll(".lift").forEach(r=>r.classList.toggle("sel",+r.dataset.li===li));
   if(fly&&ps.length){const b=L.latLngBounds(ps.flatMap(p=>p.getLatLngs()));map.flyToBounds(b,{...pad(),maxZoom:15,duration:.6})}
 }
+const pctOf=(a,b)=>a!=null&&b?Math.round(a/b*100):null;
 function renderLifts(){
   const j=liftData,box=document.getElementById("lifts");if(!j||!box)return;
   const L0=(j.lifts||[]).map((l,i)=>({...l,i})),cnt={open:0,closed:0,preparation:0,unknown:0};
   L0.forEach(l=>cnt[LSTAT[l.status]?l.status:"unknown"]++);
-  const tot=L0.length||j.total||0,pct=k=>tot?(cnt[k]/tot*100).toFixed(1)+"%":"0";
-  const upd=j.updated?new Date(j.updated).toLocaleString("de-CH",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const tot=L0.length||j.total||0;
+  const upd=j.updated?new Date(j.updated).toLocaleString("de-CH",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
   const order={open:0,preparation:1,closed:2,unknown:3};
   const shown=L0.filter(l=>liftFilter==="all"||l.status===liftFilter).sort((a,b)=>(order[a.status]??3)-(order[b.status]??3));
   const chips=[["all","Alle",tot],["open","Offen",cnt.open],["closed","Geschlossen",cnt.closed],["preparation","Vorbereitung",cnt.preparation]].filter(c=>c[0]==="all"||c[2]>0);
-  const rows=shown.map(l=>{const s=LSTAT[l.status]||LSTAT.unknown,has=!!polys[l.i];
-    return `<button class="lift${has?"":" nomap"}${selLi===l.i?" sel":""}" data-li="${l.i}" ${has?"":"tabindex=\"-1\""}><i style="background:${s[0]}" title="${esc(s[1])}"></i><span>${esc(l.name)}</span><small>${esc(LTYPE[l.type]||"")}</small></button>`}).join("");
-  box.innerHTML=`<div class="lsum"><b>${j.open??cnt.open} / ${j.total??tot}</b><span>Anlagen offen</span>${j.slopes?`<small>· Pisten ${esc(j.slopes.open)} / ${esc(j.slopes.total)}</small>`:""}</div>
-    <div class="lbar" aria-hidden="true"><span style="width:${pct("open")};background:#16a34a"></span><span style="width:${pct("preparation")};background:#f59e0b"></span><span style="width:${pct("closed")};background:#dc2626"></span><span style="width:${pct("unknown")};background:#94a3b8"></span></div>
+  const rows=shown.map(l=>{const has=!!polys[l.i];
+    return `<button class="lift${has?"":" nomap"}${selLi===l.i?" sel":""}" data-li="${l.i}" ${has?"":"tabindex=\"-1\""}><i style="background:${(LSTAT[l.status]||LSTAT.unknown)[0]}" title="${esc((LSTAT[l.status]||LSTAT.unknown)[1])}"></i><span>${esc(l.name)}</span><small>${esc(LTYPE[l.type]||"")}</small></button>`}).join("");
+  const sl=j.slopes||{},sn=j.snow||{},av=j.avalanche&&AVA[j.avalanche.level];
+  const kmOk=sl.open_km!=null&&sl.total_km;
+  const pP=kmOk?pctOf(sl.open_km,sl.total_km):pctOf(sl.open,sl.total),pL=pctOf(j.open,j.total);
+  const lastSnow=sn.last?new Date(sn.last+"T12:00").toLocaleDateString("de-CH",{day:"2-digit",month:"2-digit"}):null;
+  box.innerHTML=`
+    <div class="cards">
+      <div class="card"><label>Pisten</label><b>${kmOk?`≈${esc(r1(sl.open_km))}/${esc(Math.round(sl.total_km))} <small>km</small>`:`${esc(sl.open??"–")}/${esc(sl.total??"–")}`}</b><div class="track"><i style="width:${pP??0}%"></i></div><span>${pP!=null?pP+"% offen":"keine Angabe"}</span></div>
+      <div class="card"><label>Lifte</label><b>${esc(j.open??"–")}/${esc(j.total??"–")}</b><div class="track"><i style="width:${pL??0}%"></i></div><span>${pL!=null?pL+"% offen":"keine Angabe"}</span></div>
+    </div>
+    <div class="small3" style="margin-top:10px">
+      <div class="card"><label>Berg</label><b>${sn.mountain!=null?esc(sn.mountain)+" <small>cm</small>":"–"}</b><span>Schneehöhe</span></div>
+      <div class="card"><label>Neuschnee</label><b>${sn.fresh!=null?"+"+esc(sn.fresh)+" <small>cm</small>":"–"}</b><span>${lastSnow?"zuletzt "+esc(lastSnow):"&nbsp;"}</span></div>
+      <div class="card"><label>Lawinen</label><b style="font-size:20px">${av?`<i class="lvl" style="background:${av[0]};${j.avalanche.level==5?"color:#fff":""}">${esc(j.avalanche.level)}</i>${esc(av[1])}`:"–"}</b><span>Gefahrenstufe</span></div>
+    </div>
+    <h3 style="margin:18px 0 8px">Alle Anlagen</h3>
     <div class="chips" style="margin-bottom:10px">${chips.map(c=>`<button data-f="${c[0]}" class="${liftFilter===c[0]?"on":""}">${c[1]} ${c[2]}</button>`).join("")}</div>
     ${rows?`<div class="lifts">${rows}</div>`:`<p class="note">Keine Anlagen in dieser Auswahl.</p>`}
-    <p class="note" style="margin-top:10px">${Object.keys(polys).length?"Anlage antippen, um sie auf der Karte zu zeigen. ":""}Stand ${esc(upd)} · infosnow via LiftRadar (CC BY 4.0)</p>`;
+    <p class="note" style="margin-top:10px">${Object.keys(polys).length?"Anlage antippen, um sie auf der Karte zu zeigen. ":""}Aktualisiert ${esc(upd)} · infosnow via LiftRadar (CC BY 4.0) · Linien © OpenStreetMap</p>`;
 }
 document.getElementById("pBody").addEventListener("click",e=>{
   const f=e.target.closest("[data-f]");if(f){liftFilter=f.dataset.f;renderLifts();return}
@@ -358,36 +392,42 @@ document.getElementById("pBody").addEventListener("click",e=>{
 async function loadLifts(x){
   clearLifts();
   try{
-    const res=await fetch(`${LIFTS}?lat=${x.lat}&lon=${x.lon}&name=${encodeURIComponent(x.n.split(" – ")[0])}`);
+    const res=await fetch(`${LIFTS}?lat=${x.lat}&lon=${x.lon}&osm=${slug(x.n)}&name=${encodeURIComponent(x.n.split(" – ")[0])}`);
     const j=await res.json().catch(()=>({}));
     if(cur!==x)return;
     if(!res.ok||j.error)throw new Error(j.error||"HTTP "+res.status);
     liftData=j;
-    const geo=(j.geo||[]).filter(g=>g.coords&&g.coords.length>1);
-    if(geo.length){
+    const geo=(j.geo||[]).filter(g=>g.coords&&g.coords.length>1),pis=(j.pistes||[]).filter(p=>p.c&&p.c.length>1);
+    if(geo.length||pis.length){
       if(map.hasLayer(topo)){map.removeLayer(topo);grey.addTo(map);swapped=true}
       liftLayer=L.layerGroup();
+      // Pisten nach Schwierigkeit, geschlossene blass
+      const pc={};
+      pis.forEach(p=>{const col=PCOL[p.d]||"#94a3b8",closed=p.s==="closed";pc[p.d in PCOL?(p.d==="novice"?"easy":p.d==="expert"?"advanced":p.d):"other"]=1;
+        if(p.d==="advanced"||p.d==="expert")L.polyline(p.c,{color:"#e2e8f0",weight:5,opacity:closed?.15:.45,interactive:false}).addTo(liftLayer);
+        L.polyline(p.c,{color:col,weight:3,opacity:closed?.3:.95,dashArray:p.d==="route"?"5 6":null,interactive:false}).addTo(liftLayer)});
+      // Lifte: weiss mit dunklem Rand, Punkte an den Stationen nach Status
       const gc={open:0,closed:0,preparation:0,unknown:0};
-      // erst die grauen, dann die mit Status darüber
       geo.slice().sort((a,b)=>a.matched-b.matched).forEach(g=>{
-        const s=LSTAT[g.matched?g.status:"unknown"]||LSTAT.unknown;gc[g.matched&&LSTAT[g.status]?g.status:"unknown"]++;
-        if(g.matched)L.polyline(g.coords,{color:"#ffffff",weight:9,opacity:.95,interactive:false}).addTo(liftLayer);
-        const p=L.polyline(g.coords,{dashArray:g.matched?null:"5 6"});p._g=g;styleLine(p,false);
-        p.bindTooltip(`${esc(g.name||"Anlage")} · ${esc(g.matched?s[1]:"ohne Status")}`);
+        const st=g.matched&&DOT[g.status]?g.status:"unknown";gc[st]++;
+        L.polyline(g.coords,{color:"#0f172a",weight:7,opacity:.85,interactive:false}).addTo(liftLayer);
+        const p=L.polyline(g.coords,{color:"#ffffff",weight:3,opacity:g.matched?1:.55});
+        p.bindTooltip(`${esc(g.name||"Anlage")} · ${esc(g.matched?(LSTAT[g.status]||LSTAT.unknown)[1]:"ohne Status")}`);
         if(g.matched&&g.li!=null){(polys[g.li]=polys[g.li]||[]).push(p);
           p.on("click",()=>{tab="anlagen";liftFilter="all";drawTabs();renderLifts();selectLift(g.li,false);
-            document.querySelector(`.lift[data-li="${g.li}"]`)?.scrollIntoView({block:"center",behavior:"smooth"})});
-          [g.coords[0],g.coords[g.coords.length-1]].forEach(c=>L.circleMarker(c,{radius:3.5,color:s[0],weight:2,fillColor:"#fff",fillOpacity:1,interactive:false}).addTo(liftLayer));
-        }
+            document.querySelector(`.lift[data-li="${g.li}"]`)?.scrollIntoView({block:"center",behavior:"smooth"})})}
         p.addTo(liftLayer);
+        [g.coords[0],g.coords[g.coords.length-1]].forEach(c=>L.circleMarker(c,{radius:5,color:"#0f172a",weight:2,fillColor:DOT[st],fillOpacity:1,interactive:false}).addTo(liftLayer));
       });
       liftLayer.addTo(map);
-      const lg=document.getElementById("lleg");
-      lg.innerHTML=[["open","offen"],["closed","geschlossen"],["preparation","Vorbereitung"],["unknown","ohne Status"]].filter(([k])=>gc[k]).map(([k,l])=>`<span><i style="background:${LSTAT[k][0]}"></i>${l} ${gc[k]}</span>`).join("");
-      lg.classList.add("on");
-      const b=L.latLngBounds(geo.filter(g=>g.matched).flatMap(g=>g.coords));
-      const bb=b.isValid()?b:L.latLngBounds(geo.flatMap(g=>g.coords));
-      setTimeout(()=>map.flyToBounds(bb,{...pad(),maxZoom:14,duration:.8}),120);
+      const lg=document.getElementById("lleg"),parts=[];
+      [["open","offen"],["closed","geschlossen"],["preparation","Vorbereitung"],["unknown","ohne Status"]].forEach(([k,l])=>{if(gc[k])parts.push(`<span><b style="background:${DOT[k]}"></b>${l} ${gc[k]}</span>`)});
+      if(pis.length){parts.push('<span class="sep"></span>');
+        [["easy","leicht","#3b82f6"],["intermediate","mittel","#ef4444"],["advanced","schwer","#0b1220"],["route","Skiroute","#f59e0b"]].forEach(([k,l,c])=>{if(pc[k])parts.push(`<span><i style="background:${c};${k==="advanced"?"outline:1px solid #e2e8f0":""}"></i>${l}</span>`)})}
+      lg.innerHTML=parts.join("");lg.classList.add("on");
+      const mg=geo.filter(g=>g.matched);
+      const b=L.latLngBounds((mg.length?mg:geo.length?geo:[]).flatMap(g=>g.coords).concat(mg.length?[]:pis.flatMap(p=>p.c)));
+      if(b.isValid())setTimeout(()=>map.flyToBounds(b,{...pad(),maxZoom:14,duration:.8}),120);
     }
     renderLifts();drawTabs();
   }catch(e){if(cur===x){const box=document.getElementById("lifts");if(box)box.innerHTML=`<p class="note">Anlagenstatus nicht verfügbar: ${esc(e.message)}</p>`;liftData={open:null,total:null};drawTabs()}}
