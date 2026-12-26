@@ -5,6 +5,7 @@ Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee,
 **Live:** https://pipo0911.github.io/bergblick-schweiz/ · direkter Link zu einem Gebiet: `…/#zermatt`
 
 ## Funktionen
+- **Favoriten:** Skigebiete mit dem Stern merken; Filter «Favoriten», Favoriten stehen oben in der Liste und haben auf der Karte einen gelben Rand (gespeichert im Browser)
 - **Übersicht:** alle 89 Schweizer Skigebiete von LiftRadar auf der Karte und in der Liste – Suche (auch nach Orten), Filter offen/geschlossen, Sortierung nach offenen Liften, Neuschnee, Schneehöhe oder Pisten-km, Tageszahlen für die ganze Schweiz
 - **Skigebiet – Übersicht:** Status, Prüf- und Meldezeit, Zusammenfassung, «seit gestern», Lifte und Pisten (mit km), Schnee Berg/Tal, Neuschnee, Schneeart, Lawinengefahr mit Region, Problemen und Gültigkeit, Lifte nach Typ, Pisten nach Schwierigkeit, Liftzeiten, Saison, Messpunkte, Verbund/Skiregion, Quellen
 - **Wetter:** Prognose für Tal, Mitte und Berg über 14 Tage (Temperatur, Schnee, Böen, Sonne, Nullgradgrenze)

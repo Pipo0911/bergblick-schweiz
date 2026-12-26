@@ -45,6 +45,13 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);bo
 .it small{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .it .s{font-size:12.5px;text-align:right;white-space:nowrap;color:var(--mut)}
 .it .s em{font-style:normal;color:var(--bar);font-weight:600}
+.star{display:inline-flex;vertical-align:-2px;margin-right:5px;color:#fcd34d}
+.star svg{fill:currentColor}
+.favb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer}
+.favb svg{fill:none;stroke:currentColor;stroke-width:2}
+.favb[aria-pressed="true"]{color:#fcd34d;border-color:#fcd34d55;background:rgba(252,211,77,.1)}
+.favb[aria-pressed="true"] svg{fill:currentColor}
+.empty{padding:16px 14px;color:var(--mut);font-size:13.5px}
 .foot{padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
 .mapw{position:relative;min-height:0}
 #map{position:absolute;inset:0;background:#1b2638}
@@ -72,7 +79,7 @@ body.focus .legend{max-width:calc(100% - min(580px,100%) - 36px)}
     <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skigebiet suchen</label>
     <input id="q" placeholder="Skigebiet oder Ort suchen …" autocomplete="off">
     <div class="row" id="filters">
-      <button class="chip on" data-f="all">Alle</button><button class="chip" data-f="open">Offen</button><button class="chip" data-f="closed">Geschlossen</button>
+      <button class="chip on" data-f="all">Alle</button><button class="chip" data-f="open">Offen</button><button class="chip" data-f="closed">Geschlossen</button><button class="chip" data-f="fav" id="favChip"><span class="star"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>Favoriten</button>
     </div>
     <label for="sort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sortierung</label>
     <select id="sort">
@@ -213,6 +220,14 @@ const PROB={new_snow:"Neuschnee",wind_slab:"Triebschnee",persistent_weak_layers:
 const COND={powder:"Pulverschnee",packed:"Griffig",hard:"Hart",icy:"Vereist",wet:"Nass",slush:"Sulz",spring:"Frühlingsschnee",variable:"Unterschiedlich",artificial:"Kunstschnee",crust:"Harsch",heavy:"Schwer"};
 const WC={0:"Klar",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bedeckt",45:"Nebel",48:"Raureif-Nebel",51:"Leichter Niesel",53:"Niesel",55:"Starker Niesel",56:"Gefrierender Niesel",57:"Gefrierender Niesel",61:"Leichter Regen",63:"Regen",65:"Starker Regen",66:"Gefrierender Regen",67:"Gefrierender Regen",71:"Leichter Schneefall",73:"Schneefall",75:"Starker Schneefall",77:"Schneegriesel",80:"Regenschauer",81:"Regenschauer",82:"Heftige Schauer",85:"Schneeschauer",86:"Starke Schneeschauer",95:"Gewitter",96:"Gewitter mit Hagel",99:"Gewitter mit Hagel"};
 const DAYS={mon:"Mo",tue:"Di",wed:"Mi",thu:"Do",fri:"Fr",sat:"Sa",sun:"So"};
+const STAR='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const FKEY="bergblick-favoriten";
+let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem(FKEY)||"[]"))}catch(e){}
+function saveFav(){try{localStorage.setItem(FKEY,JSON.stringify([...FAV]))}catch(e){}}
+function toggleFav(id){FAV.has(id)?FAV.delete(id):FAV.add(id);saveFav();drawList();drawResorts();updFavBtn();updFavChip()}
+function updFavChip(){const c=$("favChip");if(c)c.lastChild.textContent=FAV.size?`Favoriten ${FAV.size}`:"Favoriten"}
+function updFavBtn(){const b=$("favBtn");if(!b||!cur)return;const on=FAV.has(cur.id);b.setAttribute("aria-pressed",on);b.lastChild.textContent=on?"Favorit":"Zu Favoriten"}
+const favBtn=id=>`<button class="favb" id="favBtn" aria-pressed="${FAV.has(id)}">${STAR}<span>${FAV.has(id)?"Favorit":"Zu Favoriten"}</span></button>`;
 let LIST=[],GROUPS={},filt="all",cur=null,data=null,geo=null,tab="uebersicht",elev=2,liftF="all",slopeF="all",selItem=null,prevView=null,mapReady=false;
 
 /* ---------- Karte ---------- */
@@ -248,7 +263,7 @@ map.on("load",()=>{
   map.addLayer({id:"lift-labels",type:"symbol",source:"ski-lifts",minzoom:12.5,filter:["get","listed"],layout:{"symbol-placement":"line","text-field":["get","name"],"text-size":11,"text-font":["Noto Sans Regular"]},paint:{"text-color":"#eeeeee","text-halo-color":"#000","text-halo-width":1.2}});
   // Übersicht: alle Skigebiete
   map.addSource("resorts",{type:"geojson",data:empty});
-  map.addLayer({id:"resorts",type:"circle",source:"resorts",paint:{"circle-radius":["interpolate",["linear"],["zoom"],6,["+",4,["*",["get","size"],.12]],10,["+",7,["*",["get","size"],.2]]],"circle-color":["match",["get","status"],"open","#86efac","closed","#fca5a5","#cbd5e1"],"circle-opacity":["case",["get","dim"],.25,.9],"circle-stroke-color":"#0b1220","circle-stroke-width":1.5}});
+  map.addLayer({id:"resorts",type:"circle",source:"resorts",paint:{"circle-radius":["interpolate",["linear"],["zoom"],6,["+",4,["*",["get","size"],.12]],10,["+",7,["*",["get","size"],.2]]],"circle-color":["match",["get","status"],"open","#86efac","closed","#fca5a5","#cbd5e1"],"circle-opacity":["case",["get","dim"],.25,.9],"circle-stroke-color":["case",["get","fav"],"#fcd34d","#0b1220"],"circle-stroke-width":["case",["get","fav"],3,1.5]}});
   map.addLayer({id:"resort-labels",type:"symbol",source:"resorts",minzoom:7.6,layout:{"text-field":["get","name"],"text-size":12,"text-offset":[0,1.2],"text-anchor":"top","text-font":["Noto Sans Regular"],"text-optional":true},paint:{"text-color":"#e9eff7","text-halo-color":"#0b1220","text-halo-width":1.4,"text-opacity":["case",["get","dim"],.3,1]}});
   for(const l of ["resorts","resort-labels"]){map.on("click",l,e=>{const id=e.features[0]?.properties?.id;if(id)location.hash=id});map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")}
   map.on("click","lifts",e=>{const it=e.features[0]?.properties?.item;if(it&&it!=="null"){tab="anlagen";drawTabs();selectLift(it,false);document.querySelector(`.li[data-item="${CSS.escape(it)}"]`)?.scrollIntoView({block:"center",behavior:"smooth"})}});
@@ -260,7 +275,7 @@ map.on("load",()=>{
 function firstSymbol(){return (map.getStyle().layers.find(l=>l.type==="symbol")||{}).id}
 function drawResorts(){
   if(!mapReady)return;
-  map.getSource("resorts").setData({type:"FeatureCollection",features:LIST.filter(r=>r.location).map(r=>({type:"Feature",geometry:{type:"Point",coordinates:[r.location.lon,r.location.lat]},properties:{id:r.id,name:r.name,status:r.status,size:r.lifts?.total||5,dim:!!cur&&cur.id!==r.id}}))});
+  map.getSource("resorts").setData({type:"FeatureCollection",features:LIST.filter(r=>r.location).map(r=>({type:"Feature",geometry:{type:"Point",coordinates:[r.location.lon,r.location.lat]},properties:{id:r.id,name:r.name,status:r.status,size:r.lifts?.total||5,dim:!!cur&&cur.id!==r.id,fav:FAV.has(r.id)}}))});
 }
 
 /* ---------- Liste ---------- */
@@ -278,10 +293,11 @@ async function loadList(){
 function drawList(){
   const q=$("q").value.trim().toLowerCase(),so=$("sort").value;
   const key={lifts:r=>-(r.lifts?.open||0),fresh:r=>-(r.snow?.fresh_cm||0),snow:r=>-(r.snow?.mountain_cm||0),km:r=>-(r.slopes?.open_km||0),name:()=>0};
-  const arr=LIST.filter(r=>(filt==="all"||r.status===filt||(filt==="closed"&&r.status!=="open"))&&(!q||[r.name,r.region,...(r.aliases||[])].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>key[so](a)-key[so](b)||a.name.localeCompare(b.name,"de"));
-  $("list").innerHTML=arr.map(r=>`<button class="it${cur?.id===r.id?" on":""}" data-id="${esc(r.id)}"><i class="d" style="background:${COL[r.status]||COL.unknown}" title="${esc(ST[r.status]||"")}"></i><b>${esc(r.name)}</b><span class="v">${r.lifts?`${num(r.lifts.open)}/${num(r.lifts.total)}`:"–"} <small style="font:500 12px Inter;color:var(--mut)">Lifte</small></span><small>${esc(r.region||"")}${r.slopes?.open_km!=null?` · ${num(r.slopes.open_km,1)} km Pisten`:""}</small><span class="s">${r.snow?.mountain_cm!=null?num(r.snow.mountain_cm)+" cm":""}${r.snow?.fresh_cm?` <em>+${num(r.snow.fresh_cm)}</em>`:""}</span></button>`).join("")||`<p class="note" style="padding:14px">Kein Skigebiet gefunden.</p>`;
+  const arr=LIST.filter(r=>(filt==="all"||(filt==="fav"&&FAV.has(r.id))||r.status===filt||(filt==="closed"&&r.status!=="open"))&&(!q||[r.name,r.region,...(r.aliases||[])].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(FAV.has(b.id)-FAV.has(a.id))||key[so](a)-key[so](b)||a.name.localeCompare(b.name,"de"));
+  $("list").innerHTML=arr.map(r=>`<button class="it${cur?.id===r.id?" on":""}" data-id="${esc(r.id)}"><i class="d" style="background:${COL[r.status]||COL.unknown}" title="${esc(ST[r.status]||"")}"></i><b>${FAV.has(r.id)?`<span class="star" title="Favorit">${STAR}</span>`:""}${esc(r.name)}</b><span class="v">${r.lifts?`${num(r.lifts.open)}/${num(r.lifts.total)}`:"–"} <small style="font:500 12px Inter;color:var(--mut)">Lifte</small></span><small>${esc(r.region||"")}${r.slopes?.open_km!=null?` · ${num(r.slopes.open_km,1)} km Pisten`:""}</small><span class="s">${r.snow?.mountain_cm!=null?num(r.snow.mountain_cm)+" cm":""}${r.snow?.fresh_cm?` <em>+${num(r.snow.fresh_cm)}</em>`:""}</span></button>`).join("")||(filt==="fav"&&!FAV.size?`<p class="empty">Noch keine Favoriten. Öffne ein Skigebiet und tippe auf «Zu Favoriten».</p>`:`<p class="note" style="padding:14px">Kein Skigebiet gefunden.</p>`);
 }
+$("ph").addEventListener("click",e=>{if(e.target.closest("#favBtn")&&cur)toggleFav(cur.id)});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".it");if(b)location.hash=b.dataset.id});
 $("q").addEventListener("input",drawList);$("sort").addEventListener("change",drawList);
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("on",c===b));drawList()});
@@ -306,7 +322,7 @@ async function openResort(r){
   panel.classList.add("open");panel.setAttribute("aria-hidden","false");setFocus(true);drawResorts();drawList();if(innerWidth<=760)scrollTo({top:0});
   if(same&&data)return;
   data=null;geo=null;selItem=null;liftF="all";slopeF="all";clearGeo();
-  $("ph").innerHTML=`<h2>${esc(r.name)}</h2><button class="x" id="close" aria-label="Schliessen">×</button><div class="meta"><span class="pill ${esc(r.status)}">${esc(ST[r.status]||r.status)}</span><span>${esc(r.region||"")} · Schweiz</span></div>`;
+  $("ph").innerHTML=`<h2>${esc(r.name)}</h2><button class="x" id="close" aria-label="Schliessen">×</button><div class="meta"><span class="pill ${esc(r.status)}">${esc(ST[r.status]||r.status)}</span><span>${esc(r.region||"")} · Schweiz</span>${favBtn(r.id)}</div>`;
   $("close").onclick=()=>{history.pushState("",document.title,location.pathname);closeResort()};
   drawTabs();$("pb").innerHTML=`<p class="note">Daten werden geladen …</p>`;
   if(r.location)map.flyTo({center:[r.location.lon,r.location.lat],zoom:11.3,padding:padding(),duration:900});
@@ -339,7 +355,7 @@ function renderHead(){
   const R=data.report;
   $("ph").innerHTML=`<h2>${esc(R.name)}</h2><button class="x" id="close" aria-label="Schliessen">×</button>
    ${R.aliases?.length?`<div class="al">Auch bekannt als ${esc(R.aliases.join(" · "))}</div>`:""}
-   <div class="meta"><span class="pill ${esc(R.status)}">${esc(ST[R.status]||R.status)}</span><span>${esc(R.region||"")} · Schweiz</span><span>Geprüft ${esc(dt(R.fetched_at))}</span>${R.lifts_updated_at?`<span>Meldung Bergbahn ${esc(dt(R.lifts_updated_at))}</span>`:""}</div>`;
+   <div class="meta"><span class="pill ${esc(R.status)}">${esc(ST[R.status]||R.status)}</span><span>${esc(R.region||"")} · Schweiz</span><span>Geprüft ${esc(dt(R.fetched_at))}</span>${R.lifts_updated_at?`<span>Meldung Bergbahn ${esc(dt(R.lifts_updated_at))}</span>`:""}${favBtn(cur.id)}</div>`;
   $("close").onclick=()=>{history.pushState("",document.title,location.pathname);closeResort()};
 }
 
@@ -516,6 +532,7 @@ async function loadCams(r){
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){history.pushState("",document.title,location.pathname);closeResort()}});
 setInterval(()=>{if(!cur)loadList()},30*60*1000);
+updFavChip();
 loadList();
 }
 </script>
