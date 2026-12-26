@@ -118,11 +118,13 @@ function splitCode(s) {
 function tokens(s) {
   s = splitCode(s).rest;
   return new Set(String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ")
+    .map((t) => { const x = t.replace(/(ski)?(lift|bahn|sessel)$/, ""); return x.length >= 4 ? x : t; })
     .filter((t) => t.length > 1 && !STOP.has(t) && !/^\d+er$/.test(t)));
 }
 function nameScore(a, b) {
   const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return 0;
-  let inter = 0; for (const t of A) if (B.has(t)) inter++;
+  let inter = 0;
+  for (const t of A) if (B.has(t) || (t.length >= 5 && [...B].some((u) => u.length >= 5 && (u.startsWith(t) || t.startsWith(u))))) inter++;
   return inter / Math.min(A.size, B.size);
 }
 const LIFT_GROUP = (t) => {
@@ -146,8 +148,8 @@ function matchLifts(osmLifts, lrLifts) {
     const lenScore = ratio ? Math.max(0, 1 - Math.abs(Math.log(ratio / 1.08)) / 0.2) : 0;
     const lenBad = ratio && (ratio < 0.75 || ratio > 1.6);
     const ns = Math.max(nameScore(o.name, l.name), o.ref && splitCode(l.name).code === String(o.ref).toLowerCase() ? 0.8 : 0);
-    let score = ns * 0.6 + lenScore * 0.3 + (typeOk ? 0.15 : -0.4);
-    if (lenBad) score -= 0.4;
+    let score = ns * 0.55 + lenScore * 0.45 + (typeOk ? 0.15 : -0.4);
+    if (lenBad && ns < 0.99) score -= 0.4; // bei eindeutigem Namen zählt die (manchmal falsche) Länge nicht
     if (score >= 0.6) pairs.push([score, o, l]);
   }
   pairs.sort((a, b) => b[0] - a[0]);
@@ -259,11 +261,11 @@ for (const r of resorts) {
   const d = det[r.id] || {};
   const pts = [r.location, d.bottom, d.top].filter((p) => p && typeof p.lat === "number");
   if (!pts.length) continue;
-  const pad = 0.05;
-  const bbox = [Math.min(...pts.map((p) => p.lon)) - pad * 1.4, Math.min(...pts.map((p) => p.lat)) - pad,
+  const boxAround = (pad) => [Math.min(...pts.map((p) => p.lon)) - pad * 1.4, Math.min(...pts.map((p) => p.lat)) - pad,
     Math.max(...pts.map((p) => p.lon)) + pad * 1.4, Math.max(...pts.map((p) => p.lat)) + pad];
-  const L = liftsM.filter((l) => l.c.some((p) => inBox(p, bbox))).map((l) => ({ ...l, item: null }));
-  const P = runsU.filter((x) => x.c.some((p) => inBox(p, bbox))).map((x) => ({ ...x, item: null }));
+  const bbox = boxAround(0.05), search = boxAround(0.13); // gesucht wird weiträumig (grosse Verbunde), gezeigt nur das Gebiet
+  const L = liftsM.filter((l) => l.c.some((p) => inBox(p, search))).map((l) => ({ ...l, item: null }));
+  const P = runsU.filter((x) => x.c.some((p) => inBox(p, search))).map((x) => ({ ...x, item: null }));
   const nl = matchLifts(L, d.lifts || []);
   const np = matchRuns(P, d.slopes || []);
   // Zum Skigebiet gehört, was zugeordnet ist oder in der Nähe der zugeordneten Lifte liegt
@@ -271,12 +273,14 @@ for (const r of resorts) {
   const ob = own.length ? [Math.min(...own.map((p) => p[0])) - 0.006, Math.min(...own.map((p) => p[1])) - 0.004,
     Math.max(...own.map((p) => p[0])) + 0.006, Math.max(...own.map((p) => p[1])) + 0.004] : bbox;
   const key = `ch/${r.id}`;
+  const show = [Math.min(bbox[0], ob[0]), Math.min(bbox[1], ob[1]), Math.max(bbox[2], ob[2]), Math.max(bbox[3], ob[3])];
+  const shown = (x) => x.item || x.c.some((p) => inBox(p, show));
   const out = {
     generated_at: new Date().toISOString(),
     source: "© OpenStreetMap-Mitwirkende, ODbL – zugeordnet zu LiftRadar (CC BY 4.0)",
-    bbox,
-    lifts: L.map((l) => ({ type: l.type, name: l.name, ref: l.ref, lr: l.item || inBox(mid(l.c), ob) ? key : null, item: l.item, tunnel: l.tunnel, c: round(simplify(l.c)) })),
-    runs: P.map((x) => ({ d: x.d, name: x.name, ref: x.ref, lr: x.item || inBox(mid(x.c), ob) ? key : null, item: x.item, tunnel: x.tunnel, c: round(simplify(x.c)) })),
+    bbox: show,
+    lifts: L.filter(shown).map((l) => ({ type: l.type, name: l.name, ref: l.ref, lr: l.item || inBox(mid(l.c), ob) ? key : null, item: l.item, tunnel: l.tunnel, c: round(simplify(l.c)) })),
+    runs: P.filter(shown).map((x) => ({ d: x.d, name: x.name, ref: x.ref, lr: x.item || inBox(mid(x.c), ob) ? key : null, item: x.item, tunnel: x.tunnel, c: round(simplify(x.c)) })),
     areas: areas.filter((a) => { const ps = a.outline.flat(2); const ab = [Math.min(...ps.map((p) => p[0])), Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[1]))];
       return ab[0] <= ob[2] && ab[2] >= ob[0] && ab[1] <= ob[3] && ab[3] >= ob[1] && own.some((p) => inBox(p, ab)); }),
   };
