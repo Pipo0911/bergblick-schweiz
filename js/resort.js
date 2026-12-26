@@ -86,6 +86,11 @@ function renderHead() {
     </div>`;
 }
 
+// Englische Standard-Bezeichnungen der Messpunkte eindeutschen
+const STATION_NAMES = { "in the ski area above": "Im Skigebiet oben", "in the ski area below": "Im Skigebiet unten", "in the ski area": "Im Skigebiet",
+  "summit": "Gipfel", "valley": "Tal", "mountain": "Berg", "middle station": "Mittelstation", "top station": "Bergstation", "valley station": "Talstation" };
+const stationName = (n) => STATION_NAMES[String(n || "").trim().toLowerCase()] || n || "–";
+
 /* ---------- Tabs ---------- */
 function renderTabs() {
   el.tabs.innerHTML = TABS.map(([k, l, short]) =>
@@ -157,7 +162,7 @@ function overview() {
     const days = (s.days || []).length === 7 ? "Täglich" : (s.days || []).map((x) => WEEKDAY[x] || x).join(", ");
     return `<dt>${esc(days)}${s.kind && s.kind !== "day" ? ` (${esc(s.kind === "night" ? "Nacht" : s.kind)})` : ""}</dt><dd>${esc(s.from || "–")}–${esc(s.to || "–")}${s.varies ? " · variiert" : ""}</dd>`;
   }).join("");
-  const stations = (N.stations || []).map((s) => `<tr><td>${esc(s.name || "–")}</td><td class="n">${s.elevation_m != null ? `${num(s.elevation_m)} m` : "–"}</td><td class="n">${s.depth_cm != null ? `${num(s.depth_cm)} cm` : "–"}</td><td class="n">${s.fresh_cm != null ? `${num(s.fresh_cm)} cm` : "–"}</td><td class="n">${s.temperature_c != null ? `${num(s.temperature_c, 1)} °C` : "–"}</td></tr>`).join("");
+  const stations = (N.stations || []).map((s) => `<tr><td>${esc(stationName(s.name))}</td><td class="n">${s.elevation_m != null ? `${num(s.elevation_m)} m` : "–"}</td><td class="n">${s.depth_cm != null ? `${num(s.depth_cm)} cm` : "–"}</td><td class="n">${s.fresh_cm != null ? `${num(s.fresh_cm)} cm` : "–"}</td><td class="n">${s.temperature_c != null ? `${num(s.temperature_c, 1)} °C` : "–"}</td></tr>`).join("");
   const av = A && AVALANCHE[A.danger_level];
   const website = safeUrl(R.website);
   const sources = (R.source_details?.conditions || []).map((s) => safeUrl(s.url)).filter(Boolean)
@@ -186,8 +191,7 @@ function overview() {
     </div>
     ${stations ? `<div class="card"><div class="card-h"><span>Messpunkte</span></div><div class="scroll"><table><thead><tr><th>Messpunkt</th><th class="n">Höhe</th><th class="n">Schnee</th><th class="n">Neu</th><th class="n">Temp.</th></tr></thead><tbody>${stations}</tbody></table></div></div>` : ""}
     ${groupsHtml()}
-    <div class="actions">${website ? `<a class="btn primary" href="${esc(website)}" target="_blank" rel="noopener">Website des Skigebiets</a>` : ""}
-      <a class="btn" href="https://liftradar.eu/de/resort/ch/${encodeURIComponent(R.id)}" target="_blank" rel="noopener">Bei LiftRadar</a></div>
+    <div class="actions">${website ? `<a class="btn primary" href="${esc(website)}" target="_blank" rel="noopener">Website des Skigebiets</a>` : ""}</div>
     <p class="note">Quellen: ${sources || "–"} via LiftRadar (CC BY 4.0). Geprüft ${esc(dateTime(R.fetched_at))}.</p>`;
 }
 
