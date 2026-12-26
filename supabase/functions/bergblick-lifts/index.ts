@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
             if (s > bs) { bs = s; best = i; }
           });
           const m = bs >= 0.5 ? st.lifts[best] : null;
-          return { name: o.name || m?.name || "", type: o.type, status: m ? m.status : "unknown", matched: !!m, coords: o.coords };
+          return { name: o.name || m?.name || "", type: o.type, status: m ? m.status : "unknown", matched: !!m, li: m ? best : null, coords: o.coords };
         });
       } catch (e) { geoError = String((e as Error).message || e); }
     }
