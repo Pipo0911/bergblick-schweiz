@@ -1,31 +1,24 @@
 {
- "generated_at": "2026-12-26T21:59:44.039Z",
+ "generated_at": "2026-12-26T22:11:49.421Z",
  "source": "© OpenStreetMap-Mitwirkende, ODbL; Lift-/Pisten-Zuordnung zu LiftRadar (CC BY 4.0)",
  "total": {
   "lifts_lr": 1042,
-  "lifts_matched": 873,
+  "lifts_matched": 909,
   "runs_lr": 2386,
-  "runs_lr_matched": 1537
+  "runs_lr_matched": 1538
  },
  "resorts": [
   {
    "id": "adelboden",
    "name": "Adelboden",
    "lifts_lr": 12,
-   "lifts_matched": 11,
+   "lifts_matched": 12,
    "lifts_osm": 155,
    "runs_lr": 40,
    "runs_lr_matched": 32,
    "runs_osm": 271,
    "runs_matched": 111,
-   "unmatched_lifts": [
-    {
-     "id": "lift-c05-adelboden-oey",
-     "name": "C05 • Adelboden - Oey",
-     "type": "gondola",
-     "len": 430
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-vogellisi-piste",
@@ -98,11 +91,6 @@
      "type": "cable_car"
     },
     {
-     "osm": "w167162763",
-     "name": "Adelboden-Oey",
-     "type": "cable_car"
-    },
-    {
      "osm": "w298592018",
      "name": "Globi Luftseilbahn",
      "type": "cable_car"
@@ -118,19 +106,13 @@
    "id": "airolo-pesciuem",
    "name": "Airolo Pesciüm",
    "lifts_lr": 9,
-   "lifts_matched": 7,
+   "lifts_matched": 8,
    "lifts_osm": 49,
    "runs_lr": 21,
    "runs_lr_matched": 12,
    "runs_osm": 40,
    "runs_matched": 31,
    "unmatched_lifts": [
-    {
-     "id": "lift-g-pony-pescium",
-     "name": "G • Pony Pesciüm",
-     "type": "drag_lift",
-     "len": null
-    },
     {
      "id": "lift-h-magic-carpet",
      "name": "H • Magic Carpet",
@@ -196,8 +178,18 @@
    ],
    "osm_lifts_free": [
     {
+     "osm": "w387670382",
+     "name": null,
+     "type": "cable_car"
+    },
+    {
      "osm": "w385736622",
      "name": "(H) Tappeto mobile",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w1237796584",
+     "name": "(Z) Tappeto mobile - Lüina",
      "type": "magic_carpet"
     }
    ]
@@ -206,20 +198,13 @@
    "id": "anzere",
    "name": "Anzère",
    "lifts_lr": 12,
-   "lifts_matched": 11,
+   "lifts_matched": 12,
    "lifts_osm": 167,
    "runs_lr": 35,
    "runs_lr_matched": 18,
    "runs_osm": 381,
    "runs_matched": 165,
-   "unmatched_lifts": [
-    {
-     "id": "lift-8-tapis-pas-de-maimbre",
-     "name": "8 • Tapis Pas de Maimbré",
-     "type": "carpet",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-4-la-cuvette-tapis-gris",
@@ -329,11 +314,6 @@
      "osm": "w49363518",
      "name": "La Cuvette",
      "type": "drag_lift"
-    },
-    {
-     "osm": "w333358076",
-     "name": "La Cuvette 2",
-     "type": "magic_carpet"
     }
    ]
   },
@@ -571,19 +551,13 @@
    "id": "bosco-gurin",
    "name": "Bosco Gurin",
    "lifts_lr": 7,
-   "lifts_matched": 4,
+   "lifts_matched": 5,
    "lifts_osm": 15,
    "runs_lr": 13,
    "runs_lr_matched": 12,
    "runs_osm": 23,
    "runs_matched": 14,
    "unmatched_lifts": [
-    {
-     "id": "L_A11618",
-     "name": "Ritzberg",
-     "type": "chairlift",
-     "len": null
-    },
     {
      "id": "L_F11623",
      "name": "Tappeto mobile paese",
@@ -605,13 +579,7 @@
      "difficulty": "intermediate"
     }
    ],
-   "osm_lifts_free": [
-    {
-     "osm": "w54911925",
-     "name": "Bosco-Gurin-Rossboda",
-     "type": "chair_lift"
-    }
-   ]
+   "osm_lifts_free": []
   },
   {
    "id": "cari",
@@ -726,7 +694,7 @@
    "id": "chaeserrugg",
    "name": "Chäserrugg",
    "lifts_lr": 14,
-   "lifts_matched": 10,
+   "lifts_matched": 11,
    "lifts_osm": 91,
    "runs_lr": 23,
    "runs_lr_matched": 7,
@@ -738,12 +706,6 @@
      "name": "Zauberteppich Alt St.Johann",
      "type": "carpet",
      "len": null
-    },
-    {
-     "id": "lift-s-alt-st-johann-sellamatt",
-     "name": "S • Alt St.Johann-Sellamatt",
-     "type": "chairlift",
-     "len": 1500
     },
     {
      "id": "lift-zauberteppich-iltios",
@@ -911,11 +873,6 @@
      "osm": "w129371682",
      "name": "Bärenfall",
      "type": "drag_lift"
-    },
-    {
-     "osm": "w207467174",
-     "name": "Sesselbahn/Gondelbahn Alt St.Johann-Sellamatt",
-     "type": "gondola"
     },
     {
      "osm": "w238512340",
@@ -1345,19 +1302,13 @@
    "id": "charmey",
    "name": "Charmey",
    "lifts_lr": 7,
-   "lifts_matched": 3,
+   "lifts_matched": 4,
    "lifts_osm": 53,
    "runs_lr": 13,
    "runs_lr_matched": 6,
    "runs_osm": 27,
    "runs_matched": 13,
    "unmatched_lifts": [
-    {
-     "id": "lift-charmey-vounetse",
-     "name": "Charmey - Vounetse",
-     "type": "gondola",
-     "len": null
-    },
     {
      "id": "lift-intermediate-station",
      "name": "Intermediate station",
@@ -1759,26 +1710,13 @@
    "id": "diavolezza-lagalb",
    "name": "Diavolezza Lagalb",
    "lifts_lr": 5,
-   "lifts_matched": 3,
+   "lifts_matched": 5,
    "lifts_osm": 106,
    "runs_lr": 13,
    "runs_lr_matched": 4,
    "runs_osm": 41,
    "runs_matched": 25,
-   "unmatched_lifts": [
-    {
-     "id": "lift-b-diavolezzafirn",
-     "name": "B • Diavolezzafirn",
-     "type": "chairlift",
-     "len": 950
-    },
-    {
-     "id": "lift-g-lagalb",
-     "name": "G • Lagalb",
-     "type": "cable_car",
-     "len": 2360
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-01-firn",
@@ -1836,11 +1774,6 @@
     }
    ],
    "osm_lifts_free": [
-    {
-     "osm": "w30215222",
-     "name": null,
-     "type": "chair_lift"
-    },
     {
      "osm": "w833890238",
      "name": null,
@@ -1929,9 +1862,9 @@
    "lifts_matched": 3,
    "lifts_osm": 118,
    "runs_lr": 13,
-   "runs_lr_matched": 1,
-   "runs_osm": 151,
-   "runs_matched": 8,
+   "runs_lr_matched": 2,
+   "runs_osm": 152,
+   "runs_matched": 9,
    "unmatched_lifts": [
     {
      "id": "lift-kinderlift-stryggen",
@@ -2004,12 +1937,6 @@
     {
      "id": "slope-t2-traverse-obere-strasse",
      "name": "T2 • Traverse obere Strasse",
-     "ref": null,
-     "difficulty": "easy"
-    },
-    {
-     "id": "slope-t3-traverse-bergstation",
-     "name": "T3 • Traverse Bergstation",
      "ref": null,
      "difficulty": "easy"
     }
@@ -2151,19 +2078,13 @@
    "id": "engstligenalp",
    "name": "Engstligenalp",
    "lifts_lr": 8,
-   "lifts_matched": 6,
+   "lifts_matched": 7,
    "lifts_osm": 152,
    "runs_lr": 13,
    "runs_lr_matched": 7,
    "runs_osm": 192,
    "runs_matched": 12,
    "unmatched_lifts": [
-    {
-     "id": "lift-e01-unter-dem-birg-engstligenalp",
-     "name": "E01 • Unter dem Birg - Engstligenalp",
-     "type": "cable_car",
-     "len": 1220
-    },
     {
      "id": "lift-e05-feeder",
      "name": "E05 • Feeder",
@@ -2214,11 +2135,6 @@
      "osm": "w33127856",
      "name": null,
      "type": "rope_tow"
-    },
-    {
-     "osm": "w298592018",
-     "name": "Globi Luftseilbahn",
-     "type": "cable_car"
     }
    ]
   },
@@ -2226,26 +2142,13 @@
    "id": "evolene",
    "name": "Evolène",
    "lifts_lr": 5,
-   "lifts_matched": 3,
+   "lifts_matched": 5,
    "lifts_osm": 131,
    "runs_lr": 15,
    "runs_lr_matched": 14,
    "runs_osm": 147,
    "runs_matched": 77,
-   "unmatched_lifts": [
-    {
-     "id": "lift-a-lannaz-chemeuille",
-     "name": "A • Lannaz - Chemeuille",
-     "type": "chairlift",
-     "len": 1810
-    },
-    {
-     "id": "lift-e-tapis-roulant",
-     "name": "E • Tapis roulant",
-     "type": "carpet",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-16-arpille-3",
@@ -2254,13 +2157,7 @@
      "difficulty": "ski_route"
     }
    ],
-   "osm_lifts_free": [
-    {
-     "osm": "w911870714",
-     "name": "Baby-lift Les Etables",
-     "type": "magic_carpet"
-    }
-   ]
+   "osm_lifts_free": []
   },
   {
    "id": "flumserberg",
@@ -2914,19 +2811,13 @@
    "id": "gstaad",
    "name": "Gstaad",
    "lifts_lr": 31,
-   "lifts_matched": 27,
-   "lifts_osm": 167,
+   "lifts_matched": 28,
+   "lifts_osm": 168,
    "runs_lr": 71,
    "runs_lr_matched": 34,
    "runs_osm": 338,
    "runs_matched": 142,
    "unmatched_lifts": [
-    {
-     "id": "lift-c2-saanenwald-saanerslochgrat",
-     "name": "C2 • Saanenwald - Saanerslochgrat",
-     "type": "gondola",
-     "len": 840
-    },
     {
      "id": "lift-h1-gstaad-wispile",
      "name": "H1 • Gstaad-Wispile",
@@ -3377,18 +3268,18 @@
    "runs_matched": 68,
    "unmatched_lifts": [
     {
-     "id": "lift-d-theo-s-zauberteppich-klewenboden",
-     "name": "D • Theo's Zauberteppich Klewenboden",
-     "type": "carpet",
-     "len": 130
+     "id": "lift-g-junior-2",
+     "name": "G • Junior 2",
+     "type": "drag_lift",
+     "len": 320
     }
    ],
    "unmatched_runs": [],
    "osm_lifts_free": [
     {
-     "osm": "w29359675",
-     "name": "Zauberteppich Klewenboden",
-     "type": "rope_tow"
+     "osm": "w29359669",
+     "name": "Klewenboden",
+     "type": "platter"
     },
     {
      "osm": "w38774625",
@@ -3411,7 +3302,7 @@
    "id": "la-berra",
    "name": "La Berra",
    "lifts_lr": 6,
-   "lifts_matched": 2,
+   "lifts_matched": 3,
    "lifts_osm": 40,
    "runs_lr": 10,
    "runs_lr_matched": 1,
@@ -3435,12 +3326,6 @@
      "name": "Tapis Jardin des neiges",
      "type": "carpet",
      "len": null
-    },
-    {
-     "id": "lift-le-brand-la-berra",
-     "name": "Le Brand - La Berra",
-     "type": "chairlift",
-     "len": 2170
     }
    ],
    "unmatched_runs": [
@@ -3509,11 +3394,6 @@
      "osm": "w327889131",
      "name": "Le Brand",
      "type": "platter"
-    },
-    {
-     "osm": "w327889524",
-     "name": "Télémixte Le Brand - La Berra",
-     "type": "mixed_lift"
     }
    ]
   },
@@ -3521,20 +3401,13 @@
    "id": "la-fouly",
    "name": "La Fouly",
    "lifts_lr": 4,
-   "lifts_matched": 3,
+   "lifts_matched": 4,
    "lifts_osm": 62,
    "runs_lr": 13,
    "runs_lr_matched": 12,
    "runs_osm": 88,
    "runs_matched": 79,
-   "unmatched_lifts": [
-    {
-     "id": "lift-q-tapis-glisse",
-     "name": "Q • Tapis-glisse",
-     "type": "carpet",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-13-les-luis",
@@ -3543,13 +3416,7 @@
      "difficulty": "ski_route"
     }
    ],
-   "osm_lifts_free": [
-    {
-     "osm": "w267085715",
-     "name": null,
-     "type": "magic_carpet"
-    }
-   ]
+   "osm_lifts_free": []
   },
   {
    "id": "la-tzoumaz",
@@ -4316,7 +4183,7 @@
    "id": "lauchernalp",
    "name": "Lauchernalp",
    "lifts_lr": 7,
-   "lifts_matched": 5,
+   "lifts_matched": 6,
    "lifts_osm": 86,
    "runs_lr": 13,
    "runs_lr_matched": 13,
@@ -4328,12 +4195,6 @@
      "name": "F • Förderband Loichiland",
      "type": "carpet",
      "len": null
-    },
-    {
-     "id": "lift-z-wiler-weissenried",
-     "name": "Z • Wiler-Weissenried",
-     "type": "cable_car",
-     "len": 1520
     }
    ],
    "unmatched_runs": [],
@@ -4795,7 +4656,7 @@
    "id": "leysin",
    "name": "Leysin",
    "lifts_lr": 13,
-   "lifts_matched": 10,
+   "lifts_matched": 11,
    "lifts_osm": 149,
    "runs_lr": 22,
    "runs_lr_matched": 3,
@@ -4812,12 +4673,6 @@
      "id": "lift-12l-tobogganning",
      "name": "12L • Tobogganning",
      "type": "carpet",
-     "len": null
-    },
-    {
-     "id": "lift-le-bag",
-     "name": "Le Bag",
-     "type": "funicular",
      "len": null
     }
    ],
@@ -4939,14 +4794,14 @@
    ],
    "osm_lifts_free": [
     {
+     "osm": "w437273698",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
      "osm": "w30324175",
      "name": "Brion - Les Fers",
      "type": "chair_lift"
-    },
-    {
-     "osm": "w98251661",
-     "name": "SHMS Skytrain",
-     "type": "funicular"
     }
    ]
   },
@@ -5480,20 +5335,13 @@
    "id": "ovronnaz",
    "name": "Ovronnaz",
    "lifts_lr": 7,
-   "lifts_matched": 6,
+   "lifts_matched": 7,
    "lifts_osm": 119,
    "runs_lr": 11,
    "runs_lr_matched": 9,
    "runs_osm": 50,
    "runs_matched": 26,
-   "unmatched_lifts": [
-    {
-     "id": "lift-h-baby-lift-station",
-     "name": "H • Baby-lift station",
-     "type": "drag_lift",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-10-itineraire-creuses",
@@ -5651,36 +5499,18 @@
    "id": "saas-fee",
    "name": "Saas-Fee",
    "lifts_lr": 23,
-   "lifts_matched": 16,
-   "lifts_osm": 115,
+   "lifts_matched": 19,
+   "lifts_osm": 116,
    "runs_lr": 35,
    "runs_lr_matched": 5,
    "runs_osm": 189,
    "runs_matched": 11,
    "unmatched_lifts": [
     {
-     "id": "L_49649",
-     "name": "Längfluh",
-     "type": "gondola",
-     "len": 970
-    },
-    {
-     "id": "L_49652",
-     "name": "Felskinn",
-     "type": "gondola",
-     "len": 3650
-    },
-    {
      "id": "L_49654",
      "name": "Allalin 4/5",
      "type": "drag_lift",
      "len": null
-    },
-    {
-     "id": "L_49659",
-     "name": "Spielboden 2. Sektion",
-     "type": "gondola",
-     "len": 1940
     },
     {
      "id": "L_49660",
@@ -5905,16 +5735,6 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w26316092",
-     "name": "Längfluh",
-     "type": "cable_car"
-    },
-    {
-     "osm": "w30724108",
-     "name": "Felskinn",
-     "type": "cable_car"
-    },
-    {
      "osm": "w1157121664",
      "name": "Metro Alpin",
      "type": "funicular"
@@ -5974,7 +5794,7 @@
    "id": "sarn",
    "name": "Sarn",
    "lifts_lr": 4,
-   "lifts_matched": 2,
+   "lifts_matched": 3,
    "lifts_osm": 102,
    "runs_lr": 10,
    "runs_lr_matched": 0,
@@ -5985,12 +5805,6 @@
      "id": "lift-alp-sarn",
      "name": "Alp Sarn",
      "type": "drag_lift",
-     "len": null
-    },
-    {
-     "id": "lift-lescha-dultschegnas",
-     "name": "Lescha-Dultschegnas",
-     "type": "chairlift",
      "len": null
     }
    ],
@@ -6058,6 +5872,86 @@
    ],
    "osm_lifts_free": [
     {
+     "osm": "w30082188",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w1118095539",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1280784611",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1280784612",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1280784615",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1280784616",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1280784617",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w23366856",
+     "name": "Valbella",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w23366857",
+     "name": "Cumascheals",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w23366858",
+     "name": "Lavoz",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w23366859",
+     "name": "Stätzerhorn",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w23366860",
+     "name": "Stätzertäli",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w23366873",
+     "name": "Pedra Grossa",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w23366874",
+     "name": "Gertrud",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w23436929",
+     "name": "Fadail I",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w23436933",
+     "name": "Scalottas",
+     "type": "chair_lift"
+    },
+    {
      "osm": "w24278790",
      "name": "Rothorn 1",
      "type": "gondola"
@@ -6066,6 +5960,11 @@
      "osm": "w30082170",
      "name": "Lantsch Lenz",
      "type": "platter"
+    },
+    {
+     "osm": "w30420917",
+     "name": "Tgantieni",
+     "type": "chair_lift"
     },
     {
      "osm": "w30421313",
@@ -6088,6 +5987,21 @@
      "type": "t-bar"
     },
     {
+     "osm": "w39346872",
+     "name": "Crestas",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w39348093",
+     "name": "Proschieri",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w47497925",
+     "name": "Skilift Obermutten",
+     "type": "platter"
+    },
+    {
      "osm": "w186651151",
      "name": "10er Gondel Somtgant",
      "type": "gondola"
@@ -6098,6 +6012,11 @@
      "type": "t-bar"
     },
     {
+     "osm": "w335303493",
+     "name": "Auarara kurz",
+     "type": "magic_carpet"
+    },
+    {
      "osm": "w335305827",
      "name": "Kleinskilift Tigignas",
      "type": "rope_tow"
@@ -6106,6 +6025,16 @@
      "osm": "w388035152",
      "name": "Obertor",
      "type": "chair_lift"
+    },
+    {
+     "osm": "w471235641",
+     "name": "Auarara lang",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w471235643",
+     "name": "Fadail II",
+     "type": "t-bar"
     }
    ]
   },
@@ -6418,28 +6347,15 @@
    "id": "spluegen",
    "name": "Splügen",
    "lifts_lr": 7,
-   "lifts_matched": 6,
+   "lifts_matched": 7,
    "lifts_osm": 35,
    "runs_lr": 16,
    "runs_lr_matched": 16,
    "runs_osm": 108,
    "runs_matched": 84,
-   "unmatched_lifts": [
-    {
-     "id": "lift-g-kinderland",
-     "name": "G • Kinderland",
-     "type": "carpet",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [],
-   "osm_lifts_free": [
-    {
-     "osm": "w1235227706",
-     "name": null,
-     "type": "magic_carpet"
-    }
-   ]
+   "osm_lifts_free": []
   },
   {
    "id": "st-luc-chandolin",
@@ -6508,7 +6424,7 @@
    "id": "st-moritz-corviglia",
    "name": "St. Moritz Corviglia",
    "lifts_lr": 23,
-   "lifts_matched": 20,
+   "lifts_matched": 19,
    "lifts_osm": 84,
    "runs_lr": 34,
    "runs_lr_matched": 22,
@@ -6526,6 +6442,12 @@
      "name": "T • Zauberteppich Marguns",
      "type": "carpet",
      "len": 210
+    },
+    {
+     "id": "lift-w-lej-da-la-pesch",
+     "name": "W • Lej da la Pêsch",
+     "type": "chairlift",
+     "len": 1080
     },
     {
      "id": "lift-x-quartas",
@@ -6715,6 +6637,11 @@
      "type": "cable_car"
     },
     {
+     "osm": "w69969749",
+     "name": "Fuorcla Grischa",
+     "type": "chair_lift"
+    },
+    {
      "osm": "w118282687",
      "name": "Surlej-Murtèl",
      "type": "cable_car"
@@ -6740,20 +6667,13 @@
    "id": "thyon",
    "name": "Thyon",
    "lifts_lr": 10,
-   "lifts_matched": 9,
+   "lifts_matched": 10,
    "lifts_osm": 156,
    "runs_lr": 14,
    "runs_lr_matched": 10,
    "runs_osm": 231,
    "runs_matched": 28,
-   "unmatched_lifts": [
-    {
-     "id": "lift-la-matze",
-     "name": "La Matze",
-     "type": "chairlift",
-     "len": 910
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "slope-competition",
@@ -6820,11 +6740,6 @@
      "osm": "w1032005525",
      "name": "Slow Vallon",
      "type": "magic_carpet"
-    },
-    {
-     "osm": "w1239563613",
-     "name": "La Matze",
-     "type": "mixed_lift"
     }
    ]
   },
@@ -7311,7 +7226,7 @@
    "name": "Vercorin",
    "lifts_lr": 9,
    "lifts_matched": 9,
-   "lifts_osm": 170,
+   "lifts_osm": 171,
    "runs_lr": 14,
    "runs_lr_matched": 13,
    "runs_osm": 203,
@@ -7335,6 +7250,11 @@
      "osm": "w330638268",
      "name": null,
      "type": "magic_carpet"
+    },
+    {
+     "osm": "w156291724s2",
+     "name": "Télécabine Vercorin - Crêt-du-Midi",
+     "type": "gondola"
     }
    ]
   },
@@ -7647,8 +7567,8 @@
    "id": "zermatt",
    "name": "Zermatt",
    "lifts_lr": 36,
-   "lifts_matched": 26,
-   "lifts_osm": 144,
+   "lifts_matched": 32,
+   "lifts_osm": 146,
    "runs_lr": 88,
    "runs_lr_matched": 72,
    "runs_osm": 377,
@@ -7661,50 +7581,14 @@
      "len": null
     },
     {
-     "id": "lift-p3-schwarzsee-furgg",
-     "name": "P3 • Schwarzsee - Furgg",
-     "type": "gondola",
-     "len": null
-    },
-    {
-     "id": "lift-p4-furgg-trockener-steg",
-     "name": "P4 • Furgg - Trockener Steg",
-     "type": "gondola",
-     "len": null
-    },
-    {
-     "id": "lift-a2-sunnegga-blauherd",
-     "name": "A2 • Sunnegga - Blauherd",
-     "type": "chairlift",
-     "len": 1240
-    },
-    {
      "id": "lift-e1-tuftern-tufternkumme",
      "name": "E1 • Tuftern - Tufternkumme",
      "type": "gondola",
      "len": null
     },
     {
-     "id": "lift-e2-tufternkumme-rothorn",
-     "name": "E2 • Tufternkumme - Rothorn",
-     "type": "gondola",
-     "len": null
-    },
-    {
      "id": "lift-n1-zermatt-riffelalp",
      "name": "N1 • Zermatt - Riffelalp",
-     "type": "railway",
-     "len": null
-    },
-    {
-     "id": "lift-n2-riffelalp-riffelberg",
-     "name": "N2 • Riffelalp - Riffelberg",
-     "type": "railway",
-     "len": null
-    },
-    {
-     "id": "lift-n3-riffelberg-rotenboden",
-     "name": "N3 • Riffelberg - Rotenboden",
      "type": "railway",
      "len": null
     },
@@ -7850,24 +7734,9 @@
      "type": "platter"
     },
     {
-     "osm": "w171854366",
-     "name": "Sunnegga-Blauherd",
-     "type": "mixed_lift"
-    },
-    {
      "osm": "w332911053",
      "name": "Zauberteppich Trockener Steg",
      "type": "magic_carpet"
-    },
-    {
-     "osm": "w333301450",
-     "name": "Matterhorn Express 4",
-     "type": "gondola"
-    },
-    {
-     "osm": "w333301451",
-     "name": "Matterhorn Express 3",
-     "type": "gondola"
     },
     {
      "osm": "w618950310",
@@ -7976,7 +7845,7 @@
    "id": "andermatt-sedrun-disentis",
    "name": "Andermatt Sedrun Disentis",
    "lifts_lr": 34,
-   "lifts_matched": 26,
+   "lifts_matched": 27,
    "lifts_osm": 68,
    "runs_lr": 84,
    "runs_lr_matched": 69,
@@ -8005,12 +7874,6 @@
      "id": "L_73",
      "name": "Skischullift + Snowly Kinderland",
      "type": "drag_lift",
-     "len": null
-    },
-    {
-     "id": "L_79",
-     "name": "Disentis - Caischavedra",
-     "type": "cable_car",
      "len": null
     },
     {
@@ -8241,11 +8104,6 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w565775608",
-     "name": "Militärbahn Oberalp",
-     "type": "cable_car"
-    },
-    {
      "osm": "w656631497",
      "name": "Werkbahn Göscheneralp Staumauer",
      "type": "funicular"
@@ -8266,8 +8124,8 @@
    "id": "engelberg-titlis",
    "name": "Engelberg-Titlis",
    "lifts_lr": 20,
-   "lifts_matched": 18,
-   "lifts_osm": 136,
+   "lifts_matched": 19,
+   "lifts_osm": 137,
    "runs_lr": 26,
    "runs_lr_matched": 14,
    "runs_osm": 146,
@@ -8277,12 +8135,6 @@
      "id": "409",
      "name": "Schmugglis Winterland",
      "type": "carpet",
-     "len": null
-    },
-    {
-     "id": "389",
-     "name": "TITLIS Xpress Engelberg – Trübsee",
-     "type": "gondola",
      "len": null
     }
    ],
@@ -8362,6 +8214,11 @@
    ],
    "osm_lifts_free": [
     {
+     "osm": "w14968159s2",
+     "name": "Sessellift Trübsee-Hopper",
+     "type": "chair_lift"
+    },
+    {
      "osm": "w52315350",
      "name": "Kinderskilift \"Snowtubing\"",
      "type": "magic_carpet"
@@ -8370,11 +8227,6 @@
      "osm": "w1507486395",
      "name": "Standseilbahn Engelberg-Gerschnialp",
      "type": "funicular"
-    },
-    {
-     "osm": "w719574405",
-     "name": "Gondelbahn Trübsee-Stand (TITLIS-Xpress)",
-     "type": "gondola"
     },
     {
      "osm": "w903911479",
@@ -8392,8 +8244,8 @@
    "id": "grindelwald-wengen",
    "name": "Grindelwald-Wengen",
    "lifts_lr": 21,
-   "lifts_matched": 14,
-   "lifts_osm": 89,
+   "lifts_matched": 16,
+   "lifts_osm": 90,
    "runs_lr": 67,
    "runs_lr_matched": 43,
    "runs_osm": 295,
@@ -8406,22 +8258,10 @@
      "len": null
     },
     {
-     "id": "grindelwald_wengen_lift_12_kleine_scheidegg_–_eigergletscher",
-     "name": "Kleine Scheidegg – Eigergletscher",
-     "type": "railway",
-     "len": null
-    },
-    {
      "id": "grindelwald_wengen_lift_16_holenstein_–_maennlichen",
      "name": "Holenstein – Männlichen",
      "type": "gondola",
      "len": 30
-    },
-    {
-     "id": "grindelwald_wengen_lift_17_wengen_–_maennlichen",
-     "name": "Wengen – Männlichen",
-     "type": "cable_car",
-     "len": 3130
     },
     {
      "id": "grindelwald_wengen_lift_31_figeler",
@@ -8608,11 +8448,6 @@
      "osm": "w673701864",
      "name": null,
      "type": "rope_tow"
-    },
-    {
-     "osm": "w25075912",
-     "name": "Wengen LWM",
-     "type": "cable_car"
     },
     {
      "osm": "w27365628",
@@ -8836,8 +8671,8 @@
    "id": "aletsch-arena",
    "name": "Aletsch Arena",
    "lifts_lr": 35,
-   "lifts_matched": 32,
-   "lifts_osm": 102,
+   "lifts_matched": 33,
+   "lifts_osm": 103,
    "runs_lr": 118,
    "runs_lr_matched": 36,
    "runs_osm": 327,
@@ -8847,12 +8682,6 @@
      "id": "lift-riederalp-moosfluh-riederalp",
      "name": "Riederalp – Moosfluh Riederalp",
      "type": "gondola",
-     "len": null
-    },
-    {
-     "id": "lift-bettmeralp-talstation-bettmeralp",
-     "name": "Bettmeralp Talstation – Bettmeralp",
-     "type": "cable_car",
      "len": null
     },
     {
@@ -9393,9 +9222,9 @@
      "type": "mixed_lift"
     },
     {
-     "osm": "w27470654",
-     "name": "Betten - Bettmeralp",
-     "type": "cable_car"
+     "osm": "w23384624",
+     "name": "Trainerlift II",
+     "type": "t-bar"
     },
     {
      "osm": "w711658291",
@@ -9418,7 +9247,7 @@
    "id": "parsenn",
    "name": "Parsenn",
    "lifts_lr": 18,
-   "lifts_matched": 14,
+   "lifts_matched": 16,
    "lifts_osm": 140,
    "runs_lr": 37,
    "runs_lr_matched": 25,
@@ -9436,18 +9265,6 @@
      "name": "Höhenweg – Weissfluhjoch |  2. Sektion Standseilbahn",
      "type": "funicular",
      "len": null
-    },
-    {
-     "id": "101",
-     "name": "Weissfluhjoch – Weissfluhgipfel | Pendelbahn",
-     "type": "cable_car",
-     "len": null
-    },
-    {
-     "id": "117",
-     "name": "Meierhoftälli | 4er Sesselbahn",
-     "type": "chairlift",
-     "len": 1620
     }
    ],
    "unmatched_runs": [
@@ -9536,11 +9353,6 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w20011876",
-     "name": "Gipfelbahn",
-     "type": "cable_car"
-    },
-    {
      "osm": "w29260988",
      "name": "Parsennbahn",
      "type": "funicular"
@@ -9549,11 +9361,6 @@
      "osm": "w255945098",
      "name": "Parsennbahn",
      "type": "funicular"
-    },
-    {
-     "osm": "w30718127",
-     "name": "Meierhofertäli",
-     "type": "chair_lift"
     },
     {
      "osm": "w60731788",
@@ -9769,20 +9576,13 @@
    "id": "rinerhorn",
    "name": "Rinerhorn",
    "lifts_lr": 5,
-   "lifts_matched": 4,
+   "lifts_matched": 5,
    "lifts_osm": 104,
    "runs_lr": 17,
    "runs_lr_matched": 3,
    "runs_osm": 175,
    "runs_matched": 26,
-   "unmatched_lifts": [
-    {
-     "id": "41",
-     "name": "Glaris – Jatzmeder | 6er Gondelbahn",
-     "type": "gondola",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "57",

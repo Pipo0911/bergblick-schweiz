@@ -1,72 +1,12 @@
 # Fehlende Zuordnungen
 
-Stand: 2026-12-26 · Lifte 873/1042 · Pisten 1537/2386
+Stand: 2026-12-26 · Lifte 909/1042 · Pisten 1538/2386
 
 So hilfst du nach:
 1. **In OpenStreetMap nachtragen** (hilft allen): beim Lift den Namen (`name=`) ergänzen, wie er bei der Bergbahn heisst. Link anklicken, «Bearbeiten», speichern.
 2. **Oder von Hand zuordnen:** in `scripts/zuordnungen.json` eintragen, z. B. `"lifts": { "w123456": "L_789" }` (OSM-Id → LiftRadar-Id). Mit `"-"` wird eine falsche Zuordnung verhindert.
 
 Die Daten werden monatlich neu gebaut (oder auf GitHub unter Actions → «Kartendaten aktualisieren» → «Run workflow»).
-
-## Zermatt – 26/36 Lifte
-
-Ohne Linie auf der Karte:
-- P2 • Furi - Schwarzsee · gondola · `lift-p2-furi-schwarzsee`
-- P3 • Schwarzsee - Furgg · gondola · `lift-p3-schwarzsee-furgg`
-- P4 • Furgg - Trockener Steg · gondola · `lift-p4-furgg-trockener-steg`
-- A2 • Sunnegga - Blauherd · chairlift · 1240 m · `lift-a2-sunnegga-blauherd`
-- E1 • Tuftern - Tufternkumme · gondola · `lift-e1-tuftern-tufternkumme`
-- E2 • Tufternkumme - Rothorn · gondola · `lift-e2-tufternkumme-rothorn`
-- N1 • Zermatt - Riffelalp · railway · `lift-n1-zermatt-riffelalp`
-- N2 • Riffelalp - Riffelberg · railway · `lift-n2-riffelalp-riffelberg`
-- N3 • Riffelberg - Rotenboden · railway · `lift-n3-riffelberg-rotenboden`
-- N4 • Rotenboden - Gornergrat · railway · `lift-n4-rotenboden-gornergrat`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/53658787) · `w53658787`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/296185311) · `w296185311`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/964367292) · `w964367292`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1266342298) · `w1266342298`
-- [Funivia del Plateau Rosa (cable_car)](https://www.openstreetmap.org/way/22341544) · `w22341544`
-- [Bontadini (chair_lift)](https://www.openstreetmap.org/way/22341547) · `w22341547`
-- [Plateau Breithorn (platter)](https://www.openstreetmap.org/way/57372030) · `w57372030`
-- [Sunnegga-Blauherd (mixed_lift)](https://www.openstreetmap.org/way/171854366) · `w171854366`
-- [Zauberteppich Trockener Steg (magic_carpet)](https://www.openstreetmap.org/way/332911053) · `w332911053`
-- [Matterhorn Express 4 (gondola)](https://www.openstreetmap.org/way/333301450) · `w333301450`
-- [Matterhorn Express 3 (gondola)](https://www.openstreetmap.org/way/333301451) · `w333301451`
-- [Matterhorn Glacier Ride II (gondola)](https://www.openstreetmap.org/way/618950310) · `w618950310`
-- [Testa Grigia (magic_carpet)](https://www.openstreetmap.org/way/1305881378) · `w1305881378`
-- [Grenzlift (stillgelegt) (t-bar)](https://www.openstreetmap.org/way/1396690336) · `w1396690336`
-- [Breitboden - Rosenritz (chair_lift)](https://www.openstreetmap.org/way/1418030825) · `w1418030825`
-
-## Andermatt Sedrun Disentis – 26/34 Lifte
-
-Ohne Linie auf der Karte:
-- Caischavedra - Gendusas · chairlift · `L_78`
-- Palius · drag_lift · `L_71`
-- Caischavedra Förderband · drag_lift · `L_70`
-- Skischullift + Snowly Kinderland · drag_lift · `L_73`
-- Disentis - Caischavedra · cable_car · `L_79`
-- Zauberteppich MATTi KidsArena · drag_lift · `L_230`
-- Zauberteppich MATTi KidsArena · drag_lift · `L_231`
-- Zauberteppich · drag_lift · `L_211`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/59498735) · `w59498735`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883471) · `w297883471`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883472) · `w297883472`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883473) · `w297883473`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883474) · `w297883474`
-- [ohne Name (cable_car)](https://www.openstreetmap.org/way/387670382) · `w387670382`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/432205839) · `w432205839`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/432205840) · `w432205840`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/440958865) · `w440958865`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/655173937) · `w655173937`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/1170492389) · `w1170492389`
-- [ohne Name (funicular)](https://www.openstreetmap.org/way/1170492390) · `w1170492390`
-- [Luftseilbahn Sedrun-Tgom (cable_car)](https://www.openstreetmap.org/way/27769701) · `w27769701`
-- [Tgom-Nalps (cable_car)](https://www.openstreetmap.org/way/27769717) · `w27769717`
-- [Zauberteppich (magic_carpet)](https://www.openstreetmap.org/way/31736702) · `w31736702`
 
 ## Crans-Montana – 17/24 Lifte
 
@@ -93,49 +33,33 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Marolires - Violettes (Violettes Express) (gondola)](https://www.openstreetmap.org/way/29919592) · `w29919592`
 - [Petit Mont Bonvin (platter)](https://www.openstreetmap.org/way/52469394) · `w52469394`
 
-## Saas-Fee – 16/23 Lifte
+## Andermatt Sedrun Disentis – 27/34 Lifte
 
 Ohne Linie auf der Karte:
-- Längfluh · gondola · 970 m · `L_49649`
-- Felskinn · gondola · 3650 m · `L_49652`
-- Allalin 4/5 · drag_lift · `L_49654`
-- Spielboden 2. Sektion · gondola · 1940 m · `L_49659`
-- Allalin 2 · drag_lift · `L_49660`
-- Allalin 3 · drag_lift · `L_49662`
-- Allalin 5 · drag_lift · `L_49721`
+- Caischavedra - Gendusas · chairlift · `L_78`
+- Palius · drag_lift · `L_71`
+- Caischavedra Förderband · drag_lift · `L_70`
+- Skischullift + Snowly Kinderland · drag_lift · `L_73`
+- Zauberteppich MATTi KidsArena · drag_lift · `L_230`
+- Zauberteppich MATTi KidsArena · drag_lift · `L_231`
+- Zauberteppich · drag_lift · `L_211`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/480095481) · `w480095481`
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/529712573) · `w529712573`
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/529712575) · `w529712575`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1241739040) · `w1241739040`
-- [Längfluh (cable_car)](https://www.openstreetmap.org/way/26316092) · `w26316092`
-- [Felskinn (cable_car)](https://www.openstreetmap.org/way/30724108) · `w30724108`
-- [Metro Alpin (funicular)](https://www.openstreetmap.org/way/1157121664) · `w1157121664`
-- [Mittelallalin 5 (t-bar)](https://www.openstreetmap.org/way/52154854) · `w52154854`
-- [Mittelallalin 4 (t-bar)](https://www.openstreetmap.org/way/929717088) · `w929717088`
-
-## Grindelwald-Wengen – 14/21 Lifte
-
-Ohne Linie auf der Karte:
-- Grindelwald – Kleine Scheidegg · railway · `grindelwald_wengen_lift_1_grindelwald_–_kleine_scheidegg`
-- Kleine Scheidegg – Eigergletscher · railway · `grindelwald_wengen_lift_12_kleine_scheidegg_–_eigergletscher`
-- Holenstein – Männlichen · gondola · 30 m · `grindelwald_wengen_lift_16_holenstein_–_maennlichen`
-- Wengen – Männlichen · cable_car · 3130 m · `grindelwald_wengen_lift_17_wengen_–_maennlichen`
-- Figeler · drag_lift · 80 m · `grindelwald_wengen_lift_31_figeler`
-- Lauterbrunnen – Kleine Scheidegg · railway · `grindelwald_wengen_lift_6_lauterbrunnen_–_kleine_scheidegg`
-- Männlichen · drag_lift · `grindelwald_wengen_lift_32_maennlichen`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (platter)](https://www.openstreetmap.org/way/400874377) · `w400874377`
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/670568345) · `w670568345`
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/673701850) · `w673701850`
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/673701864) · `w673701864`
-- [Wengen LWM (cable_car)](https://www.openstreetmap.org/way/25075912) · `w25075912`
-- [Wixi (chair_lift)](https://www.openstreetmap.org/way/27365628) · `w27365628`
-- [Fallboden (chair_lift)](https://www.openstreetmap.org/way/30080743) · `w30080743`
-- [Figeller (platter)](https://www.openstreetmap.org/way/372108310) · `w372108310`
-- [Pinocchiolift (magic_carpet)](https://www.openstreetmap.org/way/453693586) · `w453693586`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/59498735) · `w59498735`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883471) · `w297883471`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883472) · `w297883472`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883473) · `w297883473`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/297883474) · `w297883474`
+- [ohne Name (cable_car)](https://www.openstreetmap.org/way/387670382) · `w387670382`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/432205839) · `w432205839`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/432205840) · `w432205840`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/440958865) · `w440958865`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/655173937) · `w655173937`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1170492389) · `w1170492389`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1170492390) · `w1170492390`
+- [Luftseilbahn Sedrun-Tgom (cable_car)](https://www.openstreetmap.org/way/27769701) · `w27769701`
+- [Tgom-Nalps (cable_car)](https://www.openstreetmap.org/way/27769717) · `w27769717`
+- [Zauberteppich (magic_carpet)](https://www.openstreetmap.org/way/31736702) · `w31736702`
 
 ## Villars – 11/16 Lifte
 
@@ -150,38 +74,24 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Gryonne (t-bar)](https://www.openstreetmap.org/way/23663914) · `w23663914`
 - [Chaux Ronde 1 (t-bar)](https://www.openstreetmap.org/way/28748560) · `w28748560`
 
-## Chäserrugg – 10/14 Lifte
+## Grindelwald-Wengen – 16/21 Lifte
 
 Ohne Linie auf der Karte:
-- Zauberteppich Alt St.Johann · carpet · `lift-zauberteppich-alt-st-johann`
-- S • Alt St.Johann-Sellamatt · chairlift · 1500 m · `lift-s-alt-st-johann-sellamatt`
-- Zauberteppich Iltios · carpet · `lift-zauberteppich-iltios`
-- Ponylift Chäserrugg · drag_lift · `lift-ponylift-chaserrugg`
+- Grindelwald – Kleine Scheidegg · railway · `grindelwald_wengen_lift_1_grindelwald_–_kleine_scheidegg`
+- Holenstein – Männlichen · gondola · 30 m · `grindelwald_wengen_lift_16_holenstein_–_maennlichen`
+- Figeler · drag_lift · 80 m · `grindelwald_wengen_lift_31_figeler`
+- Lauterbrunnen – Kleine Scheidegg · railway · `grindelwald_wengen_lift_6_lauterbrunnen_–_kleine_scheidegg`
+- Männlichen · drag_lift · `grindelwald_wengen_lift_32_maennlichen`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/49449483) · `w49449483`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1015962978) · `w1015962978`
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/1015962979) · `w1015962979`
-- [Standseilbahn Unterwasser-Iltios (funicular)](https://www.openstreetmap.org/way/26462276) · `w26462276`
-- [Skilift Osteregg (drag_lift)](https://www.openstreetmap.org/way/31900074) · `w31900074`
-- [Sesselbahn Mattstock (chair_lift)](https://www.openstreetmap.org/way/37727977) · `w37727977`
-- [Krümmenschwil - Rietbach (chair_lift)](https://www.openstreetmap.org/way/49449443) · `w49449443`
-- [Skilift Hemberg (platter)](https://www.openstreetmap.org/way/55885657) · `w55885657`
-- [Skilift Tanzboden (t-bar)](https://www.openstreetmap.org/way/103044563) · `w103044563`
-- [Sell (t-bar)](https://www.openstreetmap.org/way/129371681) · `w129371681`
-- [Bärenfall (drag_lift)](https://www.openstreetmap.org/way/129371682) · `w129371682`
-- [Sesselbahn/Gondelbahn Alt St.Johann-Sellamatt (gondola)](https://www.openstreetmap.org/way/207467174) · `w207467174`
-- [Lauftegg (drag_lift)](https://www.openstreetmap.org/way/238512340) · `w238512340`
-- [Skilift Hörnli (t-bar)](https://www.openstreetmap.org/way/251610986) · `w251610986`
-- [Skilift Wolzenalp (t-bar)](https://www.openstreetmap.org/way/255189005) · `w255189005`
-
-## Charmey – 3/7 Lifte
-
-Ohne Linie auf der Karte:
-- Charmey - Vounetse · gondola · `lift-charmey-vounetse`
-- Intermediate station · gondola · `lift-intermediate-station`
-- Snow garden - Ski lift · drag_lift · `lift-snow-garden-ski-lift`
-- Snow Garden - Rug · carpet · `lift-snow-garden-rug`
+- [ohne Name (platter)](https://www.openstreetmap.org/way/400874377) · `w400874377`
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/670568345) · `w670568345`
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/673701850) · `w673701850`
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/673701864) · `w673701864`
+- [Wixi (chair_lift)](https://www.openstreetmap.org/way/27365628) · `w27365628`
+- [Fallboden (chair_lift)](https://www.openstreetmap.org/way/30080743) · `w30080743`
+- [Figeller (platter)](https://www.openstreetmap.org/way/372108310) · `w372108310`
+- [Pinocchiolift (magic_carpet)](https://www.openstreetmap.org/way/453693586) · `w453693586`
 
 ## Elsigen-Metsch – 6/10 Lifte
 
@@ -222,36 +132,6 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Tapis du Crêt (magic_carpet)](https://www.openstreetmap.org/way/965879049) · `w965879049`
 - [Cabanon (platter)](https://www.openstreetmap.org/way/966162746) · `w966162746`
 - [Tracui d'en Bas - Mont Major (chair_lift)](https://www.openstreetmap.org/way/966162747) · `w966162747`
-
-## Gstaad – 27/31 Lifte
-
-Ohne Linie auf der Karte:
-- C2 • Saanenwald - Saanerslochgrat · gondola · 840 m · `lift-c2-saanenwald-saanerslochgrat`
-- H1 • Gstaad-Wispile · gondola · `lift-h1-gstaad-wispile`
-- D2 • Läger · drag_lift · `lift-d2-lager`
-- L3 • Les Gouilles (Va-et-vient) · cable_car · 330 m · `lift-l3-les-gouilles-va-et-vient`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (gondola)](https://www.openstreetmap.org/way/327171395) · `w327171395`
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/1462657010) · `w1462657010`
-- [Lätz-Güetli (t-bar)](https://www.openstreetmap.org/way/31738453) · `w31738453`
-- [Horneggli (platter)](https://www.openstreetmap.org/way/31763085) · `w31763085`
-- [Gstaad - Bodme (gondola)](https://www.openstreetmap.org/way/78342184) · `w78342184`
-- [Les Gouilles - La Videmanette (gondola)](https://www.openstreetmap.org/way/82714880) · `w82714880`
-- [Hublelift - Racing Center Huble GmbH (rope_tow)](https://www.openstreetmap.org/way/386943453) · `w386943453`
-
-## La Berra – 2/6 Lifte
-
-Ohne Linie auf der Karte:
-- Gîte des Communs · drag_lift · `lift-gite-des-communs`
-- Téléski débutant · drag_lift · `lift-teleski-debutant`
-- Tapis Jardin des neiges · carpet · `lift-tapis-jardin-des-neiges`
-- Le Brand - La Berra · chairlift · 2170 m · `lift-le-brand-la-berra`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/327890093) · `w327890093`
-- [Le Brand (platter)](https://www.openstreetmap.org/way/327889131) · `w327889131`
-- [Télémixte Le Brand - La Berra (mixed_lift)](https://www.openstreetmap.org/way/327889524) · `w327889524`
 
 ## Lenk – 14/18 Lifte
 
@@ -306,59 +186,29 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Les Esserts-Les Planards (gondola)](https://www.openstreetmap.org/way/1284777345) · `w1284777345`
 - [TMX Savoleyres (mixed_lift)](https://www.openstreetmap.org/way/1284777346) · `w1284777346`
 
-## Parsenn – 14/18 Lifte
+## Saas-Fee – 19/23 Lifte
 
 Ohne Linie auf der Karte:
-- Davos – Höhenweg | 1. Sektion Standseilbahn · funicular · `97`
-- Höhenweg – Weissfluhjoch |  2. Sektion Standseilbahn · funicular · `99`
-- Weissfluhjoch – Weissfluhgipfel | Pendelbahn · cable_car · `101`
-- Meierhoftälli | 4er Sesselbahn · chairlift · 1620 m · `117`
+- Allalin 4/5 · drag_lift · `L_49654`
+- Allalin 2 · drag_lift · `L_49660`
+- Allalin 3 · drag_lift · `L_49662`
+- Allalin 5 · drag_lift · `L_49721`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/664905305) · `w664905305`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/664905306) · `w664905306`
-- [Gipfelbahn (cable_car)](https://www.openstreetmap.org/way/20011876) · `w20011876`
-- [Parsennbahn (funicular)](https://www.openstreetmap.org/way/29260988) · `w29260988`
-- [Parsennbahn (funicular)](https://www.openstreetmap.org/way/255945098) · `w255945098`
-- [Meierhofertäli (chair_lift)](https://www.openstreetmap.org/way/30718127) · `w30718127`
-- [Kinderlift (drag_lift)](https://www.openstreetmap.org/way/60731788) · `w60731788`
+- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/480095481) · `w480095481`
+- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/529712573) · `w529712573`
+- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/529712575) · `w529712575`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1241739040) · `w1241739040`
+- [Metro Alpin (funicular)](https://www.openstreetmap.org/way/1157121664) · `w1157121664`
+- [Mittelallalin 5 (t-bar)](https://www.openstreetmap.org/way/52154854) · `w52154854`
+- [Mittelallalin 4 (t-bar)](https://www.openstreetmap.org/way/929717088) · `w929717088`
 
-## Bosco Gurin – 4/7 Lifte
-
-Ohne Linie auf der Karte:
-- Ritzberg · chairlift · `L_A11618`
-- Tappeto mobile paese · carpet · `L_F11623`
-- Förderband Rossboda · carpet · `L_G15762`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Bosco-Gurin-Rossboda (chair_lift)](https://www.openstreetmap.org/way/54911925) · `w54911925`
-
-## Leysin – 10/13 Lifte
-
-Ohne Linie auf der Karte:
-- 10L • Jardin des Neiges · drag_lift · `lift-10l-jardin-des-neiges`
-- 12L • Tobogganning · carpet · `lift-12l-tobogganning`
-- Le Bag · funicular · `lift-le-bag`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Brion - Les Fers (chair_lift)](https://www.openstreetmap.org/way/30324175) · `w30324175`
-- [SHMS Skytrain (funicular)](https://www.openstreetmap.org/way/98251661) · `w98251661`
-
-## Saas-Grund – 6/9 Lifte
-
-Ohne Linie auf der Karte:
-- Intermediate station Trift · gondola · `lift-intermediate-station-trift`
-- Children's land · carpet · `lift-children-s-land`
-- Magic Carpet Pipo · carpet · `lift-magic-carpet-pipo`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Snowland (magic_carpet)](https://www.openstreetmap.org/way/235635447) · `w235635447`
-
-## St. Moritz Corviglia – 20/23 Lifte
+## St. Moritz Corviglia – 19/23 Lifte
 
 Ohne Linie auf der Karte:
 - O • Zauberteppich Runzöl · carpet · `lift-o-zauberteppich-runzol`
 - T • Zauberteppich Marguns · carpet · 210 m · `lift-t-zauberteppich-marguns`
+- W • Lej da la Pêsch · chairlift · 1080 m · `lift-w-lej-da-la-pesch`
 - X • Quartas · drag_lift · `lift-x-quartas`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
@@ -377,6 +227,96 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Murtèl-Corvatsch (cable_car)](https://www.openstreetmap.org/way/29183922) · `w29183922`
 - [Giand' Alva (chair_lift)](https://www.openstreetmap.org/way/29183929) · `w29183929`
 - [Curtinella (chair_lift)](https://www.openstreetmap.org/way/29212018) · `w29212018`
+
+## Zermatt – 32/36 Lifte
+
+Ohne Linie auf der Karte:
+- P2 • Furi - Schwarzsee · gondola · `lift-p2-furi-schwarzsee`
+- E1 • Tuftern - Tufternkumme · gondola · `lift-e1-tuftern-tufternkumme`
+- N1 • Zermatt - Riffelalp · railway · `lift-n1-zermatt-riffelalp`
+- N4 • Rotenboden - Gornergrat · railway · `lift-n4-rotenboden-gornergrat`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/53658787) · `w53658787`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/296185311) · `w296185311`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/964367292) · `w964367292`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1266342298) · `w1266342298`
+- [Funivia del Plateau Rosa (cable_car)](https://www.openstreetmap.org/way/22341544) · `w22341544`
+- [Bontadini (chair_lift)](https://www.openstreetmap.org/way/22341547) · `w22341547`
+- [Plateau Breithorn (platter)](https://www.openstreetmap.org/way/57372030) · `w57372030`
+- [Zauberteppich Trockener Steg (magic_carpet)](https://www.openstreetmap.org/way/332911053) · `w332911053`
+- [Matterhorn Glacier Ride II (gondola)](https://www.openstreetmap.org/way/618950310) · `w618950310`
+- [Testa Grigia (magic_carpet)](https://www.openstreetmap.org/way/1305881378) · `w1305881378`
+- [Grenzlift (stillgelegt) (t-bar)](https://www.openstreetmap.org/way/1396690336) · `w1396690336`
+- [Breitboden - Rosenritz (chair_lift)](https://www.openstreetmap.org/way/1418030825) · `w1418030825`
+
+## Chäserrugg – 11/14 Lifte
+
+Ohne Linie auf der Karte:
+- Zauberteppich Alt St.Johann · carpet · `lift-zauberteppich-alt-st-johann`
+- Zauberteppich Iltios · carpet · `lift-zauberteppich-iltios`
+- Ponylift Chäserrugg · drag_lift · `lift-ponylift-chaserrugg`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/49449483) · `w49449483`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1015962978) · `w1015962978`
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/1015962979) · `w1015962979`
+- [Standseilbahn Unterwasser-Iltios (funicular)](https://www.openstreetmap.org/way/26462276) · `w26462276`
+- [Skilift Osteregg (drag_lift)](https://www.openstreetmap.org/way/31900074) · `w31900074`
+- [Sesselbahn Mattstock (chair_lift)](https://www.openstreetmap.org/way/37727977) · `w37727977`
+- [Krümmenschwil - Rietbach (chair_lift)](https://www.openstreetmap.org/way/49449443) · `w49449443`
+- [Skilift Hemberg (platter)](https://www.openstreetmap.org/way/55885657) · `w55885657`
+- [Skilift Tanzboden (t-bar)](https://www.openstreetmap.org/way/103044563) · `w103044563`
+- [Sell (t-bar)](https://www.openstreetmap.org/way/129371681) · `w129371681`
+- [Bärenfall (drag_lift)](https://www.openstreetmap.org/way/129371682) · `w129371682`
+- [Lauftegg (drag_lift)](https://www.openstreetmap.org/way/238512340) · `w238512340`
+- [Skilift Hörnli (t-bar)](https://www.openstreetmap.org/way/251610986) · `w251610986`
+- [Skilift Wolzenalp (t-bar)](https://www.openstreetmap.org/way/255189005) · `w255189005`
+- [Kistenbahn Starkenbach-Selun (Selunbahn) (cable_car)](https://www.openstreetmap.org/way/298481869) · `w298481869`
+
+## Charmey – 4/7 Lifte
+
+Ohne Linie auf der Karte:
+- Intermediate station · gondola · `lift-intermediate-station`
+- Snow garden - Ski lift · drag_lift · `lift-snow-garden-ski-lift`
+- Snow Garden - Rug · carpet · `lift-snow-garden-rug`
+
+## Gstaad – 28/31 Lifte
+
+Ohne Linie auf der Karte:
+- H1 • Gstaad-Wispile · gondola · `lift-h1-gstaad-wispile`
+- D2 • Läger · drag_lift · `lift-d2-lager`
+- L3 • Les Gouilles (Va-et-vient) · cable_car · 330 m · `lift-l3-les-gouilles-va-et-vient`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (gondola)](https://www.openstreetmap.org/way/327171395) · `w327171395`
+- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/1462657010) · `w1462657010`
+- [Lätz-Güetli (t-bar)](https://www.openstreetmap.org/way/31738453) · `w31738453`
+- [Horneggli (platter)](https://www.openstreetmap.org/way/31763085) · `w31763085`
+- [Gstaad - Bodme (gondola)](https://www.openstreetmap.org/way/78342184) · `w78342184`
+- [Les Gouilles - La Videmanette (gondola)](https://www.openstreetmap.org/way/82714880) · `w82714880`
+- [Hublelift - Racing Center Huble GmbH (rope_tow)](https://www.openstreetmap.org/way/386943453) · `w386943453`
+
+## La Berra – 3/6 Lifte
+
+Ohne Linie auf der Karte:
+- Gîte des Communs · drag_lift · `lift-gite-des-communs`
+- Téléski débutant · drag_lift · `lift-teleski-debutant`
+- Tapis Jardin des neiges · carpet · `lift-tapis-jardin-des-neiges`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/327890093) · `w327890093`
+- [Le Brand (platter)](https://www.openstreetmap.org/way/327889131) · `w327889131`
+
+## Saas-Grund – 6/9 Lifte
+
+Ohne Linie auf der Karte:
+- Intermediate station Trift · gondola · `lift-intermediate-station-trift`
+- Children's land · carpet · `lift-children-s-land`
+- Magic Carpet Pipo · carpet · `lift-magic-carpet-pipo`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [Snowland (magic_carpet)](https://www.openstreetmap.org/way/235635447) · `w235635447`
 
 ## Verbier – 14/17 Lifte
 
@@ -416,45 +356,11 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Gimmelwald – Mürren (cable_car)](https://www.openstreetmap.org/way/230567296) · `w230567296`
 - [Stechelberg - Mürren (cable_car)](https://www.openstreetmap.org/way/1239817092) · `w1239817092`
 
-## Aletsch Arena – 32/35 Lifte
+## Bosco Gurin – 5/7 Lifte
 
 Ohne Linie auf der Karte:
-- Riederalp – Moosfluh Riederalp · gondola · `lift-riederalp-moosfluh-riederalp`
-- Bettmeralp Talstation – Bettmeralp · cable_car · `lift-bettmeralp-talstation-bettmeralp`
-- Blätz (Fieschertal) · drag_lift · `lift-blatz-fieschertal`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (platter)](https://www.openstreetmap.org/way/561241525) · `w561241525`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/568530020) · `w568530020`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983236) · `w891983236`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983237) · `w891983237`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983238) · `w891983238`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1253731767) · `w1253731767`
-- [Gletscherbahn Moosfluh (mixed_lift)](https://www.openstreetmap.org/way/23384596) · `w23384596`
-- [Betten - Bettmeralp (cable_car)](https://www.openstreetmap.org/way/27470654) · `w27470654`
-- [Schräglift Alpmatten (funicular)](https://www.openstreetmap.org/way/711658291) · `w711658291`
-- [Blätz (magic_carpet)](https://www.openstreetmap.org/way/763320163) · `w763320163`
-- [Prinzenland (rope_tow)](https://www.openstreetmap.org/way/784547520) · `w784547520`
-
-## Airolo Pesciüm – 7/9 Lifte
-
-Ohne Linie auf der Karte:
-- G • Pony Pesciüm · drag_lift · `lift-g-pony-pescium`
-- H • Magic Carpet · carpet · `lift-h-magic-carpet`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [(H) Tappeto mobile (magic_carpet)](https://www.openstreetmap.org/way/385736622) · `w385736622`
-
-## Diavolezza Lagalb – 3/5 Lifte
-
-Ohne Linie auf der Karte:
-- B • Diavolezzafirn · chairlift · 950 m · `lift-b-diavolezzafirn`
-- G • Lagalb · cable_car · 2360 m · `lift-g-lagalb`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (chair_lift)](https://www.openstreetmap.org/way/30215222) · `w30215222`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/833890238) · `w833890238`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/931485605) · `w931485605`
+- Tappeto mobile paese · carpet · `L_F11623`
+- Förderband Rossboda · carpet · `L_G15762`
 
 ## Diemtigtal Wiriehorn – 3/5 Lifte
 
@@ -465,25 +371,6 @@ Ohne Linie auf der Karte:
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Tubelfärrich rechts (t-bar)](https://www.openstreetmap.org/way/220862537) · `w220862537`
 - [Skilift Schwarzenberg (t-bar)](https://www.openstreetmap.org/way/220862545) · `w220862545`
-
-## Engstligenalp – 6/8 Lifte
-
-Ohne Linie auf der Karte:
-- E01 • Unter dem Birg - Engstligenalp · cable_car · 1220 m · `lift-e01-unter-dem-birg-engstligenalp`
-- E05 • Feeder · drag_lift · `lift-e05-feeder`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/33127856) · `w33127856`
-- [Globi Luftseilbahn (cable_car)](https://www.openstreetmap.org/way/298592018) · `w298592018`
-
-## Evolène – 3/5 Lifte
-
-Ohne Linie auf der Karte:
-- A • Lannaz - Chemeuille · chairlift · 1810 m · `lift-a-lannaz-chemeuille`
-- E • Tapis roulant · carpet · `lift-e-tapis-roulant`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Baby-lift Les Etables (magic_carpet)](https://www.openstreetmap.org/way/911870714) · `w911870714`
 
 ## Grächen – 10/12 Lifte
 
@@ -525,16 +412,6 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Zauberteppich Kinderland (magic_carpet)](https://www.openstreetmap.org/way/1103458656) · `w1103458656`
 - [Kinderland Falera (rope_tow)](https://www.openstreetmap.org/way/1103458659) · `w1103458659`
 
-## Lauchernalp – 5/7 Lifte
-
-Ohne Linie auf der Karte:
-- F • Förderband Loichiland · carpet · `lift-f-forderband-loichiland`
-- Z • Wiler-Weissenried · cable_car · 1520 m · `lift-z-wiler-weissenried`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/779895690) · `w779895690`
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1343419718) · `w1343419718`
-
 ## Les Mosses – 12/14 Lifte
 
 Ohne Linie auf der Karte:
@@ -556,6 +433,16 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1044750681) · `w1044750681`
 - [Rinderhütte-Torrenthorn (t-bar)](https://www.openstreetmap.org/way/30666573) · `w30666573`
 
+## Leysin – 11/13 Lifte
+
+Ohne Linie auf der Karte:
+- 10L • Jardin des Neiges · drag_lift · `lift-10l-jardin-des-neiges`
+- 12L • Tobogganning · carpet · `lift-12l-tobogganning`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/437273698) · `w437273698`
+- [Brion - Les Fers (chair_lift)](https://www.openstreetmap.org/way/30324175) · `w30324175`
+
 ## Obersaxen-Mundaun – 15/17 Lifte
 
 Ohne Linie auf der Karte:
@@ -567,24 +454,6 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Kinderland (rope_tow)](https://www.openstreetmap.org/way/684097864) · `w684097864`
 - [Kinderland (magic_carpet)](https://www.openstreetmap.org/way/684097870) · `w684097870`
 - [Kinderland (magic_carpet)](https://www.openstreetmap.org/way/684097871) · `w684097871`
-
-## Sarn – 2/4 Lifte
-
-Ohne Linie auf der Karte:
-- Alp Sarn · drag_lift · `lift-alp-sarn`
-- Lescha-Dultschegnas · chairlift · `lift-lescha-dultschegnas`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Rothorn 1 (gondola)](https://www.openstreetmap.org/way/24278790) · `w24278790`
-- [Lantsch Lenz (platter)](https://www.openstreetmap.org/way/30082170) · `w30082170`
-- [Crappa Grossa (t-bar)](https://www.openstreetmap.org/way/30421313) · `w30421313`
-- [Scharmoin (t-bar)](https://www.openstreetmap.org/way/30421315) · `w30421315`
-- [Heimberg (chair_lift)](https://www.openstreetmap.org/way/30421539) · `w30421539`
-- [Dieschen (t-bar)](https://www.openstreetmap.org/way/32449534) · `w32449534`
-- [10er Gondel Somtgant (gondola)](https://www.openstreetmap.org/way/186651151) · `w186651151`
-- [Fastatsch (t-bar)](https://www.openstreetmap.org/way/326159430) · `w326159430`
-- [Kleinskilift Tigignas (rope_tow)](https://www.openstreetmap.org/way/335305827) · `w335305827`
-- [Obertor (chair_lift)](https://www.openstreetmap.org/way/388035152) · `w388035152`
 
 ## Schwarzsee – 4/6 Lifte
 
@@ -615,18 +484,37 @@ Ohne Linie auf der Karte:
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Skilift Senntum-Bord (t-bar)](https://www.openstreetmap.org/way/262859416) · `w262859416`
 
-## Engelberg-Titlis – 18/20 Lifte
+## Aletsch Arena – 33/35 Lifte
 
 Ohne Linie auf der Karte:
-- Schmugglis Winterland · carpet · `409`
-- TITLIS Xpress Engelberg – Trübsee · gondola · `389`
+- Riederalp – Moosfluh Riederalp · gondola · `lift-riederalp-moosfluh-riederalp`
+- Blätz (Fieschertal) · drag_lift · `lift-blatz-fieschertal`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Kinderskilift "Snowtubing" (magic_carpet)](https://www.openstreetmap.org/way/52315350) · `w52315350`
-- [Standseilbahn Engelberg-Gerschnialp (funicular)](https://www.openstreetmap.org/way/1507486395) · `w1507486395`
-- [Gondelbahn Trübsee-Stand (TITLIS-Xpress) (gondola)](https://www.openstreetmap.org/way/719574405) · `w719574405`
-- [Ski-Schanze Engelberg (cable_car)](https://www.openstreetmap.org/way/903911479) · `w903911479`
-- [Sessellift Trübsee-Rindertitlis (chair_lift)](https://www.openstreetmap.org/way/968150754) · `w968150754`
+- [ohne Name (platter)](https://www.openstreetmap.org/way/561241525) · `w561241525`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/568530020) · `w568530020`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983236) · `w891983236`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983237) · `w891983237`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/891983238) · `w891983238`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1253731767) · `w1253731767`
+- [Gletscherbahn Moosfluh (mixed_lift)](https://www.openstreetmap.org/way/23384596) · `w23384596`
+- [Trainerlift II (t-bar)](https://www.openstreetmap.org/way/23384624) · `w23384624`
+- [Schräglift Alpmatten (funicular)](https://www.openstreetmap.org/way/711658291) · `w711658291`
+- [Blätz (magic_carpet)](https://www.openstreetmap.org/way/763320163) · `w763320163`
+- [Prinzenland (rope_tow)](https://www.openstreetmap.org/way/784547520) · `w784547520`
+
+## Parsenn – 16/18 Lifte
+
+Ohne Linie auf der Karte:
+- Davos – Höhenweg | 1. Sektion Standseilbahn · funicular · `97`
+- Höhenweg – Weissfluhjoch |  2. Sektion Standseilbahn · funicular · `99`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/664905305) · `w664905305`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/664905306) · `w664905306`
+- [Parsennbahn (funicular)](https://www.openstreetmap.org/way/29260988) · `w29260988`
+- [Parsennbahn (funicular)](https://www.openstreetmap.org/way/255945098) · `w255945098`
+- [Kinderlift (drag_lift)](https://www.openstreetmap.org/way/60731788) · `w60731788`
 
 ## Schatzalp - Strela – 2/4 Lifte
 
@@ -642,28 +530,15 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Schatzalp-Bahn (funicular)](https://www.openstreetmap.org/way/26179229) · `w26179229`
 - [Schatzalp-Bahn (funicular)](https://www.openstreetmap.org/way/117012135) · `w117012135`
 
-## Adelboden – 11/12 Lifte
+## Airolo Pesciüm – 8/9 Lifte
 
 Ohne Linie auf der Karte:
-- C05 • Adelboden - Oey · gondola · 430 m · `lift-c05-adelboden-oey`
+- H • Magic Carpet · carpet · `lift-h-magic-carpet`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/397784101) · `w397784101`
-- [ohne Name (drag_lift)](https://www.openstreetmap.org/way/1462362374) · `w1462362374`
-- [Brenggen (t-bar)](https://www.openstreetmap.org/way/4388830) · `w4388830`
-- [Unter dem Birg-Engstligenalp (cable_car)](https://www.openstreetmap.org/way/33127855) · `w33127855`
-- [Adelboden-Oey (cable_car)](https://www.openstreetmap.org/way/167162763) · `w167162763`
-- [Globi Luftseilbahn (cable_car)](https://www.openstreetmap.org/way/298592018) · `w298592018`
-- [Kleinskilift Norro (rope_tow)](https://www.openstreetmap.org/way/472647099) · `w472647099`
-
-## Anzère – 11/12 Lifte
-
-Ohne Linie auf der Karte:
-- 8 • Tapis Pas de Maimbré · carpet · `lift-8-tapis-pas-de-maimbre`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [La Cuvette (drag_lift)](https://www.openstreetmap.org/way/49363518) · `w49363518`
-- [La Cuvette 2 (magic_carpet)](https://www.openstreetmap.org/way/333358076) · `w333358076`
+- [ohne Name (cable_car)](https://www.openstreetmap.org/way/387670382) · `w387670382`
+- [(H) Tappeto mobile (magic_carpet)](https://www.openstreetmap.org/way/385736622) · `w385736622`
+- [(Z) Tappeto mobile - Lüina (magic_carpet)](https://www.openstreetmap.org/way/1237796584) · `w1237796584`
 
 ## Arolla – 5/6 Lifte
 
@@ -715,6 +590,14 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Swiss Snow Kids Village (magic_carpet)](https://www.openstreetmap.org/way/958208569) · `w958208569`
 - [Übungslift Strygge (rope_tow)](https://www.openstreetmap.org/way/1235220567) · `w1235220567`
 
+## Engstligenalp – 7/8 Lifte
+
+Ohne Linie auf der Karte:
+- E05 • Feeder · drag_lift · `lift-e05-feeder`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/33127856) · `w33127856`
+
 ## Glacier 3000 – 10/11 Lifte
 
 Ohne Linie auf der Karte:
@@ -744,21 +627,22 @@ Ohne Linie auf der Karte:
 ## Klewenalp-Stockhütte – 14/15 Lifte
 
 Ohne Linie auf der Karte:
-- D • Theo's Zauberteppich Klewenboden · carpet · 130 m · `lift-d-theo-s-zauberteppich-klewenboden`
+- G • Junior 2 · drag_lift · 320 m · `lift-g-junior-2`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Zauberteppich Klewenboden (rope_tow)](https://www.openstreetmap.org/way/29359675) · `w29359675`
+- [Klewenboden (platter)](https://www.openstreetmap.org/way/29359669) · `w29359669`
 - [Luftseilbahn Waldi-Chalthütte (cable_car)](https://www.openstreetmap.org/way/38774625) · `w38774625`
 - [Luftseilbahn Emmetten-Eggeli (cable_car)](https://www.openstreetmap.org/way/330451995) · `w330451995`
 - [Luftseilbahn Egg-Hammen (cable_car)](https://www.openstreetmap.org/way/330452353) · `w330452353`
 
-## La Fouly – 3/4 Lifte
+## Lauchernalp – 6/7 Lifte
 
 Ohne Linie auf der Karte:
-- Q • Tapis-glisse · carpet · `lift-q-tapis-glisse`
+- F • Förderband Loichiland · carpet · `lift-f-forderband-loichiland`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/267085715) · `w267085715`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/779895690) · `w779895690`
+- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1343419718) · `w1343419718`
 
 ## Les Diablerets – 7/8 Lifte
 
@@ -803,13 +687,27 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Gourtet (platter)](https://www.openstreetmap.org/way/327585052) · `w327585052`
 - [Loy (drag_lift)](https://www.openstreetmap.org/way/336811984) · `w336811984`
 
-## Ovronnaz – 6/7 Lifte
+## Sarn – 3/4 Lifte
 
 Ohne Linie auf der Karte:
-- H • Baby-lift station · drag_lift · `lift-h-baby-lift-station`
+- Alp Sarn · drag_lift · `lift-alp-sarn`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Bébé Ovronnaz (magic_carpet)](https://www.openstreetmap.org/way/30126672) · `w30126672`
+- [ohne Name (rope_tow)](https://www.openstreetmap.org/way/30082188) · `w30082188`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1118095539) · `w1118095539`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1280784611) · `w1280784611`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1280784612) · `w1280784612`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1280784615) · `w1280784615`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1280784616) · `w1280784616`
+- [ohne Name (funicular)](https://www.openstreetmap.org/way/1280784617) · `w1280784617`
+- [Valbella (t-bar)](https://www.openstreetmap.org/way/23366856) · `w23366856`
+- [Cumascheals (chair_lift)](https://www.openstreetmap.org/way/23366857) · `w23366857`
+- [Lavoz (chair_lift)](https://www.openstreetmap.org/way/23366858) · `w23366858`
+- [Stätzerhorn (chair_lift)](https://www.openstreetmap.org/way/23366859) · `w23366859`
+- [Stätzertäli (chair_lift)](https://www.openstreetmap.org/way/23366860) · `w23366860`
+- [Pedra Grossa (chair_lift)](https://www.openstreetmap.org/way/23366873) · `w23366873`
+- [Gertrud (t-bar)](https://www.openstreetmap.org/way/23366874) · `w23366874`
+- [Fadail I (t-bar)](https://www.openstreetmap.org/way/23436929) · `w23436929`
 
 ## Sörenberg – 11/12 Lifte
 
@@ -823,30 +721,6 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Rischli-Husegg (t-bar)](https://www.openstreetmap.org/way/48554863) · `w48554863`
 - [Skilift Schwarzenegg 2 (t-bar)](https://www.openstreetmap.org/way/48554865) · `w48554865`
 - [Rossweid 1 (t-bar)](https://www.openstreetmap.org/way/49023742) · `w49023742`
-
-## Splügen – 6/7 Lifte
-
-Ohne Linie auf der Karte:
-- G • Kinderland · carpet · `lift-g-kinderland`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1235227706) · `w1235227706`
-
-## Thyon – 9/10 Lifte
-
-Ohne Linie auf der Karte:
-- La Matze · chairlift · 910 m · `lift-la-matze`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1029551866) · `w1029551866`
-- [Cheminée (t-bar)](https://www.openstreetmap.org/way/31153965) · `w31153965`
-- [La Combyre (drag_lift)](https://www.openstreetmap.org/way/45452322) · `w45452322`
-- [Drus (t-bar)](https://www.openstreetmap.org/way/49837234) · `w49837234`
-- [Inalpe (platter)](https://www.openstreetmap.org/way/49838466) · `w49838466`
-- [Bambino 2 (platter)](https://www.openstreetmap.org/way/49839309) · `w49839309`
-- [Bambino 1 (platter)](https://www.openstreetmap.org/way/49839310) · `w49839310`
-- [Slow Vallon (magic_carpet)](https://www.openstreetmap.org/way/1032005525) · `w1032005525`
-- [La Matze (mixed_lift)](https://www.openstreetmap.org/way/1239563613) · `w1239563613`
 
 ## Veysonnaz – 9/10 Lifte
 
@@ -898,6 +772,18 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [Skilift Müsella (t-bar)](https://www.openstreetmap.org/way/301153383) · `w301153383`
 - [Chöntschet (magic_carpet)](https://www.openstreetmap.org/way/1472359639) · `w1472359639`
 
+## Engelberg-Titlis – 19/20 Lifte
+
+Ohne Linie auf der Karte:
+- Schmugglis Winterland · carpet · `409`
+
+Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
+- [Sessellift Trübsee-Hopper (chair_lift)](https://www.openstreetmap.org/way/14968159) · `w14968159s2`
+- [Kinderskilift "Snowtubing" (magic_carpet)](https://www.openstreetmap.org/way/52315350) · `w52315350`
+- [Standseilbahn Engelberg-Gerschnialp (funicular)](https://www.openstreetmap.org/way/1507486395) · `w1507486395`
+- [Ski-Schanze Engelberg (cable_car)](https://www.openstreetmap.org/way/903911479) · `w903911479`
+- [Sessellift Trübsee-Rindertitlis (chair_lift)](https://www.openstreetmap.org/way/968150754) · `w968150754`
+
 ## Jakobshorn – 9/10 Lifte
 
 Ohne Linie auf der Karte:
@@ -922,12 +808,3 @@ Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
 - [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1551598495) · `w1551598495`
 - [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1551598496) · `w1551598496`
 - [ohne Name (magic_carpet)](https://www.openstreetmap.org/way/1551598497) · `w1551598497`
-
-## Rinerhorn – 4/5 Lifte
-
-Ohne Linie auf der Karte:
-- Glaris – Jatzmeder | 6er Gondelbahn · gondola · `41`
-
-Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Juonli II (t-bar)](https://www.openstreetmap.org/way/51564632) · `w51564632`
-- [Nüllisch II (t-bar)](https://www.openstreetmap.org/way/51564635) · `w51564635`
