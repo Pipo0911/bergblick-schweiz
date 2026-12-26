@@ -41,6 +41,9 @@ async function loadOsm() {
 (
   way["aerialway"]["aerialway"!~"^(goods|pylon|station|zip_line|canopy)$"](${bb});
   way["railway"="funicular"](${bb});
+  way["railway"~"^(narrow_gauge|rail)$"]["rack"](${bb});
+  node["aerialway"="station"]["name"](${bb});
+  node["railway"~"^(station|halt)$"]["name"](${bb});
   way["piste:type"="downhill"](${bb});
   relation["piste:type"="downhill"](${bb});
   way["landuse"="winter_sports"](${bb});
@@ -109,7 +112,7 @@ const geomOf = (el) => (el.geometry || []).map((g) => [g.lon, g.lat]);
 /* ---------- Namen vergleichen ---------- */
 const STOP = new Set(["sesselbahn", "sessellift", "skilift", "gondelbahn", "gondel", "luftseilbahn", "seilbahn", "bahn", "lift", "telesiege", "telecabine",
   "teleski", "telepherique", "funivia", "seggiovia", "sciovia", "cabinovia", "chairlift", "gondola", "piste", "abfahrt", "de", "du", "des", "la", "le", "les",
-  "der", "die", "das", "und", "et", "the", "of", "kids", "express", "funicular", "standseilbahn", "er", "4er", "6er", "8er", "2er", "3er"]);
+  "der", "die", "das", "und", "et", "the", "of", "kids", "express", "funicular", "standseilbahn", "pendelbahn", "kabinenbahn", "sektion", "section", "talstation", "bergstation", "mittelstation", "station", "gare", "stazione", "er", "4er", "6er", "8er", "2er", "3er"]);
 // "A2 • Sunnegga - Blauherd" -> { code: "a2", rest: "Sunnegga - Blauherd" }; "100 Gendusas" -> { code: "100", ... }
 function splitCode(s) {
   const m = String(s || "").match(/^\s*([A-Za-z]{0,2}\d{1,3}[a-z]?)\s*(?:[•·:.\-–]\s*|\s+)(.+)$/);
@@ -138,27 +141,31 @@ const LIFT_TYPES = new Set(["cable_car", "gondola", "mixed_lift", "chair_lift", 
 const OSM_DIFF_TO_LR = { novice: "easy", easy: "easy", intermediate: "intermediate", advanced: "difficult", expert: "difficult", freeride: "ski_route", extreme: "ski_route" };
 
 /* ---------- Zuordnung ---------- */
-function matchLifts(osmLifts, lrLifts) {
+function liftPairScore(o, l) {
+  const typeOk = LIFT_GROUP(o.type) === LIFT_GROUP(l.type);
+  const len = l.map_length_m || l.length_m;
+  // LiftRadar misst schräg, OSM waagrecht: Verhältnis 0.9 … 1.3 ist plausibel
+  const ratio = len && o.len ? len / o.len : null;
+  const lenScore = ratio ? Math.max(0, 1 - Math.abs(Math.log(ratio / 1.08)) / 0.2) : 0;
+  const lenBad = ratio && (ratio < 0.75 || ratio > 1.6);
+  const ns = Math.max(nameScore(o.name, l.name), nameScore(o.stName, l.name), o.ref && splitCode(l.name).code === String(o.ref).toLowerCase() ? 0.8 : 0);
+  let score = ns * 0.55 + lenScore * 0.45 + (typeOk ? 0.15 : ns >= 0.99 ? -0.1 : -0.4);
+  if (lenBad && ns < 0.99) score -= 0.4; // bei eindeutigem Namen zählt die (manchmal falsche) Länge nicht
+  return score;
+}
+// Kandidaten: ganze Bahnen und ihre Sektionen. Eine Bahn wird entweder ganz oder in Sektionen zugeordnet.
+function matchLifts(cands, lrLifts) {
   const pairs = [];
-  for (const o of osmLifts) for (const l of lrLifts) {
-    const typeOk = LIFT_GROUP(o.type) === LIFT_GROUP(l.type);
-    const len = l.map_length_m || l.length_m;
-    // LiftRadar misst schräg, OSM waagrecht: Verhältnis 0.9 … 1.3 ist plausibel
-    const ratio = len && o.len ? len / o.len : null;
-    const lenScore = ratio ? Math.max(0, 1 - Math.abs(Math.log(ratio / 1.08)) / 0.2) : 0;
-    const lenBad = ratio && (ratio < 0.75 || ratio > 1.6);
-    const ns = Math.max(nameScore(o.name, l.name), o.ref && splitCode(l.name).code === String(o.ref).toLowerCase() ? 0.8 : 0);
-    let score = ns * 0.55 + lenScore * 0.45 + (typeOk ? 0.15 : -0.4);
-    if (lenBad && ns < 0.99) score -= 0.4; // bei eindeutigem Namen zählt die (manchmal falsche) Länge nicht
-    if (score >= 0.6) pairs.push([score, o, l]);
-  }
+  for (const o of cands) for (const l of lrLifts) { const sc = liftPairScore(o, l); if (sc >= 0.6) pairs.push([sc, o, l]); }
   pairs.sort((a, b) => b[0] - a[0]);
-  const usedO = new Set(), usedL = new Set();
+  const usedO = new Set(), usedL = new Set(), mode = new Map();
   for (const [, o, l] of pairs) {
     if (usedO.has(o) || usedL.has(l.id)) continue;
-    usedO.add(o); usedL.add(l.id); o.item = l.id;
+    const root = o.parent || o, m = mode.get(root);
+    if ((o.parent && m === "full") || (!o.parent && m === "parts")) continue;
+    usedO.add(o); usedL.add(l.id); o.item = l.id; mode.set(root, o.parent ? "parts" : "full");
   }
-  return usedL.size;
+  return mode;
 }
 function matchRuns(osmRuns, lrSlopes) {
   const lr = lrSlopes.map((x) => ({ x, code: (x.ref ? String(x.ref) : splitCode(x.name).code || "").toLowerCase() || null }));
@@ -213,10 +220,17 @@ const osm = await loadOsm();
 const els = osm.elements || [];
 console.log(`OSM: ${els.length} Elemente`);
 
-const lifts = [], runs = [], areas = [];
+const lifts = [], runs = [], areas = [], stations = [];
 for (const el of els) {
   const t = el.tags || {};
-  if (el.type === "way" && (t.aerialway || t.railway === "funicular")) {
+  if (el.type === "node") {
+    if (t.name && typeof el.lat === "number") stations.push({ p: [el.lon, el.lat], name: t.name, rail: !t.aerialway });
+    continue;
+  }
+  if (el.type === "way" && t.rack && /^(narrow_gauge|rail)$/.test(t.railway || "")) {
+    const c = geomOf(el); if (c.length < 2) continue;
+    lifts.push({ osm: `w${el.id}`, type: "railway", name: t.name || null, ref: t.ref || null, tunnel: t.tunnel === "yes", c, len: lineLength(c) });
+  } else if (el.type === "way" && (t.aerialway || t.railway === "funicular")) {
     if (!LIFT_TYPES.has(t.railway === "funicular" ? "funicular" : t.aerialway)) continue;
     const c = geomOf(el); if (c.length < 2) continue;
     lifts.push({ osm: `w${el.id}`, type: t.railway === "funicular" ? "funicular" : t.aerialway, name: t.name || null, ref: t.ref || null,
@@ -246,6 +260,43 @@ for (const el of els) {
 }
 // Pisten-Ways, die auch als Relation vorkommen, nur einmal behalten (Relation hat die besseren Namen)
 const liftsM = mergeLifts(lifts);
+
+// Stationen: Bahnen mit mehreren Sektionen an den Zwischenstationen teilen und Stationsnamen als zweiten Namen nutzen
+const grid = new Map(), gk = (p) => `${Math.round(p[0] * 200)},${Math.round(p[1] * 200)}`; // ~500 m Raster
+for (const st of stations) (grid.get(gk(st.p)) || grid.set(gk(st.p), []).get(gk(st.p))).push(st);
+function stationNear(p, max, rail) {
+  let best = null, bd = max;
+  const [gx, gy] = gk(p).split(",").map(Number);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const st of grid.get(`${gx + dx},${gy + dy}`) || []) {
+    if (rail !== undefined && st.rail !== rail) continue;
+    const d = dist(p, st.p); if (d < bd) { bd = d; best = st; }
+  }
+  return best;
+}
+const cleanSt = (n) => String(n).replace(/\b(Talstation|Bergstation|Mittelstation|Station|Gare|Stazione)\b/gi, "").replace(/\s+/g, " ").trim();
+for (const l of liftsM) {
+  const rail = l.type === "railway" || l.type === "funicular" ? undefined : false;
+  const endMax = l.type === "railway" ? 150 : 90, midMax = l.type === "railway" ? 80 : 30;
+  const a = stationNear(l.c[0], endMax, rail), b = stationNear(l.c.at(-1), endMax, rail);
+  if (a && b && a !== b) l.stName = `${cleanSt(a.name)} - ${cleanSt(b.name)}`;
+  // Zwischenstationen suchen
+  const cum = [0]; for (let i = 1; i < l.c.length; i++) cum.push(cum[i - 1] + dist(l.c[i - 1], l.c[i]));
+  const cuts = [];
+  for (let i = 1; i < l.c.length - 1; i++) {
+    if (cum[i] < 150 || l.len - cum[i] < 150) continue;
+    const st = stationNear(l.c[i], midMax, rail);
+    if (st && st !== a && st !== b && !cuts.some((c) => c.st === st)) cuts.push({ i, st });
+  }
+  if (!cuts.length) continue;
+  const pts = [{ i: 0, st: a }, ...cuts, { i: l.c.length - 1, st: b }];
+  l.parts = [];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const c = l.c.slice(pts[k].i, pts[k + 1].i + 1);
+    l.parts.push({ ...l, parts: undefined, osm: `${l.osm}s${k + 1}`, parent: l, c, len: lineLength(c),
+      stName: pts[k].st && pts[k + 1].st ? `${cleanSt(pts[k].st.name)} - ${cleanSt(pts[k + 1].st.name)}` : null });
+  }
+}
+console.log(`OSM: ${stations.length} Stationen, ${liftsM.filter((l) => l.parts).length} Bahnen mit Zwischenstationen`);
 const relWays = new Set(runs.filter((r) => r.osm.startsWith("r")).map((r) => "w" + r.osm.split("w")[1]));
 const runsU = runs.filter((r) => !(r.osm.startsWith("w") && relWays.has(r.osm) && !r.name));
 console.log(`OSM: ${liftsM.length} Lifte, ${runsU.length} Pistenstücke, ${areas.length} Skigebiets-Flächen`);
@@ -295,13 +346,30 @@ for (const r of resorts) {
     Math.max(...pts.map((p) => p.lon)) + pad * 1.4, Math.max(...pts.map((p) => p.lat)) + pad];
   const bbox = boxAround(0.05), search = boxAround(0.13); // gesucht wird weiträumig (grosse Verbunde), gezeigt nur das Gebiet
   const lrLiftIds = new Set((d.lifts || []).map((l) => l.id)), lrRunIds = new Set((d.slopes || []).map((x) => x.id));
-  const L = liftsM.filter((l) => l.c.some((p) => inBox(p, search))).map((l) => ({ ...l, item: null }));
+  const full = liftsM.filter((l) => l.c.some((p) => inBox(p, search))).map((l) => ({ ...l, item: null }));
+  for (const f of full) if (f.parts) f.parts = f.parts.map((x) => ({ ...x, parent: f, item: null }));
+  const cands = full.flatMap((f) => [f, ...(f.parts || [])]);
   const P = runsU.filter((x) => x.c.some((p) => inBox(p, search))).map((x) => ({ ...x, item: null }));
-  applyFix(L, fix.lifts); applyFix(P, fix.runs);
-  for (const l of L) if (l.fixed && !lrLiftIds.has(l.item)) { l.item = null; l.fixed = false; } // Korrektur gehört zu anderem Gebiet
+  applyFix(cands, fix.lifts); applyFix(P, fix.runs);
+  for (const l of cands) if (l.fixed && !lrLiftIds.has(l.item)) { l.item = null; l.fixed = false; } // Korrektur gehört zu anderem Gebiet
   for (const x of P) if (x.fixed && !lrRunIds.has(x.item)) { x.item = null; x.fixed = false; }
-  const takenL = new Set(L.filter((l) => l.fixed).map((l) => l.item));
-  matchLifts(L.filter((l) => !l.fixed && !l.blocked), (d.lifts || []).filter((l) => !takenL.has(l.id)));
+  const takenL = new Set(cands.filter((l) => l.fixed).map((l) => l.item));
+  const fixedRoots = new Set(cands.filter((l) => l.fixed).map((l) => l.parent || l));
+  matchLifts(cands.filter((l) => !l.fixed && !l.blocked && !fixedRoots.has(l.parent || l)), (d.lifts || []).filter((l) => !takenL.has(l.id)));
+  // Ganze Bahn oder Sektionen ausgeben, je nachdem was zugeordnet wurde
+  let L = full.flatMap((f) => (f.parts && f.parts.some((x) => x.item) && !f.item ? f.parts : [f]));
+  // Übrig gebliebene Einzelstücke: genau ein freier Lift desselben Typs auf beiden Seiten -> zusammen
+  const usedNow = new Set(L.map((l) => l.item).filter(Boolean));
+  const freeLr = (d.lifts || []).filter((l) => !usedNow.has(l.id));
+  const freeOsm = L.filter((l) => !l.item && !l.blocked && l.type !== "railway" && l.c.some((p) => inBox(p, bbox)));
+  for (const g of new Set(freeLr.map((l) => LIFT_GROUP(l.type)))) {
+    const a = freeLr.filter((l) => LIFT_GROUP(l.type) === g), b = freeOsm.filter((l) => LIFT_GROUP(l.type) === g);
+    if (a.length === 1 && b.length === 1) {
+      const len = a[0].map_length_m || a[0].length_m, ratio = len ? len / b[0].len : 1;
+      if (ratio > 0.6 && ratio < 1.8) b[0].item = a[0].id;
+    }
+  }
+  L = L.filter((l) => l.type !== "railway" || l.item); // Zahnradbahnen nur zeigen, wenn sie zu einem Lift gehören
   matchRuns(P.filter((x) => !x.fixed && !x.blocked), d.slopes || []);
   propagateRuns(P);
   const nl = new Set(L.map((l) => l.item).filter(Boolean)).size;
@@ -358,7 +426,7 @@ await writeFile(join(OUT, "index.json"), JSON.stringify({
 }, null, 1));
 
 // Bericht: was fehlt, mit Links zum Nachtragen in OpenStreetMap
-const osmLink = (id) => id?.startsWith("w") ? `https://www.openstreetmap.org/way/${id.slice(1)}` : id?.startsWith("r") ? `https://www.openstreetmap.org/relation/${id.slice(1).split("w")[0]}` : "";
+const osmLink = (id) => id?.startsWith("w") ? `https://www.openstreetmap.org/way/${id.slice(1).split("s")[0]}` : id?.startsWith("r") ? `https://www.openstreetmap.org/relation/${id.slice(1).split("w")[0]}` : "";
 const lines = [
   "# Fehlende Zuordnungen", "",
   `Stand: ${new Date().toISOString().slice(0, 10)} · Lifte ${total.lifts_matched}/${total.lifts_lr} · Pisten ${total.runs_lr_matched}/${total.runs_lr}`, "",
