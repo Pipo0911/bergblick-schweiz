@@ -70,11 +70,12 @@ aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-
     </select>
   </div>
   <div id="list"></div>
-  <div class="status">Wetter: Open-Meteo · Karte: swisstopo · Webcams: Windy</div>
+  <div class="status">Wetter: Open-Meteo · Karte: swisstopo · Webcams: Windy · Anlagen: infosnow via <a href="https://liftradar.eu" target="_blank" rel="noopener">LiftRadar</a> · Liftlinien © OpenStreetMap</div>
 </aside>
 <div class="mapw">
   <div id="map"></div>
   <div class="legend">−15 °C <span class="bar"></span> +10 °C</div>
+  <div class="lleg" id="lleg"><span><i style="background:#16a34a"></i>offen</span><span><i style="background:#dc2626"></i>geschlossen</span><span><i style="background:#f59e0b"></i>in Vorbereitung</span><span><i style="background:#94a3b8"></i>ohne Status</span></div>
 </div>
 </main>
 
@@ -102,6 +103,21 @@ h3{font-size:17px;margin-bottom:8px}
 .cam span{display:block;padding:6px 8px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
 .links{display:flex;flex-wrap:wrap;gap:8px}
+.lsum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lsum b{font:800 30px Archivo;line-height:1}
+.lsum small{color:var(--mut)}
+.lbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--bg);margin-bottom:10px}
+.lbar span{display:block;height:100%}
+.lifts{display:grid;gap:2px;max-height:280px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:4px}
+.lift{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;font-size:14px}
+.lift:nth-child(odd){background:var(--bg)}
+.lift i{width:12px;height:12px;border-radius:50%}
+.lift span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lift small{color:var(--mut);font-size:12px;white-space:nowrap}
+.lleg{position:absolute;top:14px;left:56px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:none;gap:12px;flex-wrap:wrap;max-width:calc(100% - 140px)}
+.lleg.on{display:flex}
+.lleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.lleg i{width:16px;height:4px;border-radius:2px}
 .links a{padding:10px 14px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .links a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px}
@@ -172,6 +188,9 @@ const r1=v=>v==null?"–":Math.round(v*10)/10;
 const tCol=t=>{if(t==null)return"#64748b";const s=[[-15,"#5b21b6"],[-8,"#2563eb"],[-3,"#38bdf8"],[0,"#94a3b8"],[5,"#f59e0b"],[10,"#dc2626"]];
   if(t<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(t<=s[i][0])return s[i][1];return s[s.length-1][1]};
 const PROXY="https://rrydcfjetigzesebghrg.supabase.co/functions/v1/bergblick-webcams";
+const LIFTS="https://rrydcfjetigzesebghrg.supabase.co/functions/v1/bergblick-lifts";
+const LSTAT={open:["#16a34a","offen"],closed:["#dc2626","geschlossen"],preparation:["#f59e0b","in Vorbereitung"],unknown:["#94a3b8","unbekannt"]};
+const LTYPE={gondola:"Gondelbahn",cable_car:"Luftseilbahn",chairlift:"Sesselbahn",chair_lift:"Sesselbahn",drag_lift:"Skilift","t-bar":"Skilift",platter:"Skilift","j-bar":"Skilift",rope_tow:"Seillift",carpet:"Förderband",magic_carpet:"Förderband",funicular:"Standseilbahn",railway:"Bahn",metro:"Metro",mixed_lift:"Kombibahn",other:"Anlage"};
 let key="";try{key=localStorage.getItem("windyKey")||""}catch(e){}
 
 // Karte: swisstopo (frei nutzbar) + Luftbild
@@ -224,7 +243,7 @@ document.getElementById("reload").onclick=loadWeather;
 // Detailpanel
 let cur=null;
 const panel=document.getElementById("panel");
-document.getElementById("pClose").onclick=()=>{panel.classList.remove("open");cur=null;document.getElementById("pBody").innerHTML=""};
+document.getElementById("pClose").onclick=()=>{panel.classList.remove("open");cur=null;document.getElementById("pBody").innerHTML="";clearLifts()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("pClose").click()});
 function openPanel(x,keepCams){
   cur=x;panel.classList.add("open");
@@ -234,6 +253,7 @@ function openPanel(x,keepCams){
   const c=x.cur||{},d=x.d;
   const days=d?d.time.map((t,i)=>`<div><b>${new Date(t+"T12:00").toLocaleDateString("de-CH",{weekday:"short"})}</b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°<br><small>${esc(WC[d.weather_code[i]]??"")}</small><div class="sn">${d.snowfall_sum[i]>0?"+"+r1(d.snowfall_sum[i])+" cm":"–"}</div></div>`).join(""):"";
   const camBox=keepCams?document.getElementById("camBox")?.outerHTML:null;
+  const liftBox=keepCams?document.getElementById("liftBox")?.outerHTML:null;
   document.getElementById("pBody").innerHTML=`
    <div class="now"><span class="big" style="color:${tCol(c.temperature_2m)}">${c.temperature_2m==null?"–":Math.round(c.temperature_2m)+"°"}</span>
      <b>${esc(WC[c.weather_code]??"Keine Daten")}</b><small>gefühlt ${r1(c.apparent_temperature)} °C</small></div>
@@ -246,11 +266,51 @@ function openPanel(x,keepCams){
      <div><span>Sonne heute</span><b>${d?r1(d.sunshine_duration[0]/3600)+" h":"–"}</b></div>
    </div>
    <div><h3>5-Tage-Prognose</h3><div class="days">${days}</div></div>
+   ${liftBox||`<div id="liftBox"><h3>Anlagen</h3><div id="lifts"><p class="note">Anlagenstatus wird geladen …</p></div></div>`}
    ${camBox||`<div id="camBox"><h3>Live-Webcams</h3><div id="cams"></div></div>`}
    <div class="links"><a href="${esc(x.w)}" target="_blank" rel="noopener">Offizielle Website</a>
      <a class="alt" href="https://www.windy.com/-Webcams/webcams?${x.lat},${x.lon},12" target="_blank" rel="noopener">Webcams auf Windy</a></div>
    <p class="note">* Schneehöhe ist ein Modellwert von Open-Meteo, keine gemessene Pistenmeldung.</p>`;
-  if(!keepCams)loadCams(x);
+  if(!keepCams){loadCams(x);loadLifts(x)}
+}
+
+// Anlagenstatus via Supabase-Proxy (LiftRadar/infosnow + OpenStreetMap)
+let liftLayer=null;
+function clearLifts(){if(liftLayer){map.removeLayer(liftLayer);liftLayer=null}document.getElementById("lleg").classList.remove("on")}
+async function loadLifts(x){
+  clearLifts();
+  const box=document.getElementById("lifts");
+  try{
+    const res=await fetch(`${LIFTS}?lat=${x.lat}&lon=${x.lon}&name=${encodeURIComponent(x.n.split(" – ")[0])}`);
+    const j=await res.json().catch(()=>({}));
+    if(cur!==x)return;
+    if(!res.ok||j.error)throw new Error(j.error||"HTTP "+res.status);
+    const L0=j.lifts||[],cnt={open:0,closed:0,preparation:0,unknown:0};
+    L0.forEach(l=>cnt[LSTAT[l.status]?l.status:"unknown"]++);
+    const tot=L0.length||j.total||0,pct=k=>tot?(cnt[k]/tot*100).toFixed(1)+"%":"0";
+    const upd=j.updated?new Date(j.updated).toLocaleString("de-CH",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
+    const order={open:0,preparation:1,closed:2,unknown:3};
+    const rows=L0.slice().sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)).map(l=>{const s=LSTAT[l.status]||LSTAT.unknown;
+      return `<div class="lift"><i style="background:${s[0]}" title="${esc(s[1])}"></i><span>${esc(l.name)}</span><small>${esc(LTYPE[l.type]||"")}</small></div>`}).join("");
+    box.innerHTML=`<div class="lsum"><b>${j.open??cnt.open} / ${j.total??tot}</b><span>Anlagen offen</span>${j.slopes?`<small>· Pisten ${esc(j.slopes.open)} / ${esc(j.slopes.total)}</small>`:""}</div>
+      <div class="lbar" aria-hidden="true"><span style="width:${pct("open")};background:#16a34a"></span><span style="width:${pct("preparation")};background:#f59e0b"></span><span style="width:${pct("closed")};background:#dc2626"></span><span style="width:${pct("unknown")};background:#94a3b8"></span></div>
+      ${rows?`<div class="lifts">${rows}</div>`:`<p class="note">Keine Einzelangaben zu den Anlagen verfügbar.</p>`}
+      <p class="note" style="margin-top:8px">Stand ${esc(upd)} · Quelle: infosnow via LiftRadar (CC BY 4.0)${(j.geo||[]).length?" · Liftlinien auf der Karte farbig":""}</p>`;
+    // Liftlinien auf der Karte
+    const geo=(j.geo||[]).filter(g=>g.coords&&g.coords.length>1);
+    if(geo.length){
+      liftLayer=L.layerGroup();
+      geo.forEach(g=>{const s=LSTAT[g.matched?g.status:"unknown"]||LSTAT.unknown;
+        L.polyline(g.coords,{color:"#ffffff",weight:7,opacity:.9}).addTo(liftLayer);
+        L.polyline(g.coords,{color:s[0],weight:4,opacity:1,dashArray:g.matched?null:"6 6"})
+          .bindTooltip(`${esc(g.name||"Anlage")} · ${esc(g.matched?s[1]:"ohne Status")}`,{sticky:true}).addTo(liftLayer);
+      });
+      liftLayer.addTo(map);
+      document.getElementById("lleg").classList.add("on");
+      const b=L.latLngBounds(geo.flatMap(g=>g.coords));
+      if(b.isValid())map.flyToBounds(b,{paddingTopLeft:[20,20],paddingBottomRight:[window.innerWidth>760?Math.min(540,window.innerWidth*.45):20,20],maxZoom:14,duration:.8});
+    }
+  }catch(e){if(cur===x)box.innerHTML=`<p class="note">Anlagenstatus nicht verfügbar: ${esc(e.message)}</p>`}
 }
 
 // Webcams via Windy Webcams API v3 (Key nötig)
