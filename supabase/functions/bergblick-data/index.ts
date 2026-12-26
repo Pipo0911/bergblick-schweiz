@@ -58,6 +58,13 @@ async function tile(x: number, y: number) {
   return cached(`tile:${x}/${y}`, 24 * H, () => getJson(`${TILES}10/${x}/${y}.json`));
 }
 
+// parallele Arrays {time:[],lift:[],status:[]} -> [{time,lift,status}]
+function toRows(c: Any): Any[] {
+  if (Array.isArray(c)) return c;
+  if (!c || !Array.isArray(c.time)) return [];
+  return c.time.map((t: string, i: number) => ({ time: t, lift: c.lift?.[i], status: c.status?.[i] }));
+}
+
 async function swissList() {
   return cached("list", H, async () => {
     const [idx, grp] = await Promise.all([getJson(`${LR}/json/index.json`), opt(getJson(`${LR}/json/groups.json`))]);
@@ -156,7 +163,7 @@ Deno.serve(async (req) => {
         top: d?.top || null,
         weather: w ? { fetched_at: w.fetched_at, points: w.points || [] } : null,
         runs,
-        liftChanges: lh ? { lifts: lh.lifts || [], changes: (lh.changes || []).slice(-80) } : null,
+        liftChanges: lh ? { lifts: lh.lifts || [], changes: toRows(lh.changes).slice(-80) } : null,
       };
     });
     return json(out);

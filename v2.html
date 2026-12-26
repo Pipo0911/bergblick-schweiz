@@ -49,7 +49,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);bo
 .mapw{position:relative;min-height:0}
 #map{position:absolute;inset:0;background:#1b2638}
 .maplibregl-ctrl-attrib{font-size:11px}
-.legend{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:calc(100% - 24px);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(18,31,51,.92);font-size:12.5px}
+.legend{position:absolute;left:12px;top:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:calc(100% - 24px);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(18,31,51,.92);font-size:12.5px}
 .legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .legend i{width:18px;height:4px;border-radius:2px}
 .legend b{width:11px;height:11px;border-radius:50%;border:2px solid #111}
@@ -434,7 +434,7 @@ function secHistory(){
     if(ch.length)log.push({t:u.time[i],h:ch.join(" · ")});
   }
   const lc=(data.liftChanges?.changes||[]),names=Object.fromEntries((data.liftChanges?.lifts||[]).map(l=>[l.id,l.name]));
-  lc.forEach(c=>{const t=c.time||c.at||c.t,id=c.id||c.lift||c.lift_id,to=c.status||c.to||c.state;if(t&&id&&to)log.push({t,h:`${esc(names[id]||id)}: <b>${esc(ST[to]||to)}</b>`})});
+  const LL=data.liftChanges?.lifts||[];lc.forEach(c=>{const t=c.time,raw=c.lift,to=c.status;const id=typeof raw==="number"?LL[raw]?.id:raw;if(t&&id!=null&&to)log.push({t,h:`${esc(names[id]||(typeof raw==="number"?LL[raw]?.name:"")||id)}: <b>${esc(ST[to]||to)}</b>`})});
   log.sort((a,b)=>Date.parse(b.t)-Date.parse(a.t));
   return `<div class="card"><label><span>Letzte 30 Tage</span><span><i class="dot" style="background:var(--bar)"></i>Lifte offen <i class="dot" style="background:#fff;margin-left:8px"></i>Schnee Berg</span></label><div class="chart" id="chart"><svg aria-label="Verlauf der offenen Lifte und der Schneehöhe"></svg></div></div>
   <div class="card"><label><span>Änderungsverlauf</span></label><div class="log" style="margin-top:6px">${log.slice(0,40).map(x=>`<div><time>${esc(dt(x.t,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}</time><span>${x.h}</span></div>`).join("")||`<p class="note">Keine Änderungen.</p>`}</div></div>`;
