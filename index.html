@@ -298,6 +298,7 @@ const padding=()=>innerWidth>760?{top:40,bottom:40,left:40,right:panel.offsetWid
 function closeResort(){
   panel.classList.remove("open");panel.setAttribute("aria-hidden","true");cur=null;data=null;geo=null;selItem=null;
   clearGeo();drawResorts();drawList();setLegend(false);
+  if(document.body.classList.contains("sheet"))setFocus(false);
   if(document.body.classList.contains("focus")){setFocus(false);if(prevView)setTimeout(()=>map.flyTo({center:prevView.c,zoom:prevView.z,duration:700}),80)}
 }
 async function openResort(r){
