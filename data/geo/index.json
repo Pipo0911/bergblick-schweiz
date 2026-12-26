@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T22:11:49.421Z",
+ "generated_at": "2026-12-26T22:15:41.702Z",
  "source": "© OpenStreetMap-Mitwirkende, ODbL; Lift-/Pisten-Zuordnung zu LiftRadar (CC BY 4.0)",
  "total": {
   "lifts_lr": 1042,
@@ -7252,7 +7252,7 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w156291724s2",
+     "osm": "w156291724s2-2",
      "name": "Télécabine Vercorin - Crêt-du-Midi",
      "type": "gondola"
     }
@@ -8214,7 +8214,7 @@
    ],
    "osm_lifts_free": [
     {
-     "osm": "w14968159s2",
+     "osm": "w14968159s2-2",
      "name": "Sessellift Trübsee-Hopper",
      "type": "chair_lift"
     },

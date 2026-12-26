@@ -778,7 +778,7 @@ Ohne Linie auf der Karte:
 - Schmugglis Winterland · carpet · `409`
 
 Lifte in OpenStreetMap ohne Zuordnung (Kandidaten):
-- [Sessellift Trübsee-Hopper (chair_lift)](https://www.openstreetmap.org/way/14968159) · `w14968159s2`
+- [Sessellift Trübsee-Hopper (chair_lift)](https://www.openstreetmap.org/way/14968159) · `w14968159s2-2`
 - [Kinderskilift "Snowtubing" (magic_carpet)](https://www.openstreetmap.org/way/52315350) · `w52315350`
 - [Standseilbahn Engelberg-Gerschnialp (funicular)](https://www.openstreetmap.org/way/1507486395) · `w1507486395`
 - [Ski-Schanze Engelberg (cable_car)](https://www.openstreetmap.org/way/903911479) · `w903911479`
