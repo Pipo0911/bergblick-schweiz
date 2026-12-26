@@ -1,7 +1,7 @@
 // Proxy fuer die Windy Webcams API: Key bleibt als Secret (WINDY_API_KEY) auf dem Server.
 // Nur Koordinaten in der Schweiz, Radius max. 25 km, Antworten 5 Min. gecacht
 // (Windy-Bild-URLs laufen im Gratis-Tarif nach 10 Min. ab).
-const ALLOWED = ["https://pipo0911.github.io", "null", "http://localhost", "http://127.0.0.1"];
+const ALLOWED = ["https://pipo0911.github.io", "https://pistenblick.ch", "https://www.pistenblick.ch", "null", "http://localhost", "http://127.0.0.1"];
 const cache = new Map<string, { t: number; body: string }>();
 const TTL = 5 * 60 * 1000;
 

@@ -81,7 +81,7 @@ async function open(r) {
   panelSheet.set("half");
   if (r.location) map.flyTo([r.location.lon, r.location.lat], 11.4, padding());
   setTimeout(() => resort.focusTitle(), 300);
-  document.title = `${r.name} – Bergblick Schweiz`;
+  document.title = `${r.name} – Pistenblick`;
 
   const toast = $("toast");
   toast.textContent = "Lifte und Pisten werden geladen …"; toast.classList.add("on");
@@ -108,7 +108,7 @@ function close() {
   list.setCurrent(null);
   map.clearSki(); map.setLegend(false);
   map.setResorts(store.resorts, { isFav: favorites.has });
-  document.title = "Bergblick Schweiz – Skigebiete live";
+  document.title = "Pistenblick – Skigebiete der Schweiz live";
   const back = store.prevView;
   setFocusMode(false);
   if (back) setTimeout(() => map.flyTo(back.center, back.zoom, { top: 0, bottom: isPhone() ? (finderSheet.height() || 0) : 0, left: 0, right: 0 }), 340);

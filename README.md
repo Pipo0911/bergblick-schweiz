@@ -1,8 +1,8 @@
-# Bergblick Schweiz
+# Pistenblick
 
 Alle Schweizer Skigebiete live auf einer Karte: offene Lifte und Pisten, Schnee, Lawinengefahr, Wetter am Berg und Webcams.
 
-**Live:** https://pipo0911.github.io/bergblick-schweiz/ · direkter Link zu einem Gebiet: `…/#zermatt`
+**Live:** https://pipo0911.github.io/bergblick-schweiz/ (geplant: https://pistenblick.ch) · direkter Link zu einem Gebiet: `…/#zermatt`
 
 ## Funktionen
 - **Favoriten:** Skigebiete mit dem Stern merken; Filter «Favoriten», Favoriten stehen oben in der Liste und haben auf der Karte einen gelben Rand (gespeichert im Browser)
@@ -35,6 +35,7 @@ js/resort.js                               Detailansicht mit Tabs (Übersicht, W
 js/sheet.js                                ziehbare Bottom-Sheets fürs Handy
 js/favorites.js                            Favoriten (localStorage)
 js/util.js                                 Hilfsfunktionen, Formatierung, Beschriftungen
+icons/                                     Logo (SVG) und App-Icons (PNG)
 supabase/functions/bergblick-data/         Proxy für LiftRadar (Liste, Skigebiet, Kartendaten)
 supabase/functions/bergblick-webcams/      Proxy für die Windy-API
 ```
