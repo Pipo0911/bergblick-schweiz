@@ -1,0 +1,7 @@
+# Hält die in den GitHub Actions verwendeten Aktionen (checkout, setup-node) aktuell.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
