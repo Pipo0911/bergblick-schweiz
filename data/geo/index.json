@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-26T22:15:41.702Z",
+ "generated_at": "2027-01-02T10:32:18.327Z",
  "source": "© OpenStreetMap-Mitwirkende, ODbL; Lift-/Pisten-Zuordnung zu LiftRadar (CC BY 4.0)",
  "total": {
-  "lifts_lr": 1042,
-  "lifts_matched": 909,
-  "runs_lr": 2386,
-  "runs_lr_matched": 1538
+  "lifts_lr": 1137,
+  "lifts_matched": 978,
+  "runs_lr": 2539,
+  "runs_lr_matched": 1641
  },
  "resorts": [
   {
@@ -382,7 +382,7 @@
    "lifts_osm": 133,
    "runs_lr": 45,
    "runs_lr_matched": 39,
-   "runs_osm": 313,
+   "runs_osm": 307,
    "runs_matched": 152,
    "unmatched_lifts": [],
    "unmatched_runs": [
@@ -835,7 +835,7 @@
      "type": "rope_tow"
     },
     {
-     "osm": "w26462276",
+     "osm": "w221516581",
      "name": "Standseilbahn Unterwasser-Iltios",
      "type": "funicular"
     },
@@ -4339,9 +4339,9 @@
    "lifts_matched": 29,
    "lifts_osm": 95,
    "runs_lr": 90,
-   "runs_lr_matched": 87,
-   "runs_osm": 657,
-   "runs_matched": 442,
+   "runs_lr_matched": 88,
+   "runs_osm": 649,
+   "runs_matched": 438,
    "unmatched_lifts": [],
    "unmatched_runs": [
     {
@@ -4355,12 +4355,6 @@
      "name": "49a • Fadail",
      "ref": null,
      "difficulty": "easy"
-    },
-    {
-     "id": "slope-25b-alpliweg",
-     "name": "25b • Älpliweg",
-     "ref": null,
-     "difficulty": "intermediate"
     }
    ],
    "osm_lifts_free": [
@@ -5104,8 +5098,8 @@
   {
    "id": "nendaz",
    "name": "Nendaz",
-   "lifts_lr": 18,
-   "lifts_matched": 14,
+   "lifts_lr": 19,
+   "lifts_matched": 15,
    "lifts_osm": 170,
    "runs_lr": 23,
    "runs_lr_matched": 16,
@@ -5256,11 +5250,6 @@
      "osm": "w1284777346",
      "name": "TMX Savoleyres",
      "type": "mixed_lift"
-    },
-    {
-     "osm": "w1335953873",
-     "name": "Les Chottes-La Meina-Greppon Blanc",
-     "type": "chair_lift"
     }
    ]
   },
@@ -5798,7 +5787,7 @@
    "lifts_osm": 102,
    "runs_lr": 10,
    "runs_lr_matched": 0,
-   "runs_osm": 495,
+   "runs_osm": 492,
    "runs_matched": 0,
    "unmatched_lifts": [
     {
@@ -6414,7 +6403,7 @@
    ],
    "osm_lifts_free": [
     {
-     "osm": "w50538652",
+     "osm": "w1134062789",
      "name": "Funiculaire St-Luc - Tignousa",
      "type": "funicular"
     }
@@ -6428,7 +6417,7 @@
    "lifts_osm": 84,
    "runs_lr": 34,
    "runs_lr_matched": 22,
-   "runs_osm": 245,
+   "runs_osm": 244,
    "runs_matched": 72,
    "unmatched_lifts": [
     {
@@ -6889,7 +6878,7 @@
    "lifts_osm": 93,
    "runs_lr": 16,
    "runs_lr_matched": 12,
-   "runs_osm": 510,
+   "runs_osm": 505,
    "runs_matched": 41,
    "unmatched_lifts": [
     {
@@ -7342,13 +7331,13 @@
      "id": "lift-bvb-villars-col-de-soud",
      "name": "BVB Villars - Col de Soud",
      "type": "railway",
-     "len": null
+     "len": 2070
     },
     {
      "id": "lift-bvb-col-de-soud-bretaye",
      "name": "BVB Col de Soud - Bretaye",
      "type": "railway",
-     "len": null
+     "len": 2420
     },
     {
      "id": "lift-tapis-bretaye",
@@ -7567,9 +7556,9 @@
    "id": "zermatt",
    "name": "Zermatt",
    "lifts_lr": 36,
-   "lifts_matched": 32,
-   "lifts_osm": 146,
-   "runs_lr": 88,
+   "lifts_matched": 33,
+   "lifts_osm": 147,
+   "runs_lr": 89,
    "runs_lr_matched": 72,
    "runs_osm": 377,
    "runs_matched": 250,
@@ -7590,16 +7579,16 @@
      "id": "lift-n1-zermatt-riffelalp",
      "name": "N1 • Zermatt - Riffelalp",
      "type": "railway",
-     "len": null
-    },
-    {
-     "id": "lift-n4-rotenboden-gornergrat",
-     "name": "N4 • Rotenboden - Gornergrat",
-     "type": "railway",
-     "len": null
+     "len": 4090
     }
    ],
    "unmatched_runs": [
+    {
+     "id": "slope-75-verbindung-theodulsee",
+     "name": "75 • Verbindung Theodulsee",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
     {
      "id": "slope-80-1-testa-grigia",
      "name": "80.1 • Testa Grigia",
@@ -7842,28 +7831,746 @@
    "osm_lifts_free": []
   },
   {
-   "id": "andermatt-sedrun-disentis",
-   "name": "Andermatt Sedrun Disentis",
-   "lifts_lr": 34,
-   "lifts_matched": 27,
-   "lifts_osm": 68,
-   "runs_lr": 84,
-   "runs_lr_matched": 69,
-   "runs_osm": 324,
-   "runs_matched": 227,
+   "id": "axalp",
+   "name": "Axalp",
+   "lifts_lr": 6,
+   "lifts_matched": 4,
+   "lifts_osm": 83,
+   "runs_lr": 9,
+   "runs_lr_matched": 8,
+   "runs_osm": 32,
+   "runs_matched": 23,
    "unmatched_lifts": [
     {
-     "id": "L_78",
-     "name": "Caischavedra - Gendusas",
+     "id": "lift-e-kinderlift",
+     "name": "E • Kinderlift",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-f-kinderlift",
+     "name": "F • Kinderlift",
+     "type": "drag_lift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-6-horbigen-abfahrt",
+     "name": "6 • Horbigen Abfahrt",
+     "ref": null,
+     "difficulty": "ski_route"
+    }
+   ],
+   "osm_lifts_free": []
+  },
+  {
+   "id": "diemtigtal-grimmialp",
+   "name": "Diemtigtal Grimmialp",
+   "lifts_lr": 3,
+   "lifts_matched": 1,
+   "lifts_osm": 91,
+   "runs_lr": 6,
+   "runs_lr_matched": 6,
+   "runs_osm": 40,
+   "runs_matched": 10,
+   "unmatched_lifts": [
+    {
+     "id": "lift-g-grimmialp-grimmialpstierengrimmi",
+     "name": "G • Grimmialp: Grimmialp–Stierengrimmi",
      "type": "chairlift",
      "len": null
     },
     {
-     "id": "L_71",
-     "name": "Palius",
+     "id": "lift-h-skilift-nydegg",
+     "name": "H • Skilift Nydegg",
+     "type": "drag_lift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [],
+   "osm_lifts_free": [
+    {
+     "osm": "w332753766",
+     "name": null,
+     "type": "magic_carpet"
+    }
+   ]
+  },
+  {
+   "id": "gruesch-danusa",
+   "name": "Grüsch-Danusa",
+   "lifts_lr": 11,
+   "lifts_matched": 7,
+   "lifts_osm": 46,
+   "runs_lr": 19,
+   "runs_lr_matched": 12,
+   "runs_osm": 62,
+   "runs_matched": 51,
+   "unmatched_lifts": [
+    {
+     "id": "lift-forderband-fux",
+     "name": "Förderband FuX",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "lift-forderband-musiktunnel",
+     "name": "Förderband Musiktunnel",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "lift-forderband-ovo",
+     "name": "Förderband Ovo",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "lift-forderband-schellenursli",
+     "name": "Förderband Schellenursli",
+     "type": "carpet",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-10-talabfahrt-mitte",
+     "name": "10 • Talabfahrt Mitte",
+     "ref": null,
+     "difficulty": "ski_route"
+    },
+    {
+     "id": "slope-11-schwanzelegg-bunda",
+     "name": "11 • Schwänzelegg – Bünda",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-11-b-bunda-schwendi",
+     "name": "11 b • Bünda – Schwendi",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-erlebnispiste",
+     "name": "Erlebnispiste",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-geisterbahn-1",
+     "name": "Geisterbahn 1",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-geisterbahn-2",
+     "name": "Geisterbahn 2",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-kinderland",
+     "name": "Kinderland",
+     "ref": null,
+     "difficulty": "easy"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w335842552",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w335842553",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w335842554",
+     "name": null,
+     "type": "magic_carpet"
+    }
+   ]
+  },
+  {
+   "id": "jeizinen",
+   "name": "Jeizinen",
+   "lifts_lr": 6,
+   "lifts_matched": 3,
+   "lifts_osm": 94,
+   "runs_lr": 8,
+   "runs_lr_matched": 7,
+   "runs_osm": 123,
+   "runs_matched": 44,
+   "unmatched_lifts": [
+    {
+     "id": "lift-kinderskilift-zubringer",
+     "name": "Kinderskilift (Zubringer)",
      "type": "drag_lift",
      "len": null
     },
+    {
+     "id": "lift-tellerlift-moosigboden",
+     "name": "Tellerlift Moosigboden",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-sesselbahn-nivenschulter",
+     "name": "Sesselbahn Nivenschulter",
+     "type": "chairlift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-6b-bralla",
+     "name": "6b • Brällä",
+     "ref": null,
+     "difficulty": "easy"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w916938618",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w1037908295",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w85489106",
+     "name": "Luftseilbahn Raron - Unterbäch",
+     "type": "cable_car"
+    },
+    {
+     "osm": "w85489948",
+     "name": "Sesselbahn Unterbäch - Brandalp",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w85490224",
+     "name": "Übungslift Dorf",
+     "type": "platter"
+    },
+    {
+     "osm": "w110222871",
+     "name": "Jeizinen - Uflänge",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w115086551",
+     "name": "Sessellift Eischoll - Strygge",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w115086555",
+     "name": "Luftseilbahn Raron – Eischoll",
+     "type": "cable_car"
+    },
+    {
+     "osm": "w115086556",
+     "name": "Skilift Strygge - Erez",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w333492949",
+     "name": "Moosig Boden",
+     "type": "platter"
+    },
+    {
+     "osm": "w333684414",
+     "name": "Riedlift",
+     "type": "platter"
+    },
+    {
+     "osm": "w958208569",
+     "name": "Swiss Snow Kids Village",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w1235220567",
+     "name": "Übungslift Strygge",
+     "type": "rope_tow"
+    }
+   ]
+  },
+  {
+   "id": "les-pleiades",
+   "name": "Les Pléiades",
+   "lifts_lr": 6,
+   "lifts_matched": 6,
+   "lifts_osm": 82,
+   "runs_lr": 7,
+   "runs_lr_matched": 6,
+   "runs_osm": 42,
+   "runs_matched": 8,
+   "unmatched_lifts": [],
+   "unmatched_runs": [
+    {
+     "id": "slope-15-piste-la-cha-1b-rouge",
+     "name": "15 • Piste La Châ 1B rouge",
+     "ref": null,
+     "difficulty": "intermediate"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w1027014853",
+     "name": "Les Motalles",
+     "type": "rope_tow"
+    }
+   ]
+  },
+  {
+   "id": "moleson",
+   "name": "Moléson",
+   "lifts_lr": 8,
+   "lifts_matched": 6,
+   "lifts_osm": 62,
+   "runs_lr": 9,
+   "runs_lr_matched": 3,
+   "runs_osm": 25,
+   "runs_matched": 5,
+   "unmatched_lifts": [
+    {
+     "id": "lift-les-poussins-village",
+     "name": "Les Poussins Village",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-plan-francey",
+     "name": "Plan-Francey",
+     "type": "drag_lift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-la-braya",
+     "name": "La Braya",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-piste-du-village",
+     "name": "Piste du village",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-les-joux",
+     "name": "Les Joux",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-piste-bleue-du-funiculaire",
+     "name": "Piste bleue du funiculaire",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-piste-noire-du-funiculaire",
+     "name": "Piste noire du funiculaire",
+     "ref": null,
+     "difficulty": "difficult"
+    },
+    {
+     "id": "slope-itineraire-du-sommet",
+     "name": "Itinéraire du Sommet",
+     "ref": null,
+     "difficulty": "ski_route"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w175985252",
+     "name": null,
+     "type": "drag_lift"
+    },
+    {
+     "osm": "w1040073415",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1040073416",
+     "name": null,
+     "type": "funicular"
+    },
+    {
+     "osm": "w1040073417",
+     "name": null,
+     "type": "funicular"
+    }
+   ]
+  },
+  {
+   "id": "nara",
+   "name": "Nara",
+   "lifts_lr": 6,
+   "lifts_matched": 6,
+   "lifts_osm": 23,
+   "runs_lr": 9,
+   "runs_lr_matched": 1,
+   "runs_osm": 30,
+   "runs_matched": 2,
+   "unmatched_lifts": [],
+   "unmatched_runs": [
+    {
+     "id": "slope-1-pian-nara",
+     "name": "1 • Pian Nara",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-2-motto-crostel",
+     "name": "2 • Motto Crostel",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-4-caslett",
+     "name": "4 • Caslett",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-5-foppa",
+     "name": "5 • Foppa",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-6-piandi",
+     "name": "6 • Piandi",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-7-monti",
+     "name": "7 • Monti",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-8-strada",
+     "name": "8 • Strada",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-9-competizione",
+     "name": "9 • Competizione",
+     "ref": null,
+     "difficulty": "intermediate"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w553338314",
+     "name": "F - Pony lift",
+     "type": "rope_tow"
+    }
+   ]
+  },
+  {
+   "id": "rochers-de-naye",
+   "name": "Rochers-de-Naye",
+   "lifts_lr": 5,
+   "lifts_matched": 3,
+   "lifts_osm": 109,
+   "runs_lr": 6,
+   "runs_lr_matched": 5,
+   "runs_osm": 14,
+   "runs_matched": 11,
+   "unmatched_lifts": [
+    {
+     "id": "lift-27-telecorde-de-naye",
+     "name": "27 • Télécorde de Naye",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-30-telecorde-de-jaman",
+     "name": "30 • Télécorde de Jaman",
+     "type": "drag_lift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-41-piste-pour-debutant-jaman",
+     "name": "41 • Piste pour débutant Jaman",
+     "ref": null,
+     "difficulty": "easy"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w1435333642",
+     "name": null,
+     "type": "rope_tow"
+    }
+   ]
+  },
+  {
+   "id": "rosswald",
+   "name": "Rosswald",
+   "lifts_lr": 6,
+   "lifts_matched": 2,
+   "lifts_osm": 99,
+   "runs_lr": 6,
+   "runs_lr_matched": 3,
+   "runs_osm": 31,
+   "runs_matched": 8,
+   "unmatched_lifts": [
+    {
+     "id": "lift-doppellift-sud",
+     "name": "Doppellift Süd",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-doppellift-nord",
+     "name": "Doppellift Nord",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-klana",
+     "name": "Kläna",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-kids-park",
+     "name": "Kids Park",
+     "type": "carpet",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-3-sommerpiste",
+     "name": "3 • Sommerpiste",
+     "ref": null,
+     "difficulty": "other"
+    },
+    {
+     "id": "slope-5-talabfahrt",
+     "name": "5 • Talabfahrt",
+     "ref": null,
+     "difficulty": "ski_route"
+    },
+    {
+     "id": "slope-6-freeride",
+     "name": "6 • Freeride",
+     "ref": null,
+     "difficulty": "ski_route"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w30056078",
+     "name": "Salfischhütte 2",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w30056079",
+     "name": "Fleschboden",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w333497370",
+     "name": "Salfischhütte 1",
+     "type": "t-bar"
+    }
+   ]
+  },
+  {
+   "id": "sattel-hochstuckli",
+   "name": "Sattel-Hochstuckli",
+   "lifts_lr": 4,
+   "lifts_matched": 2,
+   "lifts_osm": 118,
+   "runs_lr": 5,
+   "runs_lr_matched": 2,
+   "runs_osm": 52,
+   "runs_matched": 2,
+   "unmatched_lifts": [
+    {
+     "id": "lift-return-tunnel",
+     "name": "Return tunnel",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "lift-rondo-s-land-of-learning-and-fun",
+     "name": "Rondo's Land of Learning and Fun",
+     "type": "carpet",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-mostelberg-sattel-downhill-run",
+     "name": "Mostelberg-Sattel (Downhill run)",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-rondo-s-land-of-learning-and-fun",
+     "name": "Rondo's Land of Learning and Fun",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "slope-freeride-area-hochstuckli",
+     "name": "Freeride-area Hochstuckli",
+     "ref": null,
+     "difficulty": "ski_route"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w662018667",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w662018668",
+     "name": null,
+     "type": "drag_lift"
+    },
+    {
+     "osm": "w666300959",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w32100987",
+     "name": "Verbindungslift",
+     "type": "drag_lift"
+    },
+    {
+     "osm": "w394409096",
+     "name": "Zaubertunnel",
+     "type": "magic_carpet"
+    }
+   ]
+  },
+  {
+   "id": "wolzenalp",
+   "name": "Wolzenalp",
+   "lifts_lr": 6,
+   "lifts_matched": 3,
+   "lifts_osm": 63,
+   "runs_lr": 8,
+   "runs_lr_matched": 1,
+   "runs_osm": 32,
+   "runs_matched": 1,
+   "unmatched_lifts": [
+    {
+     "id": "lift-ubungslift-1-rietbach",
+     "name": "Übungslift 1 Rietbach",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-ubungslift-2-rietbach",
+     "name": "Übungslift 2 Rietbach",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "lift-zauberteppich-rietbach",
+     "name": "Zauberteppich Rietbach",
+     "type": "carpet",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "slope-talabfahrt",
+     "name": "Talabfahrt",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-piste-skilift-wolzenalp",
+     "name": "Piste Skilift Wolzenalp",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-zwischenausstieg-wolzenalp",
+     "name": "Zwischenausstieg Wolzenalp",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-piste-tali",
+     "name": "Piste Täli",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-piste-hotteien",
+     "name": "Piste Hotteien",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-rennpiste-stalden",
+     "name": "Rennpiste Stalden",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "slope-piste-buchel",
+     "name": "Piste Büchel",
+     "ref": null,
+     "difficulty": "difficult"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w49449483",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w1015962978",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w1015962979",
+     "name": null,
+     "type": "rope_tow"
+    }
+   ]
+  },
+  {
+   "id": "andermatt-sedrun-disentis",
+   "name": "Andermatt Sedrun Disentis",
+   "lifts_lr": 34,
+   "lifts_matched": 29,
+   "lifts_osm": 105,
+   "runs_lr": 84,
+   "runs_lr_matched": 78,
+   "runs_osm": 350,
+   "runs_matched": 260,
+   "unmatched_lifts": [
     {
      "id": "L_70",
      "name": "Caischavedra Förderband",
@@ -7897,64 +8604,10 @@
    ],
    "unmatched_runs": [
     {
-     "id": "R_510",
-     "name": "100 Gendusas",
-     "ref": "100",
-     "difficulty": "easy"
-    },
-    {
-     "id": "R_527",
-     "name": "102 Globi",
-     "ref": "102",
-     "difficulty": "easy"
-    },
-    {
-     "id": "R_536",
-     "name": "101 La Paliu",
-     "ref": "101",
-     "difficulty": "easy"
-    },
-    {
-     "id": "R_539",
-     "name": "132 Val Segnas",
-     "ref": "132",
-     "difficulty": "easy"
-    },
-    {
-     "id": "R_557",
-     "name": "103 Val Uors",
-     "ref": "103",
-     "difficulty": "easy"
-    },
-    {
      "id": "R_559",
      "name": "121 Slow Down Dadens",
      "ref": "121",
      "difficulty": "easy"
-    },
-    {
-     "id": "R_563",
-     "name": "133 Segnas",
-     "ref": "133",
-     "difficulty": "easy"
-    },
-    {
-     "id": "R_550",
-     "name": "112 Pista da cuorsa",
-     "ref": "112",
-     "difficulty": "intermediate"
-    },
-    {
-     "id": "R_500",
-     "name": "131 Acletta",
-     "ref": "131",
-     "difficulty": "difficult"
-    },
-    {
-     "id": "R_549",
-     "name": "130 La Val",
-     "ref": "130",
-     "difficulty": "difficult"
     },
     {
      "id": "R_0",
@@ -7989,62 +8642,12 @@
    ],
    "osm_lifts_free": [
     {
-     "osm": "w59498735",
+     "osm": "w329734897",
      "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w297883471",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w297883472",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w297883473",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w297883474",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w387670382",
-     "name": null,
-     "type": "cable_car"
-    },
-    {
-     "osm": "w432205839",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w432205840",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w440958865",
-     "name": null,
-     "type": "funicular"
+     "type": "rope_tow"
     },
     {
      "osm": "w655173937",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w1170492389",
-     "name": null,
-     "type": "funicular"
-    },
-    {
-     "osm": "w1170492390",
      "name": null,
      "type": "funicular"
     },
@@ -8064,23 +8667,8 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w93062838",
-     "name": "(C) Pesciüm",
-     "type": "platter"
-    },
-    {
-     "osm": "w93062839",
-     "name": "Funivia Airolo–Pesciüm",
-     "type": "cable_car"
-    },
-    {
-     "osm": "w255483139",
-     "name": "(X) Lüina",
-     "type": "platter"
-    },
-    {
-     "osm": "w385736622",
-     "name": "(H) Tappeto mobile",
+     "osm": "w334938421",
+     "name": "Caischavedra Förderband",
      "type": "magic_carpet"
     },
     {
@@ -8104,6 +8692,11 @@
      "type": "magic_carpet"
     },
     {
+     "osm": "w565775608",
+     "name": "Militärbahn Oberalp",
+     "type": "cable_car"
+    },
+    {
      "osm": "w656631497",
      "name": "Werkbahn Göscheneralp Staumauer",
      "type": "funicular"
@@ -8112,10 +8705,308 @@
      "osm": "w657429787",
      "name": "Lüftungsschacht Bäzberg",
      "type": "funicular"
+    }
+   ]
+  },
+  {
+   "id": "savognin",
+   "name": "Savognin",
+   "lifts_lr": 12,
+   "lifts_matched": 9,
+   "lifts_osm": 35,
+   "runs_lr": 25,
+   "runs_lr_matched": 24,
+   "runs_osm": 162,
+   "runs_matched": 112,
+   "unmatched_lifts": [
+    {
+     "id": "L_24293",
+     "name": "Tigignas - Park",
+     "type": "drag_lift",
+     "len": null
     },
     {
-     "osm": "w1237796584",
-     "name": "(Z) Tappeto mobile - Lüina",
+     "id": "L_24295",
+     "name": "Lartig",
+     "type": "drag_lift",
+     "len": null
+    },
+    {
+     "id": "L_24301",
+     "name": "Kleinskilift La Nars",
+     "type": "drag_lift",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "R_24355",
+     "name": "6c Monas (Kinderpiste Flurin)",
+     "ref": null,
+     "difficulty": "easy"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w479772332",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w30081290",
+     "name": "Laritg",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w335305827",
+     "name": "Kleinskilift Tigignas",
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w799819580",
+     "name": "Zauberteppich Tigignas",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w817932774",
+     "name": "Zauberteppich SSS",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425166",
+     "name": "Zauberteppich SSS",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425167",
+     "name": "Zauberteppich SSS",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425164",
+     "name": "Seillift",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425170",
+     "name": "Tellerlift",
+     "type": "magic_carpet"
+    }
+   ]
+  },
+  {
+   "id": "bivio",
+   "name": "Bivio",
+   "lifts_lr": 4,
+   "lifts_matched": 4,
+   "lifts_osm": 64,
+   "runs_lr": 16,
+   "runs_lr_matched": 6,
+   "runs_osm": 67,
+   "runs_matched": 48,
+   "unmatched_lifts": [],
+   "unmatched_runs": [
+    {
+     "id": "R_24416",
+     "name": "1a Standard oben",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_24417",
+     "name": "7 Valetta",
+     "ref": null,
+     "difficulty": "difficult"
+    },
+    {
+     "id": "R_24418",
+     "name": "3 Crap-Fess",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_24419",
+     "name": "5a Tua oben",
+     "ref": null,
+     "difficulty": "difficult"
+    },
+    {
+     "id": "R_24420",
+     "name": "2a Pustiva",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_24446",
+     "name": "1c Standart unten",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_24450",
+     "name": "5b Tua unten",
+     "ref": "5b",
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_24456",
+     "name": "2b Pustiva",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_24458",
+     "name": "1b Standart oben",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_24459",
+     "name": "5c Tua unten",
+     "ref": null,
+     "difficulty": "easy"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w396670119",
+     "name": "Kinderland Bivio",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w817932774",
+     "name": "Zauberteppich SSS",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425167",
+     "name": "Zauberteppich SSS",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425164",
+     "name": "Seillift",
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w818425170",
+     "name": "Tellerlift",
+     "type": "magic_carpet"
+    }
+   ]
+  },
+  {
+   "id": "san-bernardino",
+   "name": "San Bernardino",
+   "lifts_lr": 11,
+   "lifts_matched": 7,
+   "lifts_osm": 19,
+   "runs_lr": 19,
+   "runs_lr_matched": 9,
+   "runs_osm": 42,
+   "runs_matched": 18,
+   "unmatched_lifts": [
+    {
+     "id": "L_138125",
+     "name": "3. Förderband Snowli Park",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "L_138127",
+     "name": "4. Förderband für Schlitten",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "L_138149",
+     "name": "F. Confin",
+     "type": "carpet",
+     "len": null
+    },
+    {
+     "id": "L_138153",
+     "name": "G. Capanna Confin",
+     "type": "carpet",
+     "len": null
+    }
+   ],
+   "unmatched_runs": [
+    {
+     "id": "R_138120",
+     "name": "11. Omenit",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_138121",
+     "name": "12. Al Mur",
+     "ref": null,
+     "difficulty": "difficult"
+    },
+    {
+     "id": "R_138124",
+     "name": "2. Tre Omen",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_138126",
+     "name": "3. Pan de Zucher",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_138129",
+     "name": "5. Fracch",
+     "ref": null,
+     "difficulty": "ski_route"
+    },
+    {
+     "id": "R_138130",
+     "name": "6. Stabi",
+     "ref": null,
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_138131",
+     "name": "7. Motton",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_138133",
+     "name": "9. Traversa",
+     "ref": null,
+     "difficulty": "intermediate"
+    },
+    {
+     "id": "R_142679",
+     "name": "Snowli Park",
+     "ref": "A.",
+     "difficulty": "easy"
+    },
+    {
+     "id": "R_154141",
+     "name": "14 Piste",
+     "ref": "14",
+     "difficulty": "difficult"
+    }
+   ],
+   "osm_lifts_free": [
+    {
+     "osm": "w31725269",
+     "name": null,
+     "type": "rope_tow"
+    },
+    {
+     "osm": "w1119044934",
+     "name": null,
+     "type": "magic_carpet"
+    },
+    {
+     "osm": "w1119044935",
+     "name": null,
      "type": "magic_carpet"
     }
    ]
@@ -8255,7 +9146,7 @@
      "id": "grindelwald_wengen_lift_1_grindelwald_–_kleine_scheidegg",
      "name": "Grindelwald – Kleine Scheidegg",
      "type": "railway",
-     "len": null
+     "len": 8560
     },
     {
      "id": "grindelwald_wengen_lift_16_holenstein_–_maennlichen",
@@ -8273,7 +9164,7 @@
      "id": "grindelwald_wengen_lift_6_lauterbrunnen_–_kleine_scheidegg",
      "name": "Lauterbrunnen – Kleine Scheidegg",
      "type": "railway",
-     "len": null
+     "len": 10790
     },
     {
      "id": "grindelwald_wengen_lift_32_maennlichen",
@@ -8572,7 +9463,7 @@
      "id": "muerren_schilthorn_lift_1_lauterbrunnen_–_muerren",
      "name": "Lauterbrunnen – Mürren",
      "type": "funicular",
-     "len": null
+     "len": 4300
     },
     {
      "id": "muerren_schilthorn_lift_2_lauterbrunnen_–_gruetschalp",
@@ -9247,26 +10138,13 @@
    "id": "parsenn",
    "name": "Parsenn",
    "lifts_lr": 18,
-   "lifts_matched": 16,
+   "lifts_matched": 18,
    "lifts_osm": 140,
    "runs_lr": 37,
    "runs_lr_matched": 25,
    "runs_osm": 318,
    "runs_matched": 63,
-   "unmatched_lifts": [
-    {
-     "id": "97",
-     "name": "Davos – Höhenweg | 1. Sektion Standseilbahn",
-     "type": "funicular",
-     "len": null
-    },
-    {
-     "id": "99",
-     "name": "Höhenweg – Weissfluhjoch |  2. Sektion Standseilbahn",
-     "type": "funicular",
-     "len": null
-    }
-   ],
+   "unmatched_lifts": [],
    "unmatched_runs": [
     {
      "id": "193",
@@ -9353,9 +10231,9 @@
      "type": "magic_carpet"
     },
     {
-     "osm": "w29260988",
-     "name": "Parsennbahn",
-     "type": "funicular"
+     "osm": "w1443365283",
+     "name": null,
+     "type": "rope_tow"
     },
     {
      "osm": "w255945098",
@@ -9363,8 +10241,38 @@
      "type": "funicular"
     },
     {
+     "osm": "w255948395",
+     "name": "Parsennbahn",
+     "type": "funicular"
+    },
+    {
+     "osm": "w397690976",
+     "name": "Parsennbahn",
+     "type": "funicular"
+    },
+    {
      "osm": "w60731788",
      "name": "Kinderlift",
+     "type": "drag_lift"
+    },
+    {
+     "osm": "w213404322",
+     "name": "Bünda",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w260996481",
+     "name": "Schatzalp-Strelaberg",
+     "type": "chair_lift"
+    },
+    {
+     "osm": "w260996482",
+     "name": "Strelaberg-Strelapass",
+     "type": "t-bar"
+    },
+    {
+     "osm": "w1424739763",
+     "name": "Wakeboard-Lift Davos",
      "type": "drag_lift"
     }
    ]
@@ -9597,6 +10505,12 @@
      "difficulty": "easy"
     },
     {
+     "id": "63",
+     "name": "Spina (Abfahrt - Freeride) | 2km",
+     "ref": null,
+     "difficulty": "other"
+    },
+    {
      "id": "65",
      "name": "Juonli",
      "ref": null,
@@ -9609,6 +10523,12 @@
      "difficulty": "intermediate"
     },
     {
+     "id": "75",
+     "name": "Nülli (Abfahrt - Freeride) | 2km",
+     "ref": null,
+     "difficulty": "other"
+    },
+    {
      "id": "207",
      "name": "Juonli Berg - Hubel Restaurant",
      "ref": null,
@@ -9619,6 +10539,12 @@
      "name": "Bergstation Hubel - Talstation Hubel",
      "ref": null,
      "difficulty": "easy"
+    },
+    {
+     "id": "81",
+     "name": "Meder (Abfahrt - Freeride) | 2.4km",
+     "ref": null,
+     "difficulty": "other"
     },
     {
      "id": "83",
@@ -9639,34 +10565,16 @@
      "difficulty": "other"
     },
     {
-     "id": "63",
-     "name": "Spina (Abfahrt - Freeride) | 2km",
-     "ref": null,
-     "difficulty": "other"
-    },
-    {
      "id": "69",
      "name": "Bodma",
      "ref": null,
      "difficulty": "difficult"
     },
     {
-     "id": "75",
-     "name": "Nülli (Abfahrt - Freeride) | 2km",
-     "ref": null,
-     "difficulty": "other"
-    },
-    {
      "id": "77",
      "name": "Brand - Rinerhorn | Talabfahrt",
      "ref": null,
      "difficulty": "difficult"
-    },
-    {
-     "id": "81",
-     "name": "Meder (Abfahrt - Freeride) | 2.4km",
-     "ref": null,
-     "difficulty": "other"
     }
    ],
    "osm_lifts_free": [
